@@ -63,7 +63,6 @@ const spans={
 2:[[1,5,454,168],[6,10,451]],3:[[0,2,617],[3,7,396],[8,11,527]],4:[[4,7,567],[8,12,414],[13,17,477]],5:[[13,16,324],[17,20,425],[21,26,429]],6:[[8,10,809],[11,16,391],[17,19,559]],7:[[6,9,811],[10,13,811]],8:[[14,19,510],[20,21,817],[22,23,819]],9:[[4,6,786]],15:[[3,7,623]],16:[[7,11,458],[13,18,433],[20,22,415]],17:[[6,8,545],[10,12,749]],18:[[7,12,542],[14,17,532]],20:[[2,4,1136]],22:[[10,12,687],[14,17,687]],23:[[18,20,717]],25:[[2,6,424],[9,12,455],[14,18,597]],26:[[2,4,1101]],28:[[2,3,1099],[5,7,1050]]};
 const measure=document.createElement('canvas').getContext('2d');
 function fitZh(nodes,width,left){
- nodes.forEach(n=>n.dataset.portraitCopy=n.style.display==="none"?"":n.textContent);
  const x=left??nodes[0].getAttribute('x'),size=+nodes[0].getAttribute('font-size');
  const copy=nodes.filter(n=>n.style.display!=='none').map(n=>n.textContent).join('');
  let pieces=[],sz=size;
