@@ -1,6 +1,6 @@
 .board .filmBtn,.viewer .dismiss{position:absolute;z-index:2;border:1px solid #ffffffb0;border-radius:40px;color:#fff;background:#0b0b0cf2;font:400 clamp(10px,.95vw,17px)/1 Galyon,Arial,sans-serif;padding:.6em .95em;white-space:nowrap;box-shadow:0 2px 8px #0002}
 .board .filmBtn:hover,.viewer .dismiss:hover{color:#111;background:white;border-color:#555}
-.filmBtn:before{content:"▶";font: .85em Arial;margin-right:.65em}
+.filmBtn:before{content:"";display:inline-block;border-left:.72em solid currentColor;border-top:.45em solid transparent;border-bottom:.45em solid transparent;vertical-align:-.01em;margin-right:.65em}
 .filmBtn:after{content:"";position:absolute;inset:-5px}
 .filmBtn.cambodia{right:4.3%;top:94%;transform:translateY(-50%)}
 .filmBtn.rasengan{right:4.3%;top:86%;transform:translateY(-50%)}

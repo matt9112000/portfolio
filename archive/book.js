@@ -61,7 +61,7 @@ function draw(){
  sound.hidden=spread||step!==0||!!turn;
  status.textContent=step===0?'FILE 001  /  COVER':(2*step)+' — '+(2*step+1);
  toggle.textContent=spread?'Collapse ↙':'Expand ↗';toggle.setAttribute('aria-expanded',spread);
- pause.textContent=playing?'Ⅱ':'▶';pause.setAttribute('aria-label',playing?'Pause automatic turning':'Resume automatic turning');
+ pause.innerHTML=playing?'Ⅱ':'<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path fill="currentColor" d="M2 1L11 6L2 11Z"/></svg>';pause.setAttribute('aria-label',playing?'Pause automatic turning':'Resume automatic turning');
 }
 function stopTurn(){
  serial++;turn?.remove();turn=null;
