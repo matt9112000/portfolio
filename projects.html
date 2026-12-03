@@ -9,7 +9,7 @@ document.head.append(directoryStyle);
 rows.forEach((row,i)=>{
   const cover=row.nextElementSibling.content;
   const image=row.querySelector('img');
-  image.src=cover.querySelector('img').getAttribute('src');
+  image.src=cover.querySelector('img').getAttribute('src').replace(/^motion\/(10|15)\.jpg$/, 'assets/cover-$1.jpg');
   const summary=document.createElement('span');
   summary.className='project-summary';
   summary.textContent=document.documentElement.lang.startsWith('zh')?summariesZh[i]:cover.querySelectorAll('text')[2].textContent;
