@@ -74,9 +74,14 @@ header nav{display:flex;align-items:center;gap:10px}#lang{font:600 13px/1 "PingF
 body.preview header nav :is(#lang,#all){background:transparent;color:white;text-shadow:0 1px 4px #0009}
 header nav :is(#lang,#all):hover,body.preview header nav :is(#lang,#all):hover{background:#adff28;color:#111;text-shadow:none}
 header nav :is(#lang,#all):active{transform:scale(.94)}
-</style><canvas id="view"></canvas><div id="hint" style="display:none"></div><div id="stage"><div id="row" hidden></div></div><div id="screen"></div><style>body.live #hint,body.preview #credit,body.preview footer{display:none}#credit{bottom:3%;font:italic 15px Georgia;border:1px solid currentColor;border-radius:50%;width:22px;height:22px;display:grid;place-items:center}</style><a id="credit" href="sp-credits.html" aria-label="Model credits" title="Model credits" target="_blank">i</a>
+#meadow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+body header,body footer,body #profile,body #credit,body .cart span,body .notes{color:white;text-shadow:0 1px 4px #102743cc,0 2px 14px #06264399}
+body .scenery.in{opacity:0}
+body:after{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;background:linear-gradient(#00287442,transparent 24%,transparent 75%,#142a0644);transition:background-color .45s}
+body.preview:after,body.portrait:after{background-color:#061e393d}
+</style><canvas id="meadow" aria-hidden="true"></canvas><canvas id="view"></canvas><div id="hint" style="display:none"></div><div id="stage"><div id="row" hidden></div></div><div id="screen"></div><style>body.live #hint,body.preview #credit,body.preview footer{display:none}#credit{bottom:3%;font:italic 15px Georgia;border:1px solid currentColor;border-radius:50%;width:22px;height:22px;display:grid;place-items:center}</style><a id="credit" href="sp-credits.html" aria-label="Model credits" title="Model credits" target="_blank">i</a>
 <footer><button id="power">POWER / OFF</button></footer><button id="action" hidden></button>
-<script src="assets/sp-three.js"></script><script src="sp-sculpt.js?v=bust2"></script><script src="sp-sculpt-player.js?v=bust2"></script><script>
+<script src="assets/sp-three.js"></script><script src="meadow.js"></script><script src="sp-sculpt.js?v=bust2"></script><script src="sp-sculpt-player.js?v=bust2"></script><script>
 const $=id=>document.getElementById(id), body=document.body, row=$('row'), screenEl=$('screen'), act=$('action'), wait=ms=>new Promise(r=>setTimeout(r,ms));
 const projects=['Insufficient Space','MOTIVATION','Honda Dream 50','Chip Fortuner','Cambodia','Ji Tai','Rasengan'],paths=['insufficient-space','motivation','dream-50','chip-fortuner','cambodia','ji-tai','rasengan'],covers=[1,10,24,15,19,21,27];
 let state='approach',index=-1;let pendingBio=false;
@@ -140,6 +145,7 @@ for(let j=0;j<5;j++)block(lead,rubber,0,0,-1.62-j*.115,.42-j*.025,.36-j*.02,.09)
 const wire=new T.CatmullRomCurve3([[0,0,-1.95],[0,0,-2.65],[-.1,-.12,-3.6],[-.42,-.51,-5],[-.85,-.65,-6.7],[-1.2,-.65,-10],[-.65,-.65,-15],[.2,-.65,-19],[.4,-1.1,-20],[.5,-5,-21],[.5,-20,-22]].map(p=>new T.Vector3(...p)));
 lead.add(new T.Mesh(new T.TubeGeometry(wire,200,.14,18,false),rubber));
 let liftOff=0;
+const meadow=createMeadow(T,$('meadow'));meadow(0,yaw,pitch);
 function furniture(){
  const t=(state==='boot'||state==='closing')?liftOff:0;
  cabinet.visible=lead.visible=['off','approach','loading','closing','boot'].includes(state)&&t<.999&&lidAngle>1.9;
@@ -157,7 +163,7 @@ cn.after(trail);
 const ghost=trail.getContext('2d'),capture=historyFrame.getContext('2d');
 let lastPose=null,lastRender=0,trailTimer;
 function renderMotion(){
- renderer.render(scene,camera);player.renderBust();
+ meadow(liftOff,yaw,pitch);renderer.render(scene,camera);player.renderBust();
  const now=performance.now(),dt=now-lastRender;
  const pose=[yaw*6,pitch*5,zoom*5,lidAngle*3,focus*7,center,rig.position.y,rig.position.x];
  for(const c of cards)pose.push(c.position.x,c.position.y,c.position.z,c.rotation.x*2,c.rotation.y*2);
@@ -775,8 +781,9 @@ function pixelReveal(p,reverse=false,returnCover=null){
  if((!reverse&&!bg?.naturalWidth)||matchMedia('(prefers-reduced-motion:reduce)').matches){fadeAway('.scenery');return ()=>{}}
  const layer=document.createElement('canvas'),ctx=layer.getContext('2d'),w=layer.width=innerWidth,h=layer.height=innerHeight;
  layer.style.cssText='position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:1';
- let photo;if(bg?.naturalWidth){const k=Math.max(w/bg.naturalWidth,h/bg.naturalHeight)*1.04;
- ctx.filter='brightness(47%) blur(5px)';ctx.drawImage(bg,(w-bg.naturalWidth*k)/2,(h-bg.naturalHeight*k)/2,bg.naturalWidth*k,bg.naturalHeight*k);ctx.filter='none';if(reverse){photo=document.createElement('canvas');photo.width=w;photo.height=h;photo.getContext('2d').drawImage(layer,0,0);ctx.clearRect(0,0,w,h)}}else ctx.fillStyle=getComputedStyle(body).backgroundColor;
+ let photo;
+ ctx.drawImage($('meadow'),0,0,w,h);ctx.fillStyle='rgba(6,30,57,.24)';ctx.fillRect(0,0,w,h);
+ if(reverse){photo=document.createElement('canvas');photo.width=w;photo.height=h;photo.getContext('2d').drawImage(layer,0,0);ctx.clearRect(0,0,w,h)}
  deck.after(layer);document.querySelectorAll('.scenery').forEach(el=>el.remove());
  const size=Math.max(12,Math.round(Math.min(w,h)/26)),cells=[];
  const cx=(p.x+1)*w/2,cy=(1-p.y)*h/2;
