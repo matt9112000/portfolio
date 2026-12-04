@@ -54,6 +54,6 @@ function createMeadow(T,canvas){
   if(canvas.width!==Math.floor(w*k)||canvas.height!==Math.floor(h*k))gl.setSize(w*k,h*k,false);
   cam.aspect=w/h;cam.updateProjectionMatrix();
   cam.position.set(2.6*Math.sin(yaw),1.15+lift*2.4,15+lift*2);
-  cam.rotation.set(-.109+.128*lift+.035*pitch,.075*Math.sin(yaw),0,'YXZ');gl.render(scene,cam)
+  cam.rotation.set(-.109+(.032-(w/h<=1.1?.087:0))*lift+.035*pitch,.075*Math.sin(yaw),0,'YXZ');gl.render(scene,cam)
  }
 }
