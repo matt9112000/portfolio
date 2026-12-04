@@ -32,5 +32,14 @@
 .inventory .webWindow .detailFrame{z-index:1}
 @media(max-width:760px){.inventory .productLink{font-size:clamp(7px,1.72cqw,9px);padding:.27em .5em}}
 
-.inventory .webWindow::before{content:"";position:absolute;z-index:3;pointer-events:none;left:32%;width:36%;top:44%;height:5%;background:#fff;transition:opacity .25s ease}
-.inventory.explore .webWindow::before{opacity:0}
+
+.inventory .webWindow{background:white}
+.inventory:not(.explore) .webWindow iframe{clip-path:polygon(12% 0,100% 0,100% 100%,0 100%,0 19%,12% 19%)}
+.inventory:not(.explore) .webWindow:has(iframe.ready)::after{
+ content:"";position:absolute;inset:39% 30% 46%;pointer-events:none;
+ -webkit-backdrop-filter:blur(1.2cqw) brightness(1.22);backdrop-filter:blur(1.2cqw) brightness(1.22);
+ mask-image:radial-gradient(ellipse,#000 60%,transparent 100%);
+ animation:inventorySoftFocus .22s ease .85s both
+}
+@keyframes inventorySoftFocus{from{opacity:0}to{opacity:1}}
+.inventory.explore .webWindow{animation:none}
