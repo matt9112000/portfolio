@@ -76,10 +76,10 @@ header nav :is(#lang,#all):hover,body.preview header nav :is(#lang,#all):hover{b
 header nav :is(#lang,#all):active{transform:scale(.94)}
 </style><canvas id="view"></canvas><div id="hint" style="display:none"></div><div id="stage"><div id="row" hidden></div></div><div id="screen"></div><style>body.live #hint,body.preview #credit,body.preview footer{display:none}#credit{bottom:3%;font:italic 15px Georgia;border:1px solid currentColor;border-radius:50%;width:22px;height:22px;display:grid;place-items:center}</style><a id="credit" href="sp-credits.html" aria-label="Model credits" title="Model credits" target="_blank">i</a>
 <footer><button id="power">POWER / OFF</button></footer><button id="action" hidden></button>
-<script src="assets/sp-three.js"></script><script src="sp-sculpt.js?v=frames1"></script><script src="sp-sculpt-player.js?v=8"></script><script>
+<script src="assets/sp-three.js"></script><script src="sp-sculpt.js?v=bust2"></script><script src="sp-sculpt-player.js?v=bust2"></script><script>
 const $=id=>document.getElementById(id), body=document.body, row=$('row'), screenEl=$('screen'), act=$('action'), wait=ms=>new Promise(r=>setTimeout(r,ms));
 const projects=['Insufficient Space','MOTIVATION','Honda Dream 50','Chip Fortuner','Cambodia','Ji Tai','Rasengan'],paths=['insufficient-space','motivation','dream-50','chip-fortuner','cambodia','ji-tai','rasengan'],covers=[1,10,24,15,19,21,27];
-let state='off',index=-1;
+let state='approach',index=-1;let pendingBio=false;
 function resize(){body.style.setProperty('--s',Math.min(innerWidth/(innerWidth<=650?680:1080),innerHeight/(innerWidth<=650?1120:950)))}
 resize();onresize=resize;
 projects.forEach((name,i)=>{let c=document.createElement('button');c.className='cart';c.innerHTML='<img alt="" src="assets/t'+covers[i]+'.jpg"><span>'+name+'</span>';c.onclick=()=>insert(i);c.onmouseenter=()=>{hover=i;if(state==='ready'&&index!==i){cards[i].rotation.x=-.21;cards[i].scale.setScalar(.056);draw()}};c.onmouseleave=()=>{hover=-1;if(state==='ready'&&index!==i){cards[i].rotation.x=0;cards[i].scale.setScalar(.051);draw()}};row.append(c)});
@@ -261,7 +261,7 @@ if(direct>=0){
  cn.style.transform='translateY(110%)';draw();loadProject(index);
  deck.className='';deck.inert=false;deck.tabIndex=0;deck.focus();return
 }
-draw();await wait(850);state='approach';await view(Math.PI/2,0,2.55,3.5,1,1.96,1200);state='off';act.disabled=false;act.hidden=true;hintA(true);guideSwitch();$('hint').textContent=''}
+draw();await wait(850);state='approach';await view(Math.PI/2,0,2.55,3.5,1,1.96,1200);state='off';act.disabled=false;act.hidden=true;hintA(true);guideSwitch();$('hint').textContent='';if(pendingBio){pendingBio=false;document.getElementById("playerName").click()}}
 init().catch(e=>{act.hidden=false;act.disabled=false;act.textContent='Reload model';act.onclick=()=>location.reload();console.error(e)});
 let bootAudio,bootBuffer;
 // Brief resonances and a damped contact transient, sharing the boot audio context.

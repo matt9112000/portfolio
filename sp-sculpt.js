@@ -27,14 +27,13 @@ function sculptPortrait(T,draw){
  const loadPortrait=url=>new Promise((ok,fail)=>new T.TextureLoader().load(url,t=>{
   t.colorSpace=T.SRGBColorSpace;t.magFilter=t.minFilter=T.NearestFilter;t.generateMipmaps=false;ok(t)
  },undefined,fail));
- const portraitReady=Promise.all([fetch('assets/portrait-v1.bin').then(r=>r.arrayBuffer()),loadPortrait('assets/portrait-front.png'),loadPortrait('assets/portrait-side.png')]).then(([data,front,side])=>{
+ const portraitReady=Promise.all([fetch('assets/bust-v2.bin').then(r=>r.arrayBuffer()),loadPortrait('assets/bust-front.png'),loadPortrait('assets/bust-side.png')]).then(([data,front,side])=>{
  const head=new T.ShaderMaterial({side:T.DoubleSide,uniforms:{front:{value:front},lateral:{value:side}},
  vertexShader:'varying vec3 p;void main(){p=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
  fragmentShader:`uniform sampler2D front,lateral;varying vec3 p;
- vec2 project(float x,float y){return vec2(.5)+mat2(.9964,.0849,-.0849,.9964)*vec2(x,y-1.)/vec2(330.63,349.);}
+ vec2 project(float x,float y){return vec2(.5)+vec2(x,y+120.)/600.;}
  void main(){vec3 a=texture2D(front,project(p.x,p.y)).rgb;vec3 b=texture2D(lateral,project(.05077*abs(p.x)-.99871*p.z,p.y)).rgb;
- vec3 col=mix(a,b,smoothstep(28.,70.,abs(p.x)-.42*p.z));
- if(p.y< -105.)col=mix(col,vec3(.39,.16,.105),smoothstep(-105.,-129.,p.y));
+ vec3 col=mix(a,b,mix(smoothstep(36.,78.,abs(p.x)-.52*p.z),smoothstep(0.,75.,-p.z),smoothstep(88.,133.,-p.y)));
  gl_FragColor=vec4(col,1.);
  #include <colorspace_fragment>
  }`});
@@ -45,62 +44,9 @@ function sculptPortrait(T,draw){
  geo.setIndex(new T.BufferAttribute(new Uint32Array(data,off,f*3),1));off+=12*f;
  skull.add(new T.Mesh(geo,k?frames:head))
  }
- skull.position.y=84;skull.scale.setScalar(2.76);skull.rotation.z=.085;draw()
+ skull.position.y=84;skull.scale.setScalar(2.76);skull.rotation.z=.032;draw()
  });
  // Sweep each layer around the neck; the front edge descends to the chest.
- function surface(name,nu,nv,sample,mat){
-  const pos=[],uv=[],ix=[];
-  for(let j=0;j<=nv;j++)for(let i=0;i<=nu;i++){
-   const [x,y,z,u,v]=sample(i/nu,j/nv);pos.push(x,600-y,z);uv.push(u,v);
-   if(i&&j){const k=j*(nu+1)+i;ix.push(k-nu-2,k-1,k,k-nu-2,k,k-nu-1)}
-  }
-  const geo=new T.BufferGeometry();geo.setAttribute('position',new T.Float32BufferAttribute(pos,3));geo.setAttribute('uv',new T.Float32BufferAttribute(uv,2));geo.setIndex(ix);geo.computeVertexNormals();
-  const mesh=new T.Mesh(geo,mat);mesh.name=name;bust.add(mesh);return mesh
- }
- const mix=(a,b,t)=>a+(b-a)*t;
- function section(rows,t){
-  const f=t*(rows.length-1),i=Math.min(Math.floor(f),rows.length-2);
-  return rows[i].map((a,k)=>mix(a,rows[i+1][k],f-i))
- }
- const knit=solid(0x252332);
- surface('Crew neck',64,16,(u,v)=>{
-  const a=u*Math.PI*2,f=Math.max(0,Math.cos(a));
-  const [w,d,y]=section([[164,179,847],[170,191,854],[185,199,872],[259,222,948],[360,230,1140]],v);
-  return [w*Math.sin(a),y+76*f*f*(1-v),d*Math.cos(a),u,v]
- },knit);
- surface('Ribbed neck binding',64,6,(u,v)=>{
-  const a=u*Math.PI*2,f=Math.max(0,Math.cos(a));
-  return [(165+14*v)*Math.sin(a),846+21*v+(76-10*v)*f*f,(183+14*v+3*Math.sin(v*Math.PI))*Math.cos(a),u,v]
- },trim);
- for(const side of [-1,1]){
-  // Shoulder seam to the cuff, with an oblique upper cut following the shoulder slope.
-  const tube=new T.CylinderGeometry(125,163,624,36,16,false);
-  const attr=tube.attributes.position;
-  for(let i=0;i<attr.count;i++){
-   const x=attr.getX(i),y=attr.getY(i),z=attr.getZ(i),t=(312-y)/624;
-   const top=(side*x*.46+21*(z/125)**2)*Math.exp(-t*12);
-   attr.setXYZ(i,side*(491+96*t)+x,-373-624*t-top,z*1.26-18+18*t)
-  }
-  tube.computeVertexNormals();
-  const sleeve=cloth.clone();sleeve.map=plaid.clone();sleeve.map.repeat.set(3.8,2.65);
-  const arm=new T.Mesh(tube,sleeve);arm.name='Jacket sleeve';bust.add(arm);
-  surface('Jacket body',48,36,(u,v)=>{
-   const [w,d,y,gap]=section([[197,191,810,1.24],[259,207,862,.8],[411,234,922,.36],[480,244,976,.215],[494,250,1090,.022],[482,254,1280,.021],[480,260,1570,.018]],v);
-   const a=mix(gap,Math.PI,u),x=w*Math.sin(a);
-   return [side*x,y+Math.max(0,Math.cos(a))**2*24*(1-v),d*Math.cos(a)-8+3*Math.cos(x/34),side*(x+40*(a-Math.sin(a)))/242,y/242]
-  },cloth);
-  // Continuous rolled collar from the back of the neck around to the zipper.
-  surface('Folded collar',32,20,(u,v)=>{
-   const [x,y,z,ox,oy,oz]=section([[0,756,-181,0,835,-240],[132,766,-130,181,843,-171],[177,791,-4,232,881,-12],[174,837,112,250,963,158],[136,922,185,268,1073,232],[76,1010,237,141,1043,266],[10,1108,252,15,1123,259]],u);
-   const roll=Math.sin(v*Math.PI);
-   return [side*(mix(x,ox,v)+roll*10),mix(y,oy,v)-roll*8,mix(z,oz,v)+roll*19,side*(u*2.56+.17*v),v*.73]
-  },cloth)
- }
- function box(w,h,d,x,y,z,mat){
-  const m=new T.Mesh(new T.BoxGeometry(w,h,d),mat);m.position.set(x,600-y,z);bust.add(m)
- }
- box(29,340,14,0,1257,254,trim);const brass=solid(0xa78266,.45);
- box(6,342,5,0,1256,263,brass);box(19,39,9,0,1111,269,brass);box(9,16,3,0,1117,275,trim);
  // Use the console's perspective camera and depth buffer throughout the orbit.
  function render(t,camera){
   if(t<=.04)return;
@@ -113,7 +59,7 @@ function sculptPortrait(T,draw){
   bust.position.set(x*unit,y*unit,camera.position.z-dist);
   bust.scale.setScalar(scale*unit*.94);
   bust.rotation.y=-angle*.75+Math.atan2(-x,focal)+.07;
-  skull.rotation.y=-.045;
+  skull.rotation.y=-.07;
   const auto=renderer.autoClear;renderer.autoClear=false;renderer.render(stage,camera);renderer.autoClear=auto
  }
  return {render,cloth,skin}

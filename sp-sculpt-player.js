@@ -175,7 +175,7 @@ function makePlayer(){
   busy=false;name.setAttribute('aria-pressed',String(!back));draw()
  }
  $('bioBack').onclick=toggle;
- name.onclick=toggle;
+ name.onclick=()=>{if(state==='approach'){pendingBio=true;return}toggle()};
  document.addEventListener('keydown',e=>{if(!turn&&!busy)return;if(e.key==='Tab'||e.key==='Enter'||e.key===' ')return;e.stopImmediatePropagation();if(e.key==='Escape'||e.code==='KeyB')toggle()},true);
  cn.addEventListener('pointerdown',e=>{if(turn||busy){e.stopImmediatePropagation();if(!busy)toggle()}},true);
  cn.addEventListener('wheel',e=>{if(turn||busy)e.stopImmediatePropagation()},true);
