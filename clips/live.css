@@ -20,8 +20,6 @@
 .inventory.explore video.rightSide{opacity:0!important}
 .inventory .webWindow{isolation:isolate}
 
-.inventory .webWindow:after{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(to right,#fff 0 31%,transparent 37% 100%),linear-gradient(white 0 17%,transparent 26%) left top/48% 100% no-repeat;transition:opacity .35s}
-.inventory.explore .webWindow:after{opacity:0}
 .inventory .webWindow{background:transparent}
 .inventory .webWindow:has(iframe.ready){background:white}
 
@@ -32,7 +30,6 @@
 .inventory .productLink:after{content:'';position:absolute;inset:-5px}
 .inventory.explore .productLink{pointer-events:none}
 .inventory .webWindow .detailFrame{z-index:1}
-.inventory .webWindow:after{z-index:2}
 @media(max-width:760px){.inventory .productLink{font-size:clamp(7px,1.72cqw,9px);padding:.27em .5em}}
 
 .inventory .webWindow::before{content:"";position:absolute;z-index:3;pointer-events:none;left:32%;width:36%;top:44%;height:5%;background:#fff;transition:opacity .25s ease}
