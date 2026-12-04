@@ -76,7 +76,6 @@ header nav :is(#lang,#all):hover,body.preview header nav :is(#lang,#all):hover{b
 header nav :is(#lang,#all):active{transform:scale(.94)}
 #meadow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
 body header,body footer,body #profile,body #credit,body .cart span,body .notes{color:white;text-shadow:0 1px 4px #102743cc,0 2px 14px #06264399}
-body .scenery.in{opacity:0}
 body:after{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;background:linear-gradient(#00287442,transparent 24%,transparent 75%,#142a0644);transition:background-color .45s}
 body.preview:after,body.portrait:after{background-color:#061e393d}
 </style><canvas id="meadow" aria-hidden="true"></canvas><canvas id="view"></canvas><div id="hint" style="display:none"></div><div id="stage"><div id="row" hidden></div></div><div id="screen"></div><style>body.live #hint,body.preview #credit,body.preview footer{display:none}#credit{bottom:3%;font:italic 15px Georgia;border:1px solid currentColor;border-radius:50%;width:22px;height:22px;display:grid;place-items:center}</style><a id="credit" href="sp-credits.html" aria-label="Model credits" title="Model credits" target="_blank">i</a>
@@ -781,9 +780,8 @@ function pixelReveal(p,reverse=false,returnCover=null){
  if((!reverse&&!bg?.naturalWidth)||matchMedia('(prefers-reduced-motion:reduce)').matches){fadeAway('.scenery');return ()=>{}}
  const layer=document.createElement('canvas'),ctx=layer.getContext('2d'),w=layer.width=innerWidth,h=layer.height=innerHeight;
  layer.style.cssText='position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:1';
- let photo;
- ctx.drawImage($('meadow'),0,0,w,h);ctx.fillStyle='rgba(6,30,57,.24)';ctx.fillRect(0,0,w,h);
- if(reverse){photo=document.createElement('canvas');photo.width=w;photo.height=h;photo.getContext('2d').drawImage(layer,0,0);ctx.clearRect(0,0,w,h)}
+ let photo;if(bg?.naturalWidth){const k=Math.max(w/bg.naturalWidth,h/bg.naturalHeight)*1.04;
+ ctx.filter='brightness(47%) blur(5px)';ctx.drawImage(bg,(w-bg.naturalWidth*k)/2,(h-bg.naturalHeight*k)/2,bg.naturalWidth*k,bg.naturalHeight*k);ctx.filter='none';if(reverse){photo=document.createElement('canvas');photo.width=w;photo.height=h;photo.getContext('2d').drawImage(layer,0,0);ctx.clearRect(0,0,w,h)}}else ctx.fillStyle=getComputedStyle(body).backgroundColor;
  deck.after(layer);document.querySelectorAll('.scenery').forEach(el=>el.remove());
  const size=Math.max(12,Math.round(Math.min(w,h)/26)),cells=[];
  const cx=(p.x+1)*w/2,cy=(1-p.y)*h/2;
