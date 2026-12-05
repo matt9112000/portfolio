@@ -34,6 +34,11 @@ const low=matchMedia('(prefers-reduced-motion: reduce)');
 function reveal(board){
  if(low.matches)return;
  const list=[...board.querySelectorAll('svg text')].filter(line=>line.textContent.trim()&&line.style.display!=='none').sort((a,b)=>Number(a.getAttribute('x'))-Number(b.getAttribute('x')));
+ if(document.documentElement.hasAttribute('data-mobile-lightweight')&&
+    matchMedia('(pointer:coarse), (max-width:650px)').matches){
+  for(const line of list)line.animate([{opacity:0},{opacity:1}],{duration:320,easing:'ease-out'});
+  return;
+ }
  const counts={};
  for(const line of list){
   const y=+line.getAttribute('y'),size=+line.getAttribute('font-size');

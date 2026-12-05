@@ -73,7 +73,9 @@
   const board = target.querySelector('.board');
   const image = board?.querySelector(':scope > img');
   const page = image?.getAttribute('src')?.match(/^motion\/(\d+)\.jpg$/)?.[1];
-  if (panels[page]) return revealPanels(image, panels[page]);
+  const light = document.documentElement.hasAttribute('data-mobile-lightweight') &&
+    matchMedia('(pointer:coarse), (max-width:650px)').matches;
+  if (panels[page] && !light) return revealPanels(image, panels[page]);
 
   const media = board?.matches('.stillBoard,.fileBoard,.inventory')
    ? [...board.querySelectorAll('.still, .archivePoster, .leaf:not([aria-hidden="true"]), .webWindow, .artPane')]
