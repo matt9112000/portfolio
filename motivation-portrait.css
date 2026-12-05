@@ -55,13 +55,81 @@
 }
 
 @media (max-width: 760px) and (orientation: portrait) {
+  #play.play {
+    --release-bottom: max(66px, calc(58px + env(safe-area-inset-bottom)));
+    scroll-margin-top: -55px;
+  }
+  #play.play #gesture {
+    gap: 4px;
+    padding: 3px 8px 3px 5px;
+    font-size: 11px;
+  }
+  #play.play #gesture svg { width: 20px; height: 20px; }
+  #play.play .arena #edit:not([hidden]) {
+    bottom: var(--release-bottom);
+    gap: 5px;
+    font-size: 12px;
+  }
+  #play.play #edit input {
+    width: min(30vw, 112px);
+    min-height: 30px;
+  }
+  #play.play #edit .cta,
+  #play.play #paperTools > label,
+  #play.play .tools > #done:not([hidden]) {
+    inline-size: auto;
+    min-block-size: 32px;
+    padding: 4px 10px !important;
+    font-size: 12px;
+    line-height: 1;
+    white-space: nowrap;
+  }
   #play.play .arena #art {
-    width: min(calc(100vw - 28px), 68svh);
+    width: min(calc(100vw - 28px), calc(100svh - 290px));
+  }
+  #play.play:has(#art:not([hidden])) .controls {
+    inset: 58px 14px var(--release-bottom);
   }
   #play.play:has(#art:not([hidden])) .controls .tools {
     position: absolute;
-    inset: calc(50svh + min(50vw - 14px, 34svh) - 48px) 0 auto;
+    inset: auto 0 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 5px;
     margin: 0;
-    padding: 0 42px 0 0;
+    padding: 0;
+    overflow: visible;
   }
+  #play.play #paperTools:not([hidden]) {
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin: 0;
+  }
+  #play.play #paperTools input {
+    width: 13px;
+    height: 13px;
+    margin: 0;
+  }
+}
+
+@media (max-width: 760px) and (orientation: portrait) {
+  #top { display: grid; align-items: end; position: relative; isolation: isolate; min-height: clamp(250px, 94vw, 480px); }
+  #top .slideImage { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -2; }
+  #top .slideImage img { width: 100%; height: 100%; object-fit: cover; }
+  #top .mobilePage {
+    margin: 0 auto;
+    padding: 44px 20px 22px;
+    background: linear-gradient(transparent, rgb(14 13 18 / 88%) 48%);
+  }
+  #top .mobilePage h2 { margin: 6px 0; }
+  #pass .story img, #pass .story figure:last-child img { max-height: 46svh; }
+  #night .mobileGame > img { max-height: 47svh; }
+  #reflection #phoneScenes { width: min(100%, 270px); margin-inline: auto; }
+}
+
+@media (max-width: 760px) and (orientation: portrait) {
+  #top .coverSubtitle { font-weight: 700; margin: 5px 0 9px; }
 }

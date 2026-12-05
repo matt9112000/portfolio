@@ -1,0 +1,37 @@
+/* 七案直式規範。保留原稿色彩、字型、標題層次與內文，不增寫圖說。
+   封面文字疊圖，內頁連續閱讀。圖框貼齊照片，去背圖、標誌與操作示意圖保留全貌。
+   雙欄圖說、內文各自對齊首行。單張圖說緊跟原圖，共用圖說只放在該組下方。
+   多張依比例分排，單張需細看的用輪播。並列影片同高，播放鍵緊鄰所屬影片。
+   圖片預載、解碼後只滑入一次，減少動態時直接顯示。遊戲及桌機不套用。 */
+@media (max-width:760px) and (orientation:portrait) {
+ :root { --folio-gap:clamp(16px,5vw,24px); --folio-frame:1.5px solid #000; }
+ .portrait-project .sheet { margin-bottom:0; }
+ .portrait-sheet .portrait-copy p:not(.portrait-caption),
+ .folio .mobilePage p, #pass .passInner .story figure p, #pass .passInner .sub,
+ #guide .guideSteps article p { font-size:12.5px!important; line-height:1.4!important; }
+ .portrait-sheet .portrait-copy .portrait-caption,.portrait-sheet .portrait-gallery-caption,
+ #pass .story figcaption { font-size:12px; line-height:1.3; margin:5px 0 0; }
+ .portrait-sheet .portrait-pair:not(:has(video)) { column-gap:var(--folio-gap); }
+ .portrait-sheet[data-artboard="5"] .portrait-pair { column-gap:6px; }
+ .portrait-sheet .portrait-pair > figure > .portrait-copy { margin-top:7px; }
+ .portrait-contact .still-wide { grid-column:1/-1; }
+ .portrait-contact button.portrait-photo-button img.portrait-photo { object-fit:cover; aspect-ratio:16/9; height:auto; }
+ .portrait-sheet .portrait-contact { gap:5px; }
+ .portrait-photo-row > figure { margin:0; align-self:start; }
+ .portrait-photo-row .portrait-photo-button { width:100%; }
+ .portrait-sheet .portrait-photo-row img.portrait-photo,
+ .portrait-sheet .portrait-film img.portrait-photo,
+ .portrait-archive-poster img.portrait-photo { height:auto; max-height:none; object-fit:cover; }
+ .portrait-film .portrait-actions { justify-content:center; margin:8px 0; }
+ .portrait-sheet .portrait-film .portrait-copy { margin-top:6px; }
+ .portrait-sheet .portrait-process,#pass .story img,#night .mobileGame > img {
+   border:var(--folio-frame); box-sizing:border-box; object-fit:cover;
+ }
+ #night .mobileGame > img { width:auto; max-width:100%; height:auto; margin-inline:auto; }
+ #pass .story figure { display:grid; justify-items:center; margin:0; }
+ #pass .story figure > :is(figcaption,p) { width:100%; }
+ #night .mobileGame .watchGame,#phoneScenes #playReel { font-size:12px; padding:6px 12px; border-radius:99px; }
+}
+@media (max-width:760px) and (orientation:portrait) and (prefers-reduced-motion:no-preference) {
+ img.await-photo { opacity:0; }
+}

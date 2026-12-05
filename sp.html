@@ -905,7 +905,8 @@ let deck=null,loaded;
 const dur=n=>matchMedia('(prefers-reduced-motion:reduce)').matches?1:n;
 function clearDeck(){deck?.remove();deck=null;body.classList.remove('preview');document.querySelectorAll('iframe.old').forEach(x=>x.remove())}
 function scrollCue(doc){
- if(phoneGraphics.matches&&doc.documentElement.hasAttribute('data-mobile-lightweight'))return;
+ if(doc.documentElement.classList.contains('portrait-project')||
+    phoneGraphics.matches&&doc.documentElement.hasAttribute('data-mobile-lightweight'))return;
  const win=doc.defaultView,root=doc.documentElement;
  const pair=doc.querySelector('#guide')?[doc.querySelector('header#top'),doc.querySelector('#guide')]:[...doc.querySelectorAll('.sheet')].slice(0,2);
  if(!pair[0]||!pair[1]||root.dataset.peek||win.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
@@ -1083,7 +1084,7 @@ function loadProject(i){
    resolve();
   };
  });
- frame.src=paths[i]+'.html?v=responsive-deck'+(chinese?'&lang=zh':'');body.append(frame);
+ frame.src=paths[i]+'.html?v=folio-portrait-1'+(chinese?'&lang=zh':'');body.append(frame);
 }
 
 let nextCurtain=null;

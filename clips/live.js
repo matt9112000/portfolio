@@ -14,8 +14,13 @@ function fit(){
  }
 }
 new ResizeObserver(fit).observe(win);
-function load(){if(iframe.isConnected)return;iframe.onload=()=>iframe.classList.add('ready');iframe.src=url;win.append(iframe);fit()}
+const portrait=matchMedia('(max-width:760px) and (orientation:portrait)');
+function load(){if(portrait.matches||iframe.isConnected)return;iframe.onload=()=>iframe.classList.add('ready');iframe.src=url;win.append(iframe);fit()}
 new IntersectionObserver(([e])=>{if(e.isIntersecting)load()},{rootMargin:'75% 0px'}).observe(board);
+portrait.addEventListener('change',()=>{
+ if(portrait.matches)iframe.remove();
+ else if(Math.abs(board.getBoundingClientRect().top)<innerHeight*1.75)load();
+});
 win.insertAdjacentHTML('afterend','<div class="artPane leftSide"></div><div class="artPane rightSide"></div>');
 for(const item of board.querySelectorAll('svg text,a,video')){
  const side=item.tagName==='text'?Number(item.getAttribute('x'))<990:parseFloat(item.style.left)<50;

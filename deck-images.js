@@ -1,5 +1,6 @@
 (() => {
  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+ const portrait = matchMedia('(max-width:760px) and (orientation:portrait)');
  const timing = {duration: 740, easing: 'cubic-bezier(.22,.61,.30,1)', fill: 'both'};
 
  // The original slide exports contain several photos in one raster.
@@ -69,6 +70,7 @@
  const entered = new Set();
 
  function prepare(target) {
+  if (target.matches('.portrait-static, #guide img, #pass img, #night.folio, #reflection.folio') && portrait.matches) return [];
   const box = (target.closest('#guide, #pass') || target).getBoundingClientRect();
   const board = target.querySelector('.board');
   const image = board?.querySelector(':scope > img');
@@ -138,4 +140,5 @@
  }
  applyMotionPreference();
  reducedMotion.addEventListener('change', applyMotionPreference);
+ portrait.addEventListener('change', applyMotionPreference);
 })();

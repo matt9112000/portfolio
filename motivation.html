@@ -199,7 +199,7 @@ body{padding-top:55px}
 #night .watchGame::before,#playReel::before{border-left-width:5px;border-block-width:3px;margin-right:4px}
 #projectTools{top:8px}
 }
-</style><link rel="stylesheet" href="motivation-portrait.css"><script>(()=>{const fit=()=>document.documentElement.style.setProperty('--deckScale',String(innerWidth/1280));fit();addEventListener('resize',fit)})();</script><div id="projectTools"  role="navigation" aria-label="Portfolio"><a href="projects.html">↖ Projects</a><button type="button" aria-label="Full screen" onclick="document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()">⛶</button></div><header id="top" class="folio">
+</style><link rel="stylesheet" href="motivation-portrait.css?v=folio-portrait-1"><link rel="stylesheet" href="portrait-rules.css?v=folio-portrait-1"><script defer src="portrait-motion.js?v=folio-portrait-1"></script><script>(()=>{const fit=()=>document.documentElement.style.setProperty('--deckScale',String(innerWidth/1280));fit();addEventListener('resize',fit)})();</script><div id="projectTools"  role="navigation" aria-label="Portfolio"><a href="projects.html">↖ Projects</a><button type="button" aria-label="Full screen" onclick="document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()">⛶</button></div><header id="top" class="folio">
  <div class="slideImage"><img class="widePage" fetchpriority="high" decoding="async" width="1760" height="990" src="assets/motivation/cover.webp" alt="MOTIVATION, May 2024. An interactive installation about the decisions a player makes before releasing the ball."><svg xmlns="http://www.w3.org/2000/svg" class="liveCopy" viewBox="0 0 1920 1080" fill="white"><text x="80.00" y="833.03" font-size="18.00" font-weight="700">INTERACTIVE INSTALLATION</text><text x="80.00" y="920.13" font-size="78.00" font-weight="700">MOTIVATION</text><text x="82.00" y="973.04" font-size="24.00" font-weight="400">The decisions a player makes before releasing the ball</text><text x="1190.00" y="889.03" font-size="18.00" font-weight="400" textLength="622.01" lengthAdjust="spacingAndGlyphs">A score tells us whether the ball went in. Watching a player approach the</text><text x="1190.00" y="911.89" font-size="18.00" font-weight="400" textLength="622.01" lengthAdjust="spacingAndGlyphs">basket, I was more interested in the decisions before the shot: when to</text><text x="1190.00" y="934.75" font-size="18.00" font-weight="400" textLength="622.01" lengthAdjust="spacingAndGlyphs">act, which path to imagine, and when to let go. I built MOTIVATION</text><text x="1190.00" y="957.61" font-size="18.00" font-weight="400" textLength="576.34" lengthAdjust="spacingAndGlyphs">around those decisions so that every attempt could leave a record.</text></svg></div>
  <div class="mobilePage"><small>INTERACTIVE INSTALLATION · MAY 2024</small><h2>MOTIVATION</h2><p>A score tells us whether the ball went in. Watching a player approach the basket, I was more interested in the decisions before the shot: when to act, which path to imagine, and when to let go.</p></div>
  </header><main><section id="guide" class="panel"><div class="guideInner">
@@ -234,6 +234,18 @@ body{padding-top:55px}
  <div class="mobilePage"><small>REFLECTION</small><h2>FROM THE WEBSITE TO THE COURT</h2><div id="phoneScenes"><img loading="lazy" decoding="async" width="925" height="936" src="assets/motivation/reflection-phone.webp" alt="Scenes from MOTIVATION Night"></div><h3>STEPPING ONTO THE COURT</h3><p>On the website, a swipe set the ball in motion. At the final event, players stepped onto the projected court and took a shot in front of others. I hoped they would remember that moment the next time they faced a challenge: the courage it took to step forward and shoot could help them take a first step in everyday life, too.</p></div></section>
  </main>
 <script src="zh.js?v=deck-bold-copy"></script><script>
+const coverCopy=document.querySelector('#top .mobilePage');
+const coverLines=[...document.querySelectorAll('#top .liveCopy text')].map(line=>line.textContent.trim()).filter(Boolean);
+if(coverLines.length>=4){
+ const [tag,title,subtitle,...paragraph]=coverLines;
+ const heading=coverCopy.querySelector('h2');
+ const sub=document.createElement('p');
+ sub.className='coverSubtitle';sub.textContent=subtitle;
+ coverCopy.querySelector('small').textContent=tag;
+ heading.textContent=title;heading.after(sub);
+ coverCopy.lastElementChild.textContent=paragraph.join(document.documentElement.lang==='zh-Hant'?'':' ');
+}
+
 const film=document.getElementById('recap'), trigger=document.getElementById('playReel');
 const player=document.getElementById('reelWindow'), closeFilm=document.getElementById('closeReel');
 const reel=player.parentElement, desktop=reel.parentElement, mobile=matchMedia('(max-width:760px) and (orientation:portrait)');
