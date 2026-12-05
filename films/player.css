@@ -17,3 +17,38 @@
 .viewer.closing{opacity:0;pointer-events:none}.viewer.closing .surface{transform:scale(.8)}
 @media(max-width:760px){.board .filmBtn{font-size:clamp(7px,1.8vw,10px);padding:.45em .7em}.viewer .dismiss{width:23px;height:23px;font-size:16px;top:3px;right:3px}.viewer.rasengan .surface{width:49%;top:0}.viewer.cambodia .surface{width:94%}.filmBtn.garage{bottom:1%;right:3%}.filmBtn.tv{left:3%;top:87%}}
 @media(prefers-reduced-motion:reduce){.viewer,.viewer .surface{transition:none}}
+
+dialog.viewer {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  width: min(94vw, 146svh);
+  max-width: 94vw;
+  max-height: 88svh;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  background: #000;
+}
+dialog.viewer:not([open]) {display:none}
+dialog.viewer::backdrop {background:#080a0fdd}
+dialog.viewer .surface {
+  top: auto;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+}
+dialog.viewer.rasengan {width:min(94vw,84svh)}
+dialog.viewer.rasengan .surface {aspect-ratio:1}
+dialog.viewer:is(.tv,.garage) {
+  inset: 0;
+  width: min(90vw, 47svh);
+}
+dialog.viewer:is(.tv,.garage) .surface {width:100%;height:auto;aspect-ratio:9 / 16}
+dialog.viewer .dismiss {
+  top: 6px;
+  right: 6px;
+  width: 44px;
+  height: 44px;
+  font-size: 23px;
+}

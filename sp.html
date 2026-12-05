@@ -324,7 +324,7 @@ function idlePaint(now){
 }
 function idleTick(now){
  idleFrame=0;
- if(state!=='ready'||quietMotion.matches)return;
+ if(state!=='ready'||quietMotion.matches||phoneGraphics.matches&&(index===0||index===1))return;
  if(!document.hidden&&!body.classList.contains('portrait')&&now-lastIdleDraw>=40){
   lastIdleDraw=now;idlePaint(now)
  }
@@ -413,9 +413,11 @@ function renderMotion(){
  const now=performance.now(),dt=now-lastRender;
  const pose=[yaw*6,pitch*5,zoom*5,lidAngle*3,focus*7,center,rig.position.y,rig.position.x];
  for(const c of cards)pose.push(c.position.x,c.position.y,c.position.z,c.rotation.x*2,c.rotation.y*2);
- const moving=!['ready','off','deck','loading','portrait'].includes(state)&&!matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const moving=!phoneGraphics.matches&&!['ready','off','deck','loading','portrait'].includes(state)&&!matchMedia('(prefers-reduced-motion: reduce)').matches;
  const w=Math.min(960,innerWidth),h=Math.round(w*innerHeight/innerWidth);
  if(!moving||!w||!h||(state==='boot'&&liftOff<.96)){trail.style.opacity='0';lastPose=null;return}
+ // Avoid copying the WebGL buffer while the device is already missing frames.
+ if(lastRender&&dt>48){trail.style.opacity='0';lastPose=null;lastRender=now;return}
  if(historyFrame.width!==w||historyFrame.height!==h){
   trail.width=historyFrame.width=w;trail.height=historyFrame.height=h;lastPose=null
  }
@@ -1047,19 +1049,43 @@ function syncAddress(i){
  if(i>=0)u.searchParams.set('project',paths[i]);else u.searchParams.delete('project');
  history.replaceState(null,'',u)
 }
+window.addEventListener('message', event => {
+ if(event.origin===location.origin&&event.source===deck?.contentWindow&&event.data?.type==='portfolio:deck-ready'&&event.data.url===deck.contentDocument?.URL){
+  deck.notifyReady();
+ }
+});
 function loadProject(i){
  const frame=deck=document.createElement('iframe');frame.id='deck';frame.className='waiting';frame.title=projects[i];frame.allowFullscreen=true;frame.inert=true;frame.tabIndex=-1;
- loaded=new Promise(resolve=>{frame.onload=()=>{if(deck!==frame)return;const doc=frame.contentDocument;
- if(doc){
- const current=paths.indexOf(doc.location.pathname.split('/').pop().replace(/\.html$/,''));
- if(chinese)doc.querySelectorAll('.end a').forEach(a=>{const u=new URL(a.href);u.searchParams.set('lang','zh');a.href=u.href});
- if(current>=0){index=current;frame.title=projects[current]}
- const footerLink=doc.querySelector('.end a[href*="projects.html"]');
- if(footerLink)footerLink.textContent=doc.documentElement.lang.startsWith('zh')?'↖ 返回預覽':'↖ Back to preview';
- if(state==='deck'){syncAddress(current);nextCurtain?.();scrollCue(doc);}else{const style=doc.createElement('style');const hold=doc.createElement('style');hold.id='coverHold';hold.textContent='.sheet:first-of-type .board svg,header#top .liveCopy,header#top .mobilePage{opacity:0!important}';doc.head.append(hold);style.id='hideTools';style.textContent='.tools,#projectTools,#spacePrompt{visibility:hidden!important}';doc.head.append(style)}
- doc.addEventListener('click',e=>nextProject(e,frame),true);doc.addEventListener('click',e=>{if(e.target.closest('a[href*="projects.html"]'))back(e)},true)}resolve()}});
- frame.src=paths[i]+'.html?v='+(i===0?'visible-copy':'inventory5')+(chinese?'&lang=zh':'');body.append(frame)
+ let initialized;
+ loaded=new Promise(resolve=>{
+  frame.notifyReady=frame.onload=()=>{
+   if(deck!==frame)return;
+   const doc=frame.contentDocument;
+   if(!doc||doc===initialized)return;
+   const current=paths.indexOf(doc.location.pathname.split('/').pop().replace(/\.html$/,''));
+   if(current<0)return;
+   initialized=doc;
+   if(chinese)doc.querySelectorAll('.end a').forEach(a=>{const u=new URL(a.href);u.searchParams.set('lang','zh');a.href=u.href});
+   index=current;frame.title=projects[current];
+   const footerLink=doc.querySelector('.end a[href*="projects.html"]');
+   if(footerLink)footerLink.textContent=doc.documentElement.lang.startsWith('zh')?'↖ 返回預覽':'↖ Back to preview';
+   if(state==='deck'){
+    syncAddress(current);nextCurtain?.();scrollCue(doc);
+   }else{
+    const hold=doc.createElement('style');hold.id='coverHold';
+    hold.textContent='.sheet:first-of-type .board svg,header#top .liveCopy,header#top .mobilePage{opacity:0!important}';
+    doc.head.append(hold);
+    const style=doc.createElement('style');style.id='hideTools';
+    style.textContent='.tools,#projectTools,#spacePrompt{visibility:hidden!important}';doc.head.append(style);
+   }
+   doc.addEventListener('click',e=>nextProject(e,frame),true);
+   doc.addEventListener('click',e=>{if(e.target.closest('a[href*="projects.html"]'))back(e)},true);
+   resolve();
+  };
+ });
+ frame.src=paths[i]+'.html?v=responsive-deck'+(chinese?'&lang=zh':'');body.append(frame);
 }
+
 let nextCurtain=null;
 function nextProject(e,frame){
  const a=e.target.closest('.end a');

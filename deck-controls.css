@@ -126,3 +126,6 @@ html:lang(zh) #play{
 #play #gesture svg{
  color:#20251b;
 }
+
+/* Fullscreen controls only appear when the device supports the action. */
+:is(nav.tools,#projectTools) > button[hidden] {display:none}

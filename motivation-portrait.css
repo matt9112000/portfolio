@@ -1,0 +1,67 @@
+@media (max-width: 760px) and (orientation: portrait) {
+  #top .liveCopy, #night .slideImage, #reflection .slideImage { display: none; }
+  .folio .mobilePage {
+    display: block;
+    width: 100%;
+    max-width: 34rem;
+    padding: 24px 20px 10px;
+  }
+  .mobilePage h2, #guide h2, #pass h2 {
+    font-size: clamp(24px, 7vw, 34px);
+    margin: 8px 0 12px;
+  }
+  .mobilePage p { font-size: 15px; line-height: 1.45; }
+  .mobilePage h3 { font-size: 17px; margin: 15px 0 6px; }
+  .mobilePage img { display: block; width: 100%; height: auto; }
+  .mobilePage .mobileGame { margin-top: 20px; }
+  .mobileGame > img { max-height: 64svh; object-fit: contain; }
+  #night .mobileGame .watchGame, #phoneScenes #playReel {
+    min-height: 44px;
+    margin: 0;
+    padding: 8px 12px;
+    font-size: 13px;
+  }
+  #phoneScenes .recap { left: 50%; }
+  #guide { zoom: 1; width: 100%; padding: 28px 20px; margin-bottom: 18px; }
+  #guide .guideSteps { grid-template-columns: 1fr; gap: 18px; margin-bottom: 20px; }
+  #guide .guideSteps article {
+    display: grid;
+    grid-template-columns: minmax(78px, 28%) 1fr;
+    gap: 12px;
+    align-items: center;
+    text-align: start;
+  }
+  #guide .guideSteps img { height: auto; max-height: 112px; }
+  #guide .guideSteps h3 { font-size: 15px; margin: 0 0 4px; }
+  #guide .guideSteps article p { width: auto; font-size: 14px; text-align: start; }
+  #pass { padding: 28px 20px 12px; }
+  #pass .passInner { width: 100%; max-width: 34rem; }
+  #pass .sub, #pass .story figure p, #pass .story figure:first-child p {
+    font-size: 15px;
+    line-height: 1.45;
+    text-align: start;
+  }
+  #pass .story { grid-template-columns: 1fr; gap: 24px; margin-top: 20px; }
+  #pass .story img, #pass .story figure:last-child img {
+    width: auto;
+    max-width: 100%;
+    max-height: 66svh;
+    height: auto;
+    margin-inline: auto;
+  }
+  #pass .story figcaption { font-size: 12px; margin: 9px 0 6px; }
+  #pass .story h3 { font-size: 17px; margin: 8px 0 6px; }
+  #pass #entryFrame { width: fit-content; max-width: 100%; margin-inline: auto; }
+}
+
+@media (max-width: 760px) and (orientation: portrait) {
+  #play.play .arena #art {
+    width: min(calc(100vw - 28px), 68svh);
+  }
+  #play.play:has(#art:not([hidden])) .controls .tools {
+    position: absolute;
+    inset: calc(50svh + min(50vw - 14px, 34svh) - 48px) 0 auto;
+    margin: 0;
+    padding: 0 42px 0 0;
+  }
+}
