@@ -1,0 +1,293 @@
+#play.play {
+  position: relative;
+  display: block;
+  isolation: isolate;
+  zoom: 1;
+  width: 100%;
+  height: 100svh;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  overflow: clip;
+  background: #08090b;
+  font-family: var(--release-ui-font);
+}
+
+#play.play:fullscreen {
+  height: 100%;
+}
+
+#play.play .stage {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+#play.play .stage::after {
+  content: "";
+  position: absolute;
+  z-index: 3;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(90deg, #08090be0, #08090b80 27%, transparent 48%);
+}
+
+#play.play .controls {
+  position: absolute;
+  z-index: 4;
+  inset: max(74px, 9svh) auto auto clamp(18px, 5vw, 90px);
+  width: min(29vw, 26rem);
+  padding: 0;
+  pointer-events: none;
+  text-shadow: 0 2px 12px #08090b;
+}
+
+#play.play .controls h2 {
+  font-family: Galyon, Arial, sans-serif;
+  font-weight: 700;
+  font-size: clamp(25px, 3vw, 52px);
+  line-height: 1.04;
+  margin: .35em 0;
+}
+
+#play.play .controls #prompt {
+  font-size: clamp(14px, 1.2vw, 19px);
+  text-align: start;
+  text-align-last: auto;
+}
+
+#play.play .tools :is(button,a,label,input,summary) {
+  pointer-events: auto;
+}
+
+#play.play .arena #art {
+  inset: 50% auto auto 50%;
+  width: min(100cqw, 100cqh);
+  height: auto;
+  transform: translate(-50%,-50%);
+  transition: opacity 450ms ease;
+}
+
+#play.play #arena.locked {
+  background: radial-gradient(ellipse at center, #34333c, #08090b 76%);
+}
+
+#play.play #arena.locked #art {
+  opacity: 0;
+}
+
+#releasePhone {
+  position: absolute;
+  z-index: 3;
+  inset: 46% auto auto 50%;
+  width: min(68cqw, 36cqh, 340px);
+  aspect-ratio: 1 / 2.06;
+  padding: 7px;
+  border: 1px solid #a3a5af;
+  border-radius: 14% / 7%;
+  background: linear-gradient(115deg, #a8aab5, #454754 25%, #17171a 72%, #a4a6af);
+  box-shadow: 0 22px 56px #000b, inset 0 0 0 2px #0e0e11;
+  transform: translate(-50%, -50%);
+  animation: releasePhoneIn 740ms cubic-bezier(.22,.75,.25,1) both;
+}
+
+@keyframes releasePhoneIn {
+  from { opacity: 0; transform: translate(-50%, -45%) perspective(850px) rotateY(-15deg) scale(.93); }
+}
+
+#releasePhone .phoneScreen {
+  position: relative;
+  height: 100%;
+  overflow: hidden;
+  border-radius: inherit;
+  background:
+    linear-gradient(#090a1b35, transparent 52%, #090a1b4a),
+    var(--wallpaper) center / 100% 100% no-repeat #0b0c13;
+  container-type: inline-size;
+}
+
+#releasePhone .phoneScreen::after {
+  content: "";
+  position: absolute;
+  z-index: 4;
+  top: 2.6%;
+  left: 35%;
+  width: 30%;
+  height: 3.7%;
+  border-radius: 999px;
+  background: #08090b;
+  pointer-events: none;
+}
+
+#play.play #releasePhone #lock {
+  inset: 0;
+  background: linear-gradient(#090a1b43, transparent 52%, #090a1b52);
+}
+
+#releasePhone #today {
+  padding-top: 21%;
+}
+
+#releasePhone #message {
+  animation: releaseMessageIn 390ms cubic-bezier(.22,.75,.25,1) 1100ms both;
+}
+
+@keyframes releaseMessageIn {
+  from { opacity: 0; visibility: hidden; transform: translateY(-18px); }
+  to { opacity: 1; visibility: visible; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #releasePhone { animation: none; }
+  #play.play .arena #art { transition: none; }
+  #releasePhone #message { animation-name: releaseMessageVisible; animation-duration: 1ms; }
+}
+
+@keyframes releaseMessageVisible {
+  from { visibility: hidden; }
+  to { visibility: visible; }
+}
+
+#play.play:has(#arena.locked) .controls,
+#play.play #arena.leaving .phoneCaption {
+  display: none;
+}
+
+#releasePhone .phoneCaption {
+  position: absolute;
+  top: calc(100% + 14px);
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(88cqw, 32rem);
+  text-align: center;
+}
+
+#play.play .phoneCaption #meaning {
+  position: static;
+  margin-inline: auto;
+  text-align: center;
+  visibility: visible;
+  font: 400 clamp(14px, 1.25vw, 18px)/1.35 var(--release-ui-font);
+}
+
+#play.play #paperOptions {
+  order: 1;
+  flex-basis: 100%;
+}
+
+#play.play #paperOptions summary {
+  width: max-content;
+  cursor: pointer;
+}
+
+#play.play #paperOptions[open] #paperTools {
+  margin-top: .5rem;
+  gap: 6px;
+}
+
+#play.play #releaseFullscreen {
+  position: absolute;
+  z-index: 5;
+  inset: auto max(14px, env(safe-area-inset-right)) max(14px, env(safe-area-inset-bottom)) auto;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  background: #101014;
+  color: #fff;
+  border: 1px solid #fff9;
+  border-radius: 50%;
+}
+
+#play.play #releaseFullscreen[hidden] {
+  display: none;
+}
+
+@media (max-width: 760px), (max-height: 560px) {
+  #play.play .stage::after {
+    background: linear-gradient(#08090bed, transparent 43%, transparent 69%, #08090bbb);
+  }
+
+  #play.play .controls {
+    inset: 58px 16px 14px;
+    width: auto;
+    display: flex;
+    flex-direction: column;
+  }
+
+  #play.play .controls #prompt {
+    max-width: 30ch;
+  }
+
+  #play.play .tools {
+    margin-top: auto;
+    padding-right: 48px;
+    gap: 6px;
+    max-height: 42svh;
+    overflow: auto;
+  }
+
+  #play.play :is(.tools,#paperTools) > :is(button,label,a):not([hidden]) {
+    inline-size: min(9.15rem, calc((100vw - 86px) / 2));
+    font-size: .875rem;
+  }
+
+}
+
+#play.play #gesture[data-step="result"] {
+  transition: left .28s ease, top .28s ease, opacity .16s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #play.play #gesture[data-step="result"] { transition: none; }
+}
+
+#play.play .arena #edit:not([hidden]) {
+  position: absolute;
+  inset: auto auto max(12px, env(safe-area-inset-bottom)) 50%;
+  z-index: 7;
+  display: grid;
+  justify-items: center;
+  gap: 14px;
+  width: max-content;
+  max-width: calc(100% - 16px);
+  transform: translateX(-50%);
+  color: #fff;
+  text-shadow: 0 1px 5px #000, 0 1px 12px #000;
+  font: 400 14px/1.2 var(--release-ui-font);
+}
+
+#play.play #edit > div {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 0;
+}
+
+#play.play #edit input {
+  width: min(28vw, 9rem);
+  margin: 0;
+}
+
+#play.play #number {
+  inline-size: 2ch;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+#play.play #edit .cta {
+  color: #141416;
+  background: #fff;
+  padding: 6px 12px;
+}
+
+#play.play .phoneCaption #meaning {
+  text-align: center !important;
+  text-align-last: center !important;
+  text-indent: 0;
+}
+
+#releasePhone .phoneScreen {
+  clip-path: inset(0 round 14% / 7%);
+}

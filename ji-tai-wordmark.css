@@ -1,0 +1,95 @@
+/* Both constructions use the same preview area in 01. */
+.board .jt-wordmark-stage {
+ position:absolute;
+ inset:20.26% auto auto 3.826%;
+ width:43.304%;
+ height:46.678%;
+ clip-path:inset(0);
+ visibility:hidden;
+ pointer-events:none;
+ z-index:1;
+}
+.jt-wordmark-stage::before {
+ content:"";
+ position:absolute;
+ inset:0;
+ background:#faf3e0;
+}
+.jt-wordmark-scene {
+ position:absolute;
+ inset:50% auto auto 50%;
+ width:62%;
+ height:55.7%;
+ transform:translate(-50%,-50%);
+}
+.board .jt-wordmark-scene svg {
+ overflow:visible;
+ opacity:1!important;
+}
+@media(prefers-reduced-motion:no-preference) {
+ .jt-story:is(.jt-wordmark-playing,.jt-wordmark-settled) .board > .jt-wordmark-stage {
+  visibility:visible;
+ }
+ .jt-wordmark-stage .jt-rail-pieces {opacity:0}
+ .jt-wordmark-settled .jt-rails {transform:translateX(440px) scaleX(.2967)}
+ .jt-wordmark-playing .jt-grid-trace {
+  stroke-dasharray:1;
+  stroke-dashoffset:1;
+  animation:jt-draw var(--time) var(--start) cubic-bezier(.35,0,.32,1) both;
+ }
+ .jt-wordmark-playing .jt-wordmark-x {animation:jt-show 180ms 6590ms ease-out both}
+ .jt-grid-guide {stroke-width:1.8;opacity:.55}
+ .jt-wordmark-playing .jt-plane {animation:jt-level 4760ms linear both}
+ .jt-wordmark-playing .jt-camera {animation:jt-track 4760ms linear both}
+ .jt-wordmark-playing .jt-far-glyph {animation:jt-close-gap 4700ms linear both}
+ .jt-wordmark-playing .jt-rails {animation:jt-contract-rails 4700ms linear both}
+ .jt-wordmark-playing .jt-rail-pieces {animation:jt-pieces 4650ms linear both}
+ .jt-wordmark-playing .jt-squeeze-guide {
+  animation:jt-squeeze-guide 1200ms 4760ms linear both;
+ }
+ .jt-wordmark-playing .jt-tail-strokes {
+  transform-origin:0 428px;
+  animation:jt-compress-tails 340ms 5110ms cubic-bezier(.32,.12,.25,1) both;
+ }
+ .jt-wordmark-playing .jt-pen {
+  stroke-dasharray:1;
+  stroke-dashoffset:1;
+  animation:jt-draw var(--time) var(--start) cubic-bezier(.3,.05,.48,1) forwards;
+ }
+ @keyframes jt-squeeze-guide {
+  0% {opacity:0;transform:translateY(0);animation-timing-function:cubic-bezier(.22,.65,.32,1)}
+  10% {opacity:1}
+  29.167% {transform:translateY(var(--touch));animation-timing-function:cubic-bezier(.32,.12,.25,1)}
+  57.5%,65% {transform:translateY(var(--press));animation-timing-function:cubic-bezier(.42,0,.34,1)}
+  100% {opacity:1;transform:translateY(0)}
+ }
+ @keyframes jt-compress-tails {
+  from {transform:scaleY(1.28205)}
+  to {transform:scaleY(1)}
+ }
+ @keyframes jt-level {
+  0%,80.5% {
+   transform:perspective(17em) rotateX(53deg) rotateZ(-13deg);
+   animation-timing-function:cubic-bezier(.38,.05,.28,1);
+  }
+  100% {transform:none}
+ }
+ @keyframes jt-track {
+  0%,18.55% {transform:translateX(245px);animation-timing-function:cubic-bezier(.45,.03,.25,1)}
+  61%,79.5% {transform:translateX(-1260px);animation-timing-function:cubic-bezier(.45,.03,.25,1)}
+  100% {transform:translateX(0)}
+ }
+ @keyframes jt-close-gap {
+  0%,81.45% {transform:translateX(1170px);animation-timing-function:cubic-bezier(.4,.04,.25,1)}
+  100% {transform:translateX(0)}
+ }
+ @keyframes jt-contract-rails {
+  0%,81.45% {transform:translateX(440px) scaleX(1);animation-timing-function:cubic-bezier(.4,.04,.25,1)}
+  100% {transform:translateX(440px) scaleX(.2967)}
+ }
+ @keyframes jt-pieces {
+  0%,13% {opacity:0}
+  18%,83% {opacity:1}
+  100% {opacity:0}
+ }
+}

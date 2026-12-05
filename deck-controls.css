@@ -1,0 +1,128 @@
+/* The white, outlined treatment used by the cartridge captions. */
+:is(
+ button:not(.leaf,.still,.jt-trigger,#throw,.filmBtn,#spacePrompt button,:has(img,picture,video,canvas)),
+ input:is([type="button"],[type="submit"],[type="reset"]),
+ [role="button"]:not(.leaf,img,video,canvas,:has(img,picture,video,canvas)),
+ a:is(.cta,.directGame,.external):not(:has(img,picture,video,canvas)),
+ :is(.tools,.end,#projectTools) a:not(:has(img,picture,video,canvas)),
+ #paperTools label:has(input[type="radio"]),
+ #throw b
+){
+ background-color:#fff!important;
+ color:#000!important;
+ border-color:#000!important;
+ border-radius:999px!important;
+ box-shadow:none!important;
+ text-shadow:none!important;
+ text-decoration:none!important;
+}
+
+:is(a:is(.cta,.directGame,.external):not(:has(img,picture,video,canvas)),.end a:not(:has(img,picture,video,canvas)),#throw b){
+ padding:.2em .72em .24em;
+}
+
+#paperTools label:has(input[type="radio"]){
+ display:inline-flex;
+ align-items:center;
+ gap:.35em;
+ padding:.2em .72em .24em;
+ cursor:pointer;
+}
+
+:is(
+ button:not(.leaf,.still,.jt-trigger,#throw,.filmBtn,#spacePrompt button,:has(img,picture,video,canvas)),
+ input:is([type="button"],[type="submit"],[type="reset"]),
+ [role="button"]:not(.leaf,img,video,canvas,:has(img,picture,video,canvas)),
+ a:is(.cta,.directGame,.external):not(:has(img,picture,video,canvas)),
+ :is(.tools,.end,#projectTools) a:not(:has(img,picture,video,canvas))
+):is(:hover,:focus-visible):not(:disabled),
+#paperTools label:has(input[type="radio"]:is(:checked,:focus-visible)),
+#throw:is(:hover,:focus-visible) b{
+ background-color:#beff50!important;
+}
+
+:is(button:not(.leaf,.still,.jt-trigger,#throw,.filmBtn,#spacePrompt button,:has(img,picture,video,canvas)),a:is(.cta,.directGame,.external):not(:has(img,picture,video,canvas)),:is(.tools,.end,#projectTools) a:not(:has(img,picture,video,canvas))):focus-visible,
+#paperTools label:has(input[type="radio"]:focus-visible),
+#throw:focus-visible b{
+ outline:2px solid #111;
+ outline-offset:2px;
+}
+
+
+/* Give both header controls the same centered text and breathing room. */
+:is(nav.tools,#projectTools){
+ align-items:center!important;
+ gap:8px!important;
+ top:max(14px,1.5vh);
+}
+
+:is(nav.tools,#projectTools)>:is(a,button){
+ display:inline-flex;
+ align-items:center;
+ justify-content:center;
+ min-height:36px;
+ padding:7px 13px!important;
+ line-height:1.15!important;
+ white-space:nowrap;
+}
+
+:is(nav.tools,#projectTools)>button[aria-label]{
+ min-width:36px;
+}
+
+@media(max-width:760px){
+ :is(nav.tools,#projectTools)>:is(a,button){
+  min-height:32px;
+  padding:6px 11px!important;
+ }
+ :is(nav.tools,#projectTools)>button[aria-label]{min-width:32px}
+}
+
+/* Release replaces labels as the interaction advances. Keep its actions stable. */
+#play .tools{
+ --release-action-width:9.15rem;
+}
+
+#play .tools>:is(button,a):not([hidden]),
+#play #paperTools>:is(button,label):not([hidden]){
+ box-sizing:border-box;
+ display:inline-flex;
+ align-items:center;
+ justify-content:center;
+ inline-size:var(--release-action-width);
+ max-inline-size:100%;
+ min-block-size:2.55rem;
+ padding:.38em .55em!important;
+ font-size:1rem;
+ line-height:1.15;
+ text-align:center;
+ white-space:normal;
+}
+
+/* Use the same UI families as the cartridge screen, including in-game cues. */
+#play{
+ --release-ui-font:"Apfel Grotezk",Arial,sans-serif;
+}
+
+html:lang(zh) #play{
+ --release-ui-font:"Source Han Sans TC","Apfel Grotezk",Arial,sans-serif;
+}
+
+#play :is(.tools,.tools button,.tools a,.tools label,.tools output,#phase,#meter,#note,#gesture,#lock #today,#lock #message,#lock #message *,#throw b){
+ font-family:var(--release-ui-font)!important;
+ font-weight:400!important;
+}
+
+#play #gesture{
+ background:#fff;
+ color:#000;
+ border:1px solid #000;
+ border-radius:999px;
+ gap:5px;
+ padding:4px 9px 4px 5px;
+ text-shadow:none;
+}
+
+#play #gesture svg{
+ color:#20251b;
+}

@@ -1,0 +1,9 @@
+@font-face{font-family:"Apfel Grotezk";src:url("assets/ApfelGrotezk-Regular.woff2") format("woff2");font-weight:400;font-display:swap}
+html:lang(en) :is(body>header:not(#top),main>header,main:has(>.bottom)>section,main>.bottom,.home .row,.home .bar,.home footer,.tools,#projectTools,.end,#profile,#row .cart span,.notes,#power,#action,#credit,#hint),
+html:lang(en) :is(body>header:not(#top),main>header,main:has(>.bottom)>section,main>.bottom,.home .row,.home .bar,.home footer,.tools,#projectTools,.end,#profile,.notes) :is(a,button,h1,h2,p,span,small,strong,b,em,div,article,section){
+ font-family:"Apfel Grotezk",Arial,sans-serif!important;letter-spacing:-.04em!important;font-weight:400!important
+}
+html:lang(zh) body [data-ui-latin][data-ui-latin],html:lang(zh) body ui-latin{
+ font-family:"Apfel Grotezk",Arial,sans-serif!important;font-weight:400!important;letter-spacing:-.04em!important
+}
+ui-latin{font-size:inherit;line-height:inherit}

@@ -1,4 +1,6 @@
 function typeLine(line){
+ const length=line.textContent.trim().length;
+ if(!length||line.style.display==='none')return;
  const size=+line.getAttribute('font-size'),y=+line.getAttribute('y'),x=+line.getAttribute('x');
  const caption=size<=15,subtitle=size>=23;
  let start=caption?300:subtitle?270:470;
@@ -23,7 +25,6 @@ function typeLine(line){
  const {clip,rect}=line._reveal;
  if(line._anim)line._anim.cancel();
  line.setAttribute('clip-path','url(#'+clip.id+')');
- const length=line.textContent.length;
  const a=line._anim=rect.animate([{transform:'scaleX(0)'},{transform:'scaleX(1)'}],{delay:start,duration:Math.min(540,length*(caption?9:subtitle?14:11)),easing:'steps('+length+',end)',fill:'backwards'});
  a.onfinish=()=>{if(line._anim===a)line.removeAttribute('clip-path')};
 }
@@ -32,7 +33,7 @@ typeLine.serial=0;
 const low=matchMedia('(prefers-reduced-motion: reduce)');
 function reveal(board){
  if(low.matches)return;
- const list=[...board.querySelectorAll('svg text')].sort((a,b)=>Number(a.getAttribute('x'))-Number(b.getAttribute('x')));
+ const list=[...board.querySelectorAll('svg text')].filter(line=>line.textContent.trim()&&line.style.display!=='none').sort((a,b)=>Number(a.getAttribute('x'))-Number(b.getAttribute('x')));
  const counts={};
  for(const line of list){
   const y=+line.getAttribute('y'),size=+line.getAttribute('font-size');
@@ -58,12 +59,20 @@ function reveal(board){
  }
 }
 const observer=new IntersectionObserver(entries=>entries.forEach(e=>{
+ if(e.target.hasAttribute('data-entrance-hold'))return;
  if(e.isIntersecting&&e.intersectionRatio>=.11) {
-  if(!e.target.dataset.played){reveal(e.target);e.target.dataset.played='1'}
+  if(!e.target.dataset.played){e.target.dataset.played='1';reveal(e.target)}
  }else if(!e.isIntersecting)delete e.target.dataset.played
 }),{threshold:[0,.11]});
 document.querySelectorAll('.sheet,.row,header,footer').forEach(el=>{
- if(el.matches('.sheet'))observer.observe(el);
+ if(el.matches('.sheet')){
+  if(el.hasAttribute('data-static-deck'))return;
+  observer.observe(el);
+  el.addEventListener('deck:entrance-ready',()=>{
+   observer.unobserve(el);
+   observer.observe(el);
+  });
+ }
  else if(!low.matches)el.animate([{opacity:0,transform:'translateY(6px)'},{opacity:1,transform:'none'}],{duration:390,delay:Math.max(0,[...document.querySelectorAll('.row')].indexOf(el))*55,fill:'backwards'})
 });
 const preview=document.querySelector('.preview');

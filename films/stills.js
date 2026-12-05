@@ -1,6 +1,9 @@
 (()=>{
 const b=document.querySelectorAll('.sheet .board')[1],img=b.querySelector('img'),c=img.src.endsWith('20.jpg');
 const xs=c?[30,162.5,295.5,428,561]:[30,196,362,528],ys=c?[92,183.5,275]:[111.5,228],w=c?128.5:162,h=c?76:93;
+// The contact sheets have a baked-in frame around each still. Sample inside it.
+const inset=c?2.2:2.8;
+const cropWidth=w-2*inset,cropHeight=h-2*inset;
 const css=document.createElement('style');
 css.textContent=`
 .stillBoard{background:var(--bg);container-type:inline-size}
@@ -8,6 +11,7 @@ css.textContent=`
 .stillBoard:not(.unfold) svg text.rowLabel{visibility:hidden}
 .stillBoard .foldKey{position:absolute;top:5%;right:4.3%;border:1px solid #8889;color:white;background:#101014;border-radius:40px;font:700 clamp(11px,1.12cqw,20px)/1 Galyon,sans-serif;padding:.65em 1em;z-index:3}
 .stillBoard .still{position:absolute;padding:0;border:0;box-shadow:0 .4cqw 1.3cqw #0004;transition:transform .58s cubic-bezier(.22,.75,.23,1),box-shadow .3s;transform:var(--pile);background-repeat:no-repeat}
+.stillBoard .still::after{content:"";position:absolute;inset:0;border:1.5px solid #000;pointer-events:none}
 .stillBoard.unfold .still{transform:none;box-shadow:none}
 .stillBoard.unfold .still.big{transform:scale(1.34);z-index:3;box-shadow:0 .5cqw 2cqw #0006;transition-duration:.22s}
 @media(prefers-reduced-motion:reduce){.stillBoard .still{transition:none}}
@@ -19,7 +23,7 @@ function set(open){stopCycle();clear();b.classList.toggle('unfold',open);key.tex
 ys.forEach((y,r)=>xs.forEach((x,j)=>{
 const i=cards.length,a=document.createElement('button');a.className='still';
 const dx=i?Math.sin(i*4.1)*62:0,dy=i?Math.cos(i*2.25)*19:0,angle=i?Math.sin(i*2.54)*13:-3;
-a.style.cssText='left:'+x/7.2+'%;top:'+y/3.8625+'%;width:'+w/7.2+'%;height:'+h/3.8625+'%;background-image:url("'+img.src+'");background-size:'+72000/w+'% '+38625/h+'%;background-position:'+100*x/(720-w)+'% '+100*y/(386.25-h)+'%;transform-origin:'+(j===0?'left':j===xs.length-1?'right':'center')+' center;';
+a.style.cssText='left:'+x/7.2+'%;top:'+y/3.8625+'%;width:'+w/7.2+'%;height:'+h/3.8625+'%;background-image:url("'+img.src+'");background-size:'+72000/cropWidth+'% '+38625/cropHeight+'%;background-position:'+100*(x+inset)/(720-cropWidth)+'% '+100*(y+inset)/(386.25-cropHeight)+'%;transform-origin:'+(j===0?'left':j===xs.length-1?'right':'center')+' center;';
 // Keep the pile centered regardless of the edge used for enlargement.
 a.style.transformOrigin='center';
 a.style.setProperty('--pile','translate('+100*(360+dx-x-w/2)/w+'%,'+100*(211+dy-y-h/2)/h+'%) rotate('+angle+'deg) scale('+(c?1.91:1.46)+')');

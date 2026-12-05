@@ -1,29 +1,55 @@
 function makePlayer(){
- const pivot=new T.Group(),grip=new T.Group();
- scene.add(pivot);pivot.add(rig);base.add(grip);
+ const grip=new T.Group();
+ base.add(grip);
  const V=(...v)=>new T.Vector3(...v);
- const bust=sculptPortrait(T,draw);
- const sleeveFabric=bust.cloth.clone();sleeveFabric.map=bust.cloth.map.clone();sleeveFabric.map.repeat.set(4.1,2.75);
- const flesh=bust.skin.clone();flesh.vertexColors=true;flesh.color.setHex(0xe9a785);flesh.roughness=.98;flesh.envMapIntensity=.7;
- flesh.onBeforeCompile=shader=>{
-  shader.fragmentShader=shader.fragmentShader.replace('#include <opaque_fragment>',`
-    vec2 cell=floor(gl_FragCoord.xy/2.);
-    float dither=fract(dot(mod(cell,4.),vec2(.5,.75)))-.5;
-    outgoingLight=floor(outgoingLight*70.+.5+dither*.32)/70.;
-    #include <opaque_fragment>
+ const turnAxis=V(0,1,0),rollAxis=V(0,0,1),turnRotation=new T.Quaternion(),forwardView=new T.Quaternion();
+ const coat=new T.MeshBasicMaterial({color:0x302c31,toneMapped:false});
+ const cuffFabric=new T.MeshBasicMaterial({color:0x686469,toneMapped:false});
+ const flesh=new T.MeshBasicMaterial({vertexColors:true,color:0xe9ab89,side:T.DoubleSide,toneMapped:false});
+ // Let the shared color texture show through the faceted hand lighting.
+ function shadeHand(shader){
+  shader.vertexShader='varying vec3 handView;\n'+shader.vertexShader.replace('#include <project_vertex>',
+   '#include <project_vertex>\nhandView=mvPosition.xyz;');
+  shader.fragmentShader='varying vec3 handView;\n'+shader.fragmentShader.replace('#include <opaque_fragment>',`
+   vec3 facet=normalize(cross(dFdx(handView),dFdy(handView)));
+   float light=max(0.,dot(facet,normalize(vec3(-.35,.62,.70))));
+   outgoingLight*=.70+.33*light;
+   #include <opaque_fragment>
   `);
- };
+ }
+ flesh.onBeforeCompile=shadeHand;
+ const nailMat=flesh.clone();
+ nailMat.onBeforeCompile=shadeHand;
+ const placeCharacter=loadLiTingtron(T,scene,draw,map=>{
+  for(const material of [coat,cuffFabric,flesh,nailMat]){
+   material.map=map;
+   material.color.setHex(0xffffff);
+   material.needsUpdate=true;
+  }
+  nailMat.color.setHex(0xffeee4);
+ });
+ function atlasSurface(geometry,region){
+  const uv=geometry.getAttribute('uv');
+  for(let i=0;i<uv.count;i++){
+   uv.setXY(i,...region(1-uv.getY(i),.5+.5*Math.sin(uv.getX(i)*Math.PI*2)));
+  }
+  return geometry
+ }
  function tint(g,levels){
   const colors=[];
   for(let i=0;i<g.attributes.position.count;i++){
-   const f=levels(i);colors.push(f,Math.pow(f,1.36),Math.pow(f,1.68))
+   const f=.35+.65*levels(i);colors.push(f,f,f)
   }
   g.setAttribute('color',new T.Float32BufferAttribute(colors,3))
  }
  // A common palm grid splits at the interdigital webs into four curved, tapered digits.
  function palm(parent,s){
-  const pts=[],faces=[];
-  function vertex(x,y,z){pts.push(s*x,y,z);return pts.length/3-1}
+  const pts=[],faces=[],uv=[];
+  function vertex(x,y,z){
+   pts.push(s*x,y,z);
+   uv.push(...liTingtronAtlas.skin(T.MathUtils.clamp((x-.7)/5.5,0,1),T.MathUtils.clamp((z-2)/7,0,1)));
+   return pts.length/3-1
+  }
   function quad(a,b,c,d){faces.push(a,b,c,a,c,d)}
   const layers=[];
   for(const [x,y,z,width,depth] of [[5.08,-.24,7.72,1.22,.91],[4.84,-.42,6.81,1.4,.98],[4.65,-.85,5.8,1.73,.99],[4.49,-1.37,4.86,1.95,.78],[4.31,-1.83,4.35,1.97,.54]]){
@@ -59,13 +85,25 @@ function makePlayer(){
    });
    for(let q=1;q<9;q++)faces.push(prev[0],prev[q+1],prev[q])
   }
-  const geo=new T.BufferGeometry();geo.setAttribute('position',new T.Float32BufferAttribute(pts,3));geo.setIndex(faces);tint(geo,i=>i<170?1-.35*Math.abs((i%17)-8)/8:[.72,.89,.8,1,.77,.93,.8,.96,1,.95][Math.floor((i-170)%100/10)]);geo.computeVertexNormals();parent.add(new T.Mesh(geo,flesh))
+  const geo=new T.BufferGeometry();geo.setAttribute('position',new T.Float32BufferAttribute(pts,3));geo.setIndex(faces);geo.setAttribute('uv',new T.Float32BufferAttribute(uv,2));tint(geo,i=>{
+   if(i<170)return .96-.40*Math.abs((i%17)-8)/8;
+   const finger=(i-170)%100,ring=Math.floor(finger/10),side=finger%10;
+   const joint=[.71,.86,.76,.98,.71,.9,.76,.98,.94,.81][ring];
+   return joint*(.70+.30*Math.max(0,Math.cos((side-2)*Math.PI/5)));
+  });geo.computeVertexNormals();parent.add(new T.Mesh(geo,flesh))
  }
  function articulatedThumb(parent,s){
   const geom=new T.BufferGeometry(),v=new T.BufferAttribute(new Float32Array(11*12*3),3),ix=[];
   for(let j=0;j<10;j++)for(let k=0;k<12;k++){const a=j*12+k,b=j*12+(k+1)%12;ix.push(a,b,a+12,b,b+12,a+12)}
-  geom.setAttribute('position',v);geom.setIndex(ix);tint(geom,i=>[.82,.93,1,.98,.97,.62,.91,.98,1,.96,.88][Math.floor(i/12)]);
-  const nailMat=flesh.clone();nailMat.onBeforeCompile=flesh.onBeforeCompile;nailMat.color.setHex(0xf2bfa7);
+  geom.setAttribute('position',v);geom.setIndex(ix);tint(geom,i=>{
+   const joint=[.63,.77,.92,.96,.91,.67,.84,.97,1,.89,.77][Math.floor(i/12)];
+   return joint*(.70+.30*Math.max(0,Math.cos((i%12)*Math.PI/6)));
+  });
+  const uv=[];
+  for(let j=0;j<=10;j++)for(let k=0;k<12;k++){
+   uv.push(...liTingtronAtlas.skin(.5+.5*Math.sin(k*Math.PI/6),j/10));
+  }
+  geom.setAttribute('uv',new T.Float32BufferAttribute(uv,2));
   const mesh=new T.Mesh(geom,[flesh,nailMat]);mesh.frustumCulled=false;parent.add(mesh);
   let start=0,material=0;
   for(let i=0;i<120;i++){
@@ -95,31 +133,16 @@ function makePlayer(){
  for(const s of [-1,1]){
   const hand=new T.Group();grip.add(hand);palm(hand,s);
   const thumb=articulatedThumb(hand,s);
-  const sleeve=new T.Mesh(new T.CylinderGeometry(1.55,1.88,7,32,5,true),sleeveFabric);
+  const sleeve=new T.Mesh(atlasSurface(new T.CylinderGeometry(1.55,1.88,7,8,1),liTingtronAtlas.coat),coat);
   sleeve.rotation.order='YXZ';sleeve.rotation.set(-1.42,s*.28,0);
   sleeve.position.set(s*5.03,-.66,6.94).addScaledVector(V(0,1,0).applyQuaternion(sleeve.quaternion),-3.72);
   hand.add(sleeve);
-  const cuff=new T.Mesh(new T.CylinderGeometry(1.58,1.66,.82,24,1,true),sleeveFabric.clone());
-  cuff.material.map=sleeveFabric.map.clone();cuff.material.map.repeat.set(4,.32);
+  const cuff=new T.Mesh(atlasSurface(new T.CylinderGeometry(1.58,1.66,.82,8,1),liTingtronAtlas.cuff),cuffFabric);
   cuff.position.set(s*5.03,-.66,6.94);cuff.rotation.order='YXZ';cuff.rotation.set(-1.42,s*.28,0);hand.add(cuff);
   hands.push({hand,s,thumb})
  }
  let hold=0,turn=0,busy=false,weight=0,button=null;
  function update(){
-  pivot.rotation.y=turn*Math.PI;pivot.scale.setScalar(1-.49*turn);
-  const narrow=innerWidth/innerHeight<=.8;
-  const settle=Math.max(0,(turn-.54)/.46);
-  const shift=settle*settle*(3-2*settle);
-  pivot.scale.multiplyScalar(1-(narrow?.45:.06)*shift);
-  const unitSize=scale*37,ratio=innerWidth/innerHeight;
-  pivot.position.set(narrow?0:-innerWidth/unitSize*(.24*Math.sin(Math.PI*turn)+.235*shift),narrow?innerHeight*.18/unitSize*shift:-turn*1.15,turn*6);
-  rig.position.y-=shift*(narrow?52:33);rig.scale.multiplyScalar(1-.29*turn);
-  const pixel=turn>.01;
-  const block=Math.max(2,Math.round(Math.min(innerHeight,innerWidth*1.36)/168));
-  const targetRatio=pixel?1/block:Math.min(devicePixelRatio,2);
-  if(renderer.getPixelRatio()!==targetRatio)renderer.setPixelRatio(targetRatio);
-  cn.style.imageRendering=pixel?'pixelated':'auto';cn.style.filter='none';
-  cn.style.clipPath=narrow&&turn>.55?'inset(0 0 '+(43*Math.min(1,(turn-.55)/.32))+'% 0)':'none';
   grip.visible=hold>0;
   if(!grip.visible)return;
   grip.updateWorldMatrix(true,false);
@@ -143,35 +166,31 @@ function makePlayer(){
   }
  }
  const name=$('playerName');
+ const profile=$('profile');
+ const title=profile.querySelector('h1');
+ const syncPhotoWidth=new ResizeObserver(([entry])=>{
+  const width=entry.borderBoxSize?.[0]?.inlineSize??title.offsetWidth;
+  if(width>0)profile.style.setProperty('--bio-photo-size',width+'px')
+ });
+ syncPhotoWidth.observe(title,{box:'border-box'});
  let saved;
  async function toggle(){
   if(busy||!modelReady||!['off','ready','portrait'].includes(state))return;
   busy=true;drag=null;const back=turn===1;
   if(!back){
-   saved={state,view:[yaw,pitch,zoom,center,focus,lidAngle],cards:cards.map(c=>({visible:c.visible,p:c.position.clone(),s:c.scale.x}))};
+   saved=state;
    stopGuide();stopSlides();row.inert=true;body.classList.add('portrait');
   }
   state='portrait';$('profile').inert=true;body.classList.remove('showBio');
-  const moveCards=t=>cards.forEach((c,j)=>{
-   if(j===index||!saved.cards[j].visible)return;
-   const a=saved.cards[j],v=Math.max(0,Math.min(1,(t-j*.035)/.79));
-   c.position.copy(a.p);c.position.y+=v*v*13;c.scale.setScalar(a.s*(1-v));c.visible=v<1
-  });
-
-  const from=saved.view,to=[0,-.22,1,0,0,-.91];
-  await tween(dur(1080),t=>{
-   turn=back?1-t:t;
-   if(saved.state==='ready')moveCards(Math.min(1,turn*3.2));
-   if(saved.state==='off')hold=Math.min(1,turn*2.6);
-   [yaw,pitch,zoom,center,focus,lidAngle]=from.map((v,i)=>v+(to[i]-v)*turn);
-
-  });
+  await tween(dur(760),t=>{turn=back?1-t:t});
   if(back){
 
-   body.classList.remove('portrait');row.inert=false;state=saved.state;
+   body.classList.remove('portrait');row.inert=false;state=saved;
    if(index>=0)startSlides(index);if(state==='off'){guideSwitch();hintA(true)}
    name.focus({preventScroll:true})
-  }else{body.classList.add('showBio');$('profile').inert=false}
+  }else{
+   body.classList.add('showBio');$('profile').inert=false;
+  }
   busy=false;name.setAttribute('aria-pressed',String(!back));draw()
  }
  $('bioBack').onclick=toggle;
@@ -179,5 +198,15 @@ function makePlayer(){
  document.addEventListener('keydown',e=>{if(!turn&&!busy)return;if(e.key==='Tab'||e.key==='Enter'||e.key===' ')return;e.stopImmediatePropagation();if(e.key==='Escape'||e.code==='KeyB')toggle()},true);
  cn.addEventListener('pointerdown',e=>{if(turn||busy){e.stopImmediatePropagation();if(!busy)toggle()}},true);
  cn.addEventListener('wheel',e=>{if(turn||busy)e.stopImmediatePropagation()},true);
- return {renderBust(){bust.render(turn,camera)},update,grip(v){hold=Math.max(0,Math.min(1,v))},press(k,v){button=k;weight=Math.max(0,v)}}
+ function renderScene(){
+  if(!turn){renderer.render(scene,camera);return}
+  placeCharacter(camera);
+  forwardView.copy(camera.quaternion);
+  const roll=camera.rotation.z;
+  camera.quaternion.premultiply(turnRotation.setFromAxisAngle(turnAxis,turn*Math.PI));
+  camera.quaternion.multiply(turnRotation.setFromAxisAngle(rollAxis,-roll*turn));
+  try{renderer.render(scene,camera)}finally{camera.quaternion.copy(forwardView);placeCharacter(camera,false)}
+ }
+ return {renderScene,heading:()=>turn*Math.PI,update,grip(v){hold=Math.max(0,Math.min(1,v))},press(k,v){button=k;weight=Math.max(0,v)}}
+
 }
