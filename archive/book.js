@@ -20,6 +20,10 @@ const pages=cols.map((x,i)=>{
 });
 root.insertAdjacentHTML('beforeend','<div class="toolbar"><button aria-label="Previous spread">←</button><button aria-label="Pause automatic turning">Ⅱ</button><button aria-label="Next spread">→</button><button class="switch">Expand ↗</button></div><div class="status"></div>');
 const [prev,pause,next,toggle]=root.querySelectorAll('.toolbar button'),status=root.querySelector('.status');
+const mobileCaption=document.createElement('div');
+mobileCaption.className='bookCaption';
+const seriesTitle=document.createElement('div'),pageRange=document.createElement('div');
+mobileCaption.append(seriesTitle,pageRange);root.append(mobileCaption);
 function clear(){pages.forEach(p=>p.classList.remove('peek'))}
 const cover=document.createElement('video');
 cover.muted=true;cover.defaultMuted=true;cover.playsInline=true;cover.preload='metadata';cover.poster='archive/1.jpg';cover.src='archive/cover.mp4';cover.setAttribute('aria-hidden','true');pages[0].append(cover);
@@ -54,11 +58,14 @@ function schedule(){
 function draw(){
  pages.forEach((b,i)=>{
  const left=i%2===1,shown=spread||(step===0?i===0:i===2*step||i===2*step-1);
- const pos=step===0?50.5: left?39.5:61.5;
- b.style.left=pos+'%';b.style.opacity=shown?1:0;b.style.zIndex=shown?4:1;
+ const pos=step===0?'var(--book-cover,50.5%)':left?'var(--book-left,39.5%)':'var(--book-spine,61.5%)';
+ b.style.left=pos;b.style.opacity=shown?1:0;b.style.zIndex=shown?4:1;
  b.tabIndex=shown?0:-1;b.setAttribute('aria-hidden',String(!shown));b.style.transform='translateX('+(shown?0:(i*0.16))+'%)';
  });
  sound.hidden=spread||step!==0||!!turn;
+ const zh=document.documentElement.lang==='zh-Hant'||new URLSearchParams(location.search).get('lang')==='zh';
+ seriesTitle.textContent=step===0?(zh?'02 / FILE 001 封面':'02 / FILE 001 COVER'):(zh?'03 / Dream 50 攝影系列':'03 / Dream 50 Photo Series');
+ pageRange.textContent=step===0?'':(2*step)+' — '+(2*step+1);
  status.textContent=step===0?'FILE 001  /  COVER':(2*step)+' — '+(2*step+1);
  toggle.textContent=spread?'Collapse ↙':'Expand ↗';toggle.setAttribute('aria-expanded',spread);
  pause.innerHTML=playing?'Ⅱ':'<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path fill="currentColor" d="M2 1L11 6L2 11Z"/></svg>';pause.setAttribute('aria-label',playing?'Pause automatic turning':'Resume automatic turning');
@@ -78,7 +85,7 @@ function go(dir){
  if(before===0)cover.pause();
  if(reduce.matches||Math.abs(before-step)>1){draw();schedule();return}
  const id=++serial,forward=dir>0,index=forward?before*2:step*2;
- const f=turn=document.createElement('div');f.className='turn';f.style.left='61.5%';
+ const f=turn=document.createElement('div');f.className='turn';f.style.left='var(--book-spine,61.5%)';
  let face=pages[index].firstChild.cloneNode();
  if(before===0&&cover.readyState>=2){
   const still=document.createElement('canvas');still.width=cover.videoWidth;still.height=cover.videoHeight;
@@ -93,7 +100,7 @@ function go(dir){
  for(const idx of [leftIndex,rightIndex]){
   if(idx<0)continue;
   const rest=pages[idx].firstChild.cloneNode();
-  rest.className='restPage';rest.style.left=idx===leftIndex?'39.5%':'61.5%';root.insertBefore(rest,f);
+  rest.className='restPage';rest.style.left=idx===leftIndex?'var(--book-left,39.5%)':'var(--book-spine,61.5%)';root.insertBefore(rest,f);
   rest.animate([{transform:'translateX('+from+'%)'},{transform:'translateX('+to+'%)'}],timing);
  }
  const a=f.animate([{transform:'translateX('+from+'%) rotateY('+start+'deg)'},{transform:'translateX('+to+'%) rotateY('+end+'deg)'}],timing);

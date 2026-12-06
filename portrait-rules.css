@@ -35,3 +35,99 @@
 @media (max-width:760px) and (orientation:portrait) and (prefers-reduced-motion:no-preference) {
  img.await-photo { opacity:0; }
 }
+@media (max-width:760px) and (orientation:portrait) {
+ .portrait-sheet .portrait-copy:not(figcaption > .portrait-copy) { row-gap:7px; }
+ .portrait-sheet:not(.portrait-cover) > .portrait-heading { margin-bottom:20px; }
+ .portrait-sheet .portrait-copy h3, .folio .mobilePage h3, #guide .guideSteps article h3, #pass .story figure h3 {
+   font-size:15px; line-height:1.3; margin:0;
+ }
+ #guide .guideSteps article div, #pass .story figure, .mobilePage .mobileGame { display:grid; row-gap:7px; }
+ #guide .guideSteps article { gap:14px; }
+ #guide .guideSteps article div > :is(h3,p), #pass .story figure > :is(h3,p) {
+   width:100%!important; max-width:none!important; margin:0!important; text-align:left!important; text-align-last:left!important;
+ }
+ :is(.portrait-sheet,.mobilePage,#guide,#pass .passInner) :is(h1,h2,h3,p,small,figcaption) {
+   text-wrap:wrap!important; word-break:normal; overflow-wrap:anywhere; hyphens:manual;
+ }
+ :is(.portrait-sheet .portrait-copy,.mobilePage,#guide .guideInner,#pass .passInner) p:not(.portrait-caption) {
+   max-width:none!important; width:100%; box-sizing:border-box; text-align:start; text-align-last:start;
+ }
+ :is(.portrait-sheet,.mobilePage,#guide,#pass .passInner) .folio-balance { text-wrap:balance!important; }
+}
+/* Pixel Art Wardrobe Inventory: image → caption → copy → next group.
+   Keep gaps inside mosaics, overlays and interactive controls independent. */
+@media (max-width:760px) and (orientation:portrait) {
+ :root { --photo-label:9px; --label-copy:24px; --copy-next:30px; }
+ .portrait-sheet .portrait-figure > figcaption,
+ .portrait-sheet .portrait-figure > .portrait-gallery-caption,
+ .portrait-sheet .portrait-figure > .portrait-aligned-caption {
+   padding:0; margin:var(--photo-label) 0 0;
+ }
+ .portrait-sheet .portrait-figure > figcaption :is(.portrait-copy,.portrait-caption) { margin:0; }
+ .portrait-sheet .portrait-figure > :is(figcaption,.portrait-gallery-caption) + .portrait-copy,
+ .portrait-sheet .portrait-carousel > figure > figcaption + .portrait-copy { margin-top:var(--label-copy); }
+ .portrait-sheet .portrait-figure figcaption .portrait-caption + p:not(.portrait-caption),
+ .portrait-sheet .portrait-copy > .portrait-caption + p:not(.portrait-caption) { margin-top:17px; }
+ .portrait-sheet .portrait-pair > figure:has(> figcaption) { row-gap:0; }
+ .portrait-sheet > .portrait-gallery:not(.portrait-contact) > :is(figure:has(> .portrait-copy),.portrait-copy,.mimii-hero,.portrait-pair:has(.portrait-copy)) + :is(figure,.portrait-wardrobe-grid,.portrait-pair,.portrait-carousel,.portrait-triptych,.portrait-stickers) { margin-top:16px; }
+ .portrait-sheet > .portrait-gallery > .portrait-gallery-caption + .portrait-copy { margin-top:10px; }
+ #pass .passInner .story figure > figcaption { margin:2px 0 0; }
+ #pass .passInner .story figure > figcaption + p { padding-top:17px; }
+ #night .mobileGame + .mobileGame { margin-top:var(--copy-next); }
+ #guide .guideInner .guideSteps { row-gap:var(--copy-next); }
+ html:lang(en) body .portrait-sheet:is(.portrait-sheet,[data-artboard]) .portrait-copy p:not(.portrait-caption),
+ html:lang(en) body .folio .mobilePage p,
+ html:lang(en) body #guide .guideInner .guideSteps article div p,
+ html:lang(en) body #pass .passInner .story figure p,
+ html:lang(en) body #pass .passInner .sub {
+   text-align:justify!important; text-align-last:left!important; text-justify:inter-word;
+   white-space:normal; hyphens:auto; max-width:none!important; width:100%;
+ }
+}
+@media (max-width:760px) and (orientation:portrait) {
+ .portrait-sheet .mimii-hero > .mimii-art + .portrait-copy { margin-top:var(--label-copy); }
+}
+@media (max-width:760px) and (orientation:portrait) {
+ .portrait-sheet[data-artboard="4"] .portrait-pair > figure.portrait-figure > figcaption + .portrait-copy { margin-top:var(--label-copy)!important; }
+}
+/* Mobile editorial sequence: caption → heading 18px, heading → body 24px.
+   Inline copy stacks already contribute a 7px grid gap. */
+@media (max-width:760px) and (orientation:portrait) {
+ :root { --caption-title:18px; --title-body:24px; }
+ .portrait-sheet .portrait-copy:has(> h3) { row-gap:7px!important; }
+ .portrait-sheet .portrait-copy > .portrait-caption + h3 {
+   margin-top:calc(var(--caption-title) - 7px);
+ }
+ .portrait-sheet .portrait-copy > h3 + p:not(.portrait-caption) {
+   margin-top:calc(var(--title-body) - 7px);
+ }
+ .portrait-sheet .portrait-figure > figcaption + .portrait-copy:has(> h3:first-child) {
+   margin-top:var(--caption-title);
+ }
+ .portrait-sheet > .portrait-gallery > .portrait-figure + .portrait-copy:has(> h3:first-child),
+ .portrait-sheet > .portrait-gallery > .portrait-figure + .character-prose {
+   margin-top:calc(var(--caption-title) - 14px);
+ }
+ #guide .guideInner .guideSteps article div { row-gap:var(--title-body); }
+ #pass .passInner .story figure { row-gap:0; }
+ #pass .passInner .story figure > figcaption { margin-top:var(--photo-label); }
+ #pass .passInner .story figure > figcaption + h3 { margin-top:var(--caption-title)!important; }
+ #pass .passInner .story figure > h3 + p { margin-top:var(--title-body)!important; }
+ :is(#night,#reflection) .mobilePage > h3 + p { margin-top:var(--title-body); }
+}
+@media (max-width:760px) and (orientation:portrait) {
+ .portrait-sheet .portrait-picture-set:has(> .portrait-copy > h3:first-child) { row-gap:var(--caption-title); }
+ .portrait-sheet .portrait-picture-set > .portrait-copy:has(> h3:first-child) { margin-top:0; }
+}
+@media (max-width:760px) and (orientation:portrait) {
+ body :is(#night,#reflection,.portrait-sheet) button.folio-watch {
+  display:inline-flex; align-items:center; justify-content:center; box-sizing:border-box;
+  width:max-content!important; min-width:0; height:30px; min-height:0!important; padding:0 12px!important;
+  border:1px solid #fffc!important; border-radius:99px!important; background:#111d!important; color:white!important;
+  font:600 12px/1 Galyon,Arial,sans-serif!important; letter-spacing:0; gap:6px; white-space:nowrap;
+ }
+ body :is(#night,#reflection,.portrait-sheet) button.folio-watch::before {
+  content:""; display:block; width:0; height:0; margin:0!important; border:4px solid transparent!important;
+  border-left:6px solid currentColor!important; border-right:0!important;
+ }
+}

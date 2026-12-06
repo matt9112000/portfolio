@@ -12,6 +12,7 @@
   for(const {target,isIntersecting} of entries){
    if(!isIntersecting)continue;
    reveal.unobserve(target);
+   if(!target.classList.contains("await-photo"))continue;
    const img=target.matches('img')?target:target.querySelector('img');
    img.loading='eager';
    const show=()=>{

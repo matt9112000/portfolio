@@ -419,3 +419,203 @@
  .portrait-sheet[data-artboard="4"] .portrait-pair > figure > .portrait-copy { margin-top:7px; }
  .portrait-sheet[data-artboard="4"] .portrait-pair > figure > .portrait-copy p { text-align:start!important; text-wrap:pretty; }
 }
+@media (max-width:760px) and (orientation:portrait) {
+ .portrait-project .portrait-cover[data-artboard="24"] .portrait-heading { background:none; padding-bottom:12px; }
+ .portrait-cover[data-artboard="24"] > .portrait-photo { object-position:50% 50%; border:0; }
+}
+@media (max-width:760px) and (orientation:portrait) {
+ .portrait-project .portrait-cover[data-artboard="24"] { min-height:clamp(240px,84vw,465px); }
+ .portrait-project .portrait-cover[data-artboard="24"] .portrait-heading { padding-bottom:9px; }
+ .portrait-cover[data-artboard="24"] > .portrait-photo { object-position:50% 85%; }
+ .portrait-cover[data-artboard="24"] .portrait-copy { gap:3px; margin-top:5px; }
+ .portrait-project .portrait-cover[data-artboard="24"] .portrait-copy p:last-child {
+   color:#080808!important; font-weight:600!important; text-align:left!important; margin:0;
+ }
+}
+@media (max-width:760px) and (orientation:portrait) {
+ .portrait-project .portrait-live > .fileBoard {
+   width:calc(100% - 20px); max-width:38rem; aspect-ratio:100/74;
+ }
+ .portrait-project .fileBoard .reader {
+   --book-cover:25.5%; --book-spine:50%; --book-left:1%;
+   perspective-origin:50% 45%;
+ }
+ .portrait-project .fileBoard:not(.spread) .reader :is(.leaf,.turn,img.restPage) {
+   width:49%; height:88.23%; top:1%;
+ }
+ .portrait-project .fileBoard .reader .status { left:0; width:100%; top:92%; font-size:10px; }
+ .portrait-project .fileBoard .reader .coverSound { left:calc(74.5% + 6px); bottom:11%; }
+ .portrait-project .portrait-live > .fileBoard.spread { aspect-ratio:3/4; }
+ @media (prefers-reduced-motion:no-preference) {
+   .portrait-project .portrait-live > .fileBoard { transition:aspect-ratio .62s cubic-bezier(.22,.75,.24,1); }
+   .portrait-project .fileBoard .reader:not(.turning):not(.settling) .leaf {
+     transition:top .62s, left .62s, width .62s, height .62s, transform .62s, opacity .36s, visibility .62s;
+     transition-timing-function:cubic-bezier(.22,.75,.24,1);
+   }
+ }
+ .portrait-project .fileBoard.spread .reader .leaf {
+   width:32%; height:32%; top:34%; left:34%!important;
+   --zx:0%; --zy:0%;
+ }
+ .portrait-project .fileBoard.spread .leaf:nth-child(3n+1) { left:1%!important; --zx:50%; }
+ .portrait-project .fileBoard.spread .leaf:nth-child(3n) { left:67%!important; --zx:-50%; }
+ .portrait-project .fileBoard.spread .leaf:nth-child(-n+3) { top:1%; --zy:50%; }
+ .portrait-project .fileBoard.spread .leaf:nth-child(n+7) { top:67%; --zy:-50%; }
+ .portrait-project .fileBoard.spread .leaf:is(.peek,:focus-visible,:hover) img {
+   transform:translate(var(--zx),var(--zy)) scale(2);
+ }
+}
+.reader .bookCaption { display:none; }
+@media (max-width:760px) and (orientation:portrait) {
+ .portrait-project .fileBoard .reader .status { display:none; }
+ .portrait-project .fileBoard:not(.spread) .reader .bookCaption {
+   display:block; position:absolute; top:calc(66.3cqw + 5px); width:100%; left:0;
+   font:700 11px/1.35 Galyon,Arial,sans-serif; color:#abb7ff; text-align:center;
+ }
+ .portrait-project .fileBoard .bookCaption > div:last-child { font-size:10px; margin-top:2px; }
+ .portrait-project .portrait-live:has(.fileBoard:not(.spread)) { padding-bottom:20px; }
+}
+@media (max-width:760px) and (orientation:portrait) {
+ .portrait-actions:has(.archive-toggle) { justify-content:center; margin:12px 0 0; }
+ .portrait-actions button.archive-toggle { width:44px; height:44px; padding:0!important; border-radius:50%!important; }
+ .archive-toggle svg { position:static; width:19px; height:19px; }
+}
+@media (max-width:760px) and (orientation:portrait) {
+ .portrait-project .portrait-cover:is([data-artboard="1"],[data-artboard="15"]) > .portrait-photo { border:0; }
+ .portrait-project .portrait-cover[data-artboard="15"] { overflow:hidden; min-height:clamp(250px,94vw,480px); }
+ .portrait-cover[data-artboard="15"] > .portrait-photo { top:auto; bottom:0; height:132%; object-position:50% 100%; }
+ .portrait-cover[data-artboard="15"] .portrait-heading { padding:38px 20px 14px; background:linear-gradient(transparent,#0009 38%,#000d); }
+ .portrait-cover[data-artboard="15"] .portrait-copy { gap:5px; }
+}
+@media (max-width:760px) and (orientation:portrait) {
+ .portrait-sheet[data-artboard="16"] .portrait-gallery img { border:none; }
+ .character-pair { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+ .character-pair > figure { display:grid; grid-row:span 2; grid-template-rows:subgrid; min-width:0; margin:0; }
+ .character-pair .portrait-photo-button { overflow:hidden; align-self:center; aspect-ratio: .83; }
+ .character-pair .portrait-photo-button img { width:100%; transform:scale(2.38) translate(25.8%,2%); }
+ .character-pair .glyph-stack { display:grid; gap:10px; width:48%; place-self:center; }
+ .character-pair .glyph-stack img { width:100%; height:auto; }
+ .portrait-sheet[data-artboard="16"] figcaption .portrait-copy p { text-align:center!important; text-align-last:center!important; }
+ .character-prose .portrait-copy { margin:0; gap:5px; }
+ .character-prose .portrait-copy + .portrait-copy { margin-top:14px; }
+}
+@media (max-width:760px) and (orientation:portrait) {
+ /* 原圖寬 390，藍色字形中心分別在 179 與 207.5。 */
+ .glyph-stack img[alt="良"] { transform:translateX(4.10256%); }
+ .glyph-stack img[alt="娘"] { transform:translateX(-3.20513%); }
+}
+@media (max-width:760px) and (orientation:portrait) {
+ .portrait-sheet[data-artboard="17"] .portrait-photo-row + .portrait-gallery-caption { margin:2px 0 0; text-align:center; }
+ .portrait-sheet[data-artboard="17"] .portrait-gallery-caption + .portrait-photo-row { margin-top:13px; }
+}
+@media (max-width:760px) and (orientation:portrait) {
+ .portrait-sheet[data-artboard="18"] .portrait-pair:has(img[src$="/18-2.webp"]) > figure > button {
+   aspect-ratio:992/1122; width:100%; padding:0;
+ }
+ .portrait-sheet[data-artboard="18"] .portrait-pair:has(img[src$="/18-2.webp"]) > figure > button img.portrait-photo {
+   width:100%; height:100%; max-height:none; object-fit:contain; object-position:center; border:0;
+ }
+}
+@media (max-width:760px) and (orientation:portrait) {
+ .portrait-sheet[data-artboard="18"] .portrait-photo-button img[src$="/18-2.webp"] {
+   transform:translateY(-.85%) scale(.92);
+ }
+}
+@media (max-width:760px) and (orientation:portrait) {
+ .portrait-project .portrait-cover[data-artboard="19"] { min-height:clamp(250px,94vw,480px); overflow:hidden; }
+ .portrait-cover[data-artboard="19"] > .portrait-photo { border:none; object-fit:cover; object-position:47% 50%; }
+ .portrait-cover[data-artboard="19"] .portrait-heading { padding:38px 20px 14px; background:linear-gradient(transparent,#000b); }
+}
+@media (max-width:760px) and (orientation:portrait) {
+ .portrait-sheet .still-viewer { position:relative; }
+ .portrait-sheet .still-viewer .portrait-contact { overflow:hidden; align-content:start; }
+ .portrait-sheet .still-viewer .portrait-contact.still-strip {
+   display:flex; gap:0; overflow-x:auto; scroll-snap-type:x mandatory; scrollbar-width:none;
+ }
+ .still-strip::-webkit-scrollbar { display:none; }
+ .still-strip > button { flex:0 0 100%; min-width:0; scroll-snap-align:start; scroll-snap-stop:always; }
+ .portrait-sheet .still-viewer > button.still-toggle {
+   position:absolute; right:7px; top:7px; margin:0; padding:0!important; z-index:3;
+   width:38px; height:38px; min-width:0; display:grid; place-items:center; border-radius:50%!important;
+ }
+ .still-toggle svg { position:static; width:18px; height:18px; }
+ .still-viewer figcaption .portrait-copy { margin-top:4px; }
+}
+@media (max-width:760px) and (orientation:portrait) {
+ .portrait-project .portrait-jitai > .portrait-follow { padding-top:clamp(30px,9vw,48px); }
+ .portrait-jitai .portrait-follow > .portrait-gallery { grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; align-items:start; }
+ .portrait-jitai .portrait-follow .portrait-photo-button img.portrait-photo { aspect-ratio:4/3; width:100%; height:auto; max-height:none; object-fit:cover; border:1.5px solid #000; }
+ .portrait-jitai .portrait-follow .portrait-gallery-caption { text-align:center; }
+}
+.jt-original-characters { display:none; }
+@media (max-width:760px) and (orientation:portrait) {
+ .portrait-jitai .jt-portrait-notes { grid-column:1/-1; margin-bottom:16px; }
+ .portrait-jitai .jt-note .portrait-copy { margin:0; gap:7px; }
+ .portrait-jitai .jt-portrait-notes { display:grid; }
+ .portrait-jitai .jt-note { grid-area:1/1; min-width:0; }
+ .portrait-jitai .jt-note:last-child,
+ .portrait-jitai:is(.jt-wordmark-playing,.jt-wordmark-settled) .jt-note:first-child {
+   visibility:hidden; pointer-events:none; opacity:0;
+ }
+ .portrait-jitai:is(.jt-wordmark-playing,.jt-wordmark-settled) .jt-note:last-child {
+   visibility:visible; pointer-events:auto; opacity:1;
+ }
+ @media (prefers-reduced-motion:no-preference) {
+   .portrait-jitai .jt-note { transition:opacity .16s ease-out,visibility .16s; }
+   .portrait-jitai:not(.jt-wordmark-playing,.jt-wordmark-settled) .jt-note:first-child .portrait-copy > *,
+   .portrait-jitai:is(.jt-wordmark-playing,.jt-wordmark-settled) .jt-note:last-child .portrait-copy > * {
+     animation:jt-note-rise .44s .15s cubic-bezier(.22,.75,.24,1) backwards;
+   }
+   .portrait-jitai .jt-note .portrait-copy > p { animation-delay:.23s!important; }
+ }
+ @keyframes jt-note-rise { from {opacity:0;transform:translateY(8px)} to {opacity:1;transform:none} }
+ .portrait-project .portrait-jitai.jt-wordmark-settled > .board > .jt-original-characters {
+  display:block; position:absolute; right:0; top:auto; bottom:100%; width:21%; z-index:8; pointer-events:none;
+  color:#171717; text-align:center; font:500 9px/1.15 Galyon,sans-serif;
+  animation:jt-reference-in .36s ease-out both;
+ }
+ .portrait-project .jt-original-characters img { position:static; display:block; width:100%; height:auto; border:0; margin:0 auto 3px; }
+ .portrait-jitai .portrait-follow figcaption .portrait-copy { margin-top:4px; }
+ @keyframes jt-reference-in { from {opacity:0} to {opacity:1} }
+}
+@media (max-width:760px) and (orientation:portrait) {
+ .portrait-project .portrait-jitai > .board { overflow:visible; margin-top:clamp(48px,14vw,84px); }
+}
+@media (max-width:760px) and (orientation:portrait) {
+ .portrait-sheet[data-artboard="23"] .portrait-gallery { grid-template-columns:minmax(0,1fr); }
+ .jt-palette { margin:10px 0 0; min-width:0; }
+ .jt-bands {
+  display:grid; grid-template-rows:123fr 89fr 69fr 53fr 31fr;
+  width:100vw; margin-inline:calc(50% - 50vw); height:max(310px,76vw);
+ }
+ .jt-band { display:flex; flex-direction:column; justify-content:end; padding:2px 20px 4px;
+  font:500 10px/1.12 Galyon,Arial,sans-serif; }
+ .jt-band:last-child { padding-block:1px 2px; }
+ .jt-band span:first-child { font-weight:700; }
+}
+@media (max-width:760px) and (orientation:portrait) {
+ .portrait-project .portrait-cover:is([data-artboard="21"],[data-artboard="27"]) {
+   overflow:hidden; min-height:clamp(250px,94vw,480px);
+ }
+ .portrait-cover:is([data-artboard="21"],[data-artboard="27"]) > .portrait-photo {
+   width:100%; height:100%; max-height:none; object-fit:cover; object-position:center; border:0;
+ }
+ .portrait-cover[data-artboard="27"] > .portrait-photo { transform:scale(1.12); transform-origin:52% 55%; }
+ .portrait-cover:is([data-artboard="21"],[data-artboard="27"]) .portrait-heading {
+   padding:38px 20px 14px; background:linear-gradient(transparent, rgb(0 0 0 / 48%));
+   text-shadow:0 1px 4px #0009;
+ }
+}
+@media (max-width:760px) and (orientation:portrait) {
+ /* Keep the same frame as Cambodia, excluding the baked-in matte. */
+ .portrait-sheet[data-artboard="28"] .portrait-contact > button.portrait-photo-button {
+   position:relative; aspect-ratio:16/9; overflow:hidden; box-sizing:border-box;
+   border:1.5px solid #000 !important; border-radius:0; padding:0;
+ }
+ .portrait-sheet[data-artboard="28"] .portrait-contact > button img.portrait-photo {
+   position:absolute; inset:0; width:100%; height:100%; max-width:none; border:0; object-fit:cover;
+ }
+ .portrait-sheet[data-artboard="28"] .portrait-contact > button img.portrait-photo:not([src*="28-7.webp"]) {
+   width:103.6%; height:106%; left:-2%; top:-3%;
+ }
+}

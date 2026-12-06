@@ -22,7 +22,7 @@
  const originalGroups = {
   2:[[1],[7,5,10,9,2,6,11,13,8,12,4,3]],
   7:[[1,4],[2,0,3]],9:[[1],[4,3,2],[8,5,6,7]],
-  16:[[1],[0,2]],17:[[0,1,3,2,4],[6,5,8,7]],18:[[0,1],[2,3]],
+  17:[[0,1,3,2,4],[6,5,8,7]],18:[[0,1],[2,3]],
   22:[[0],[1]],23:[[0],[1,2,3]]
  };
  const imageSizes = {
@@ -106,6 +106,7 @@
   const id=src.match(/portrait-originals\/([^/]+)\.webp$/)?.[1];
   const [page,index]=id?.split('-')||[];
   const size=imageSizes[page]?.[index]||graphicSizes[id];
+  if(page==="23")src+="?v=full-bleed";
   if(size) [image.width,image.height]=size;
   image.alt=label;image.decoding='async';image.loading=eager?'eager':'lazy';image.src=src;
   return image;
@@ -142,6 +143,64 @@
   ));
  }
 
+ function stillViewer(group,grid,row){
+  const photos=[...grid.children];
+  let expanded=false,index=0;
+  grid.id='film-group-'+row;
+  grid.classList.add('still-strip');
+  let transition;
+  const toggle=control('',()=>{
+   if(transition){transition.finish();settle()}
+   const width=grid.clientWidth;
+   if(!expanded)index=Math.max(0,Math.min(photos.length-1,Math.round(grid.scrollLeft/(width||1))));
+   const start=grid.offsetHeight;
+   expanded=!expanded;
+   update();
+   if(reduceMotion.matches||!grid.animate){settle();return}
+   grid.classList.remove('still-strip');
+   grid.scrollLeft=0;
+   const full=width*9/16;
+   const timing={duration:620,easing:'cubic-bezier(.22,.75,.24,1)',fill:'both'};
+   const bounds=grid.getBoundingClientRect();
+   const rects=photos.map(item=>item.getBoundingClientRect());
+   const frames=(single,tiled)=>expanded?[single,tiled]:[tiled,single];
+   photos.forEach((item,i)=>{
+    const r=rects[i];
+    item.style.transformOrigin='0 0';
+    item.style.zIndex=i===index?'2':'1';
+    const dx=bounds.left-r.left,dy=bounds.top-r.top;
+    const single={transform:`translate(${dx}px,${dy}px) scale(${width/r.width},${full/r.height})`,opacity:i===index?1:0};
+    item.animate(frames(single,{transform:'translate(0px,0px) scale(1,1)',opacity:1}),timing);
+   });
+   transition=grid.animate([{height:start+'px'},{height:(expanded?bounds.height:full)+'px'}],timing);
+   transition.onfinish=settle;
+  });
+  function settle(){
+   if(transition){
+    transition.onfinish=null;transition.cancel();transition=null;
+    photos.forEach(item=>{
+     item.getAnimations().forEach(a=>a.cancel());
+     item.style.removeProperty('z-index');item.style.removeProperty('transform-origin');
+    });
+   }
+   grid.classList.toggle('still-strip',!expanded);
+   grid.scrollLeft=expanded?0:index*grid.clientWidth;
+  }
+  toggle.classList.add('still-toggle');
+  toggle.setAttribute('aria-controls',grid.id);
+  function update(){
+   toggle.setAttribute('aria-expanded',String(expanded));
+   toggle.setAttribute('aria-label',copy((expanded?'Collapse':'Expand')+' stills 0'+row,(expanded?'收合':'展開')+'劇照 0'+row));
+   toggle.innerHTML='<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">'+(expanded?
+    '<rect x="2" y="5" width="20" height="14" rx="1" stroke="currentColor" fill="none" stroke-width="2"/>':
+    '<path fill="currentColor" d="M3 3h5v5H3zM10 3h5v5h-5zM17 3h5v5h-5zM3 10h5v5H3zM10 10h5v5h-5zM17 10h5v5h-5zM3 17h5v5H3zM10 17h5v5h-5zM17 17h5v5h-5z"/>')+'</svg>';
+  }
+  update();
+  group.classList.add('still-viewer');
+  group.prepend(toggle);
+  photos.forEach((photo,i)=>photo.addEventListener('click',()=>{index=i}));
+ }
+
  function addStillGallery(page,gallery,blocks) {
   const cambodia=page===20;
   const columns=cambodia?5:4;
@@ -154,10 +213,13 @@
    for(let column=0;column<columns;column++){
     const index=row*columns+column+1;
     const label=copy(`Film still ${index}`,`劇照 ${index}`);
-    grid.append(galleryImage(original(page,index-1),label));
+    const photo=galleryImage(original(page,index-1),label);
+    if(cambodia&&column>0)photo.classList.remove('await-photo');
+    grid.append(photo);
    }
    if(columns%2)grid.lastElementChild.classList.add('still-wide');
    group.append(grid);
+   if(cambodia)stillViewer(group,grid,row+1);
    const caption=captions.find(block=>block.text.startsWith('0'+(row+1)));
    const detail=make('figcaption','');
    const lines=[...(caption?[caption]:[]),...(!cambodia&&row===1?blocks.filter(block=>block.kind!=='caption'&&block.startY>=400):[])];
@@ -227,7 +289,7 @@
    group.append(item);
   }
   if([16,17,18,23].includes(page)&&ids.length>2)
-   justifiedRows(group,ids.length===5?[3,2]:ids.length===4?[2,2]:[3]);
+   justifiedRows(group,ids.length===5?[2,3]:ids.length===4?[2,2]:[3]);
   if(page===9)justifiedRows(group,ids.length===3?[3]:[2,2]);
   if(page===7&&ids.length===2)group.className='ball-campaign';
   if(page===7&&ids.length===3)group.className='portrait-stickers';
@@ -256,7 +318,11 @@
   gallery.append(portrait);
   const mosaic=pictureGroup(3,[4,2,5,6,7,9,8],title);
   justifiedRows(mosaic,[3,2,2]);
-  gallery.append(mosaic);
+  const campaignGroup=make("figure","portrait-figure");
+  campaignGroup.append(mosaic);
+  const campaignCaption=portrait.querySelector("figcaption");
+  if(campaignCaption)campaignGroup.append(campaignCaption);
+  gallery.append(campaignGroup);
 
 
   const track=make('div','portrait-carousel');
@@ -442,7 +508,7 @@
 
    if(i===0){
     if(ink&&/^#(?:[0-4][0-9a-f]){3}$/i.test(ink))group.classList.add('portrait-cover-light');
-    const backdrop=picture(original(page,0),'',true);
+    const backdrop=picture(page===15?'assets/portrait-originals/chip-cover.webp':page===19?'assets/portrait-originals/cambodia-cover.webp':original(page,0)+(page===24?'?v=full-photo':''),'',true);
     group.classList.add('portrait-cover');
     group.prepend(backdrop);
     appendCopy(heading,blocks.filter(b=>b.kind==='p'));
@@ -454,11 +520,82 @@
     renderMaterials(gallery,title,blocks,board);
    }else if(page===8){
     renderInventory(gallery,board,blocks);
+   }else if(page===16){
+    const caption=n=>blocks.filter(b=>b.kind==='caption'&&b.text.startsWith(n));
+    const copyBlocks=blocks.filter(b=>b.kind!=='caption');
+    appendCopy(heading,copyBlocks.filter(b=>b.startY<220));
+    const suit=figure(original(16,1),title,caption('01'));
+    const work=figure(original(16,2),title,caption('02'));
+    const pair=make('div','character-pair');
+    const glyphs=make('figure','portrait-figure character-glyphs');
+    const stack=make('div','glyph-stack');
+    for(const [name,label] of [['liang','良'],['niang','娘']]){
+     const img=picture('assets/portrait-originals/'+name+'.webp',label);
+     img.width=390;img.height=360;stack.append(img);
+    }
+    glyphs.append(stack);
+    const legend=make('figcaption','portrait-aligned-caption');
+    appendCopy(legend,caption('03'));glyphs.append(legend);
+    pair.append(suit,glyphs);gallery.append(pair,work);
+    const prose=make('div','character-prose');
+    appendCopy(prose,copyBlocks.filter(b=>b.startY>650&&b.x>1200));
+    appendCopy(prose,copyBlocks.filter(b=>b.startY>650&&b.x>600&&b.x<1200));
+    gallery.append(prose);
+   }else if(page===17){
+    appendCopy(heading,blocks.filter(b=>b.startY<220));
+    for(const [index,ids] of originalGroups[17].entries()){
+     const group=pictureGroup(page,ids,title);
+     for(const [rowIndex,row] of [...group.children].entries()){
+      const number='0'+(1+index*2+rowIndex);
+      const caption=blocks.find(b=>b.kind==='caption'&&b.text.startsWith(number));
+      if(caption)row.after(make('p','portrait-gallery-caption',caption.text));
+     }
+     gallery.append(group);
+     appendCopy(gallery,blocks.filter(b=>b.kind!=='caption'&&b.startY>880&&(b.x>1100)===Boolean(index)));
+    }
+   }else if(page===23){
+    appendCopy(heading,blocks.filter(b=>b.startY<220));
+    const caption=n=>blocks.filter(b=>b.kind==='caption'&&b.text.startsWith(n));
+    for(const [index,ids] of originalGroups[23].entries()){
+     const photos=pictureGroup(23,ids,title);
+     const figures=index?[...photos.querySelectorAll('figure')]:[photos];
+     figures.forEach((item,i)=>{
+      const line=caption(index?['02','03','05'][i]:'01')[0];
+      if(line)item.append(make('figcaption','portrait-gallery-caption',line.text.replace(/^05/,'04')));
+     });
+     gallery.append(photos);
+    }
+    const swatches=make('figure','jt-palette');
+    const bands=make('div','jt-bands');
+    const labels=[...board.querySelectorAll('svg text')].filter(el=>/^([0-9A-F]{6}|Pantone)/i.test(el.textContent.trim())).sort((a,b)=>Number(a.getAttribute('y'))-Number(b.getAttribute('y')));
+    for(let i=0;i<5;i++){
+     const hex=labels[2*i].textContent.trim();
+     const band=make('div','jt-band');
+     band.style.backgroundColor='#'+hex;
+     band.style.color=labels[2*i].getAttribute('fill');
+     band.append(make('span','',hex),make('span','',labels[2*i+1].textContent.trim()));
+     bands.append(band);
+    }
+    swatches.append(bands,make('figcaption','portrait-gallery-caption',caption('04')[0].text.replace(/^04/,'05')));
+    appendCopy(gallery,blocks.filter(b=>b.x<900&&b.startY>800&&b.kind==='p'));
+    gallery.append(swatches);
    }else if(page===25){
     renderHonda(gallery,blocks,board);
    }else if(page===20||page===28){
     addStillGallery(page,gallery,blocks);
    }else if(page===22){
+    appendCopy(heading,blocks.filter(b=>b.startY<220));
+    const explanation=make('div','jt-portrait-notes');
+    for(const [low,high] of [[640,820],[820,1010]]){
+     const note=make('div','jt-note');
+     appendCopy(note,blocks.filter(b=>b.kind!=='caption'&&b.x>950&&b.startY>=low&&b.startY<high));
+     explanation.append(note);
+    }
+    gallery.append(explanation);
+    const reference=make('div','jt-original-characters');
+    reference.append(picture('assets/portrait-originals/jitai-reference.webp',copy('Original characters','原字形對照'),true));
+    reference.append(make('span','',blocks.find(b=>b.startY>240&&b.startY<280)?.text||copy('Chinese character reference','原字形對照')));
+    board.append(reference);
     actions.append(
      control(copy('02 · JT Symbol','02 · JT 標誌'),()=>board.querySelector('.jt-trigger-symbol').click()),
      control(copy('03 · Chinese Wordmark','03 · 中文標準字'),()=>board.querySelector('.jt-trigger-wordmark').click())
@@ -470,7 +607,7 @@
     }
     for(const [index,ids] of originalGroups[22].entries()){
      const label=copy(index?'Production line':'Cut gaskets',index?'生產線':'裁切後的墊片');
-     gallery.append(pictureGroup(22,ids,label));
+     gallery.append(figure('assets/portrait-originals/jitai-'+index+'.webp',label,blocks.filter(b=>b.text.startsWith('0'+(index+4)))));
     }
    }else if(!isLive){
     for(const [index,ids] of (originalGroups[page]||[]).entries()){
@@ -489,9 +626,20 @@
      group.append(item);
     }
     const reader=board.querySelector('.reader');
-    for(const [selector,en,zh] of [['button:first-child','Previous spread','上一跨頁'],['button:nth-child(2)','Play or pause archive','播放或暫停翻頁'],['button:nth-child(3)','Next spread','下一跨頁'],['.switch','Expand or collapse archive','展開或收合檔案']]){
-     const archiveButton=selector.startsWith('button')?reader?.querySelector('.toolbar > '+selector):reader?.querySelector(selector);
-     if(archiveButton)actions.append(control(copy(en,zh),()=>archiveButton.click()));
+    const toggle=reader?.querySelector('.switch');
+    if(toggle){
+     const button=control('',()=>{toggle.click();syncIcon()});
+     button.classList.add('archive-toggle');
+     button.setAttribute('aria-label',copy('Expand or collapse archive','展開或收合檔案'));
+     function syncIcon(){
+      const open=board.classList.contains('spread');
+      button.setAttribute('aria-expanded',String(open));
+      button.title=open?copy('Return to book','收合檔案'):copy('View all pages','展開檔案');
+      button.innerHTML='<svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true">'+(open?
+       '<path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M12 6Q7 3 2 5V19Q7 17 12 20Q17 17 22 19V5Q17 3 12 6V20"/>':
+       '<path fill="currentColor" d="M3 3h5v5H3zM10 3h5v5h-5zM17 3h5v5h-5zM3 10h5v5H3zM10 10h5v5h-5zM17 10h5v5h-5zM3 17h5v5H3zM10 17h5v5h-5zM17 17h5v5h-5z"/>')+'</svg>';
+     }
+     syncIcon();actions.append(button);
     }
    }
    if(page!==25)actions.append(...filmActions(board));
@@ -500,12 +648,11 @@
    if(ink)content.style.color=ink;
    if(gallery.children.length)content.append(gallery);
 
-   if(i>0&&![3,4,5,6,8,20,25,28].includes(page)){
+   if(i>0&&![3,4,5,6,8,16,17,20,22,23,25,28].includes(page)){
     const captions=blocks.filter(block=>block.kind==='caption');
     const attached=new Set();
     if(page===26&&group.querySelector('.portrait-archive-poster')){
-     const poster=blocks.find(block=>block.kind==='caption'&&block.text.startsWith('01'));
-     if(poster)attached.add(poster);
+     captions.forEach(block=>attached.add(block));
     }
     const photos=[...gallery.children];
     if(captions.length&&photos.length){
@@ -519,7 +666,7 @@
       const nearest=boxes?.reduce((best,box,i)=>distance(box)<distance(boxes[best])?i:best,0);
       const number=Number(block.text.slice(0,2));
       const figures=gallery.querySelectorAll('figure');
-      const order={7:[1,2,3,4,5],18:[1,2,3,4],23:[1,2,3,null,4]};
+      const order={22:[null,null,null,1,2],7:[1,2,3,4,5],18:[1,2,3,4],23:[1,2,3,null,4]};
       const item=order[page]?.[number-1];
       const photo=page===9&&number===2?photos[1]:item?figures[item-1]:photos[nearest ?? Math.min(index,photos.length-1)];
       const caption=make(photo.matches('figure')?'figcaption':'p','portrait-gallery-caption',block.text);
