@@ -88,7 +88,7 @@
    if(prev?.kind===kind&&!number&&(sameLine||nextLine)){
     const touchesChinese = /[\p{Script=Han}，。；：、）]$/u.test(prev.text) || /^[\p{Script=Han}，。；：、）]/u.test(text);
     const space = chinese && touchesChinese ? '' : ' ';
-    prev.text+=space+text;prev.y=y(node);prev.x=x(node);
+    prev.text+=space+text;prev.y=y(node);if(!sameLine||page!==2)prev.x=x(node);
    }else blocks.push({kind,text,x:x(node),y:y(node),startY:y(node), ink:node.getAttribute('fill')});
   }
   return {title,tag:tag?.textContent,blocks,ink:titleNodes[0]?.getAttribute('fill'),tagInk:tag?.getAttribute('fill')};

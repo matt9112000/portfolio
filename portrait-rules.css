@@ -90,16 +90,16 @@
 @media (max-width:760px) and (orientation:portrait) {
  .portrait-sheet[data-artboard="4"] .portrait-pair > figure.portrait-figure > figcaption + .portrait-copy { margin-top:var(--label-copy)!important; }
 }
-/* Mobile editorial sequence: caption → heading 18px, heading → body 16px.
-   Inline copy stacks already contribute a 7px grid gap. */
+/* Mobile editorial sequence: caption → heading 18px, heading → body 4px.
+   Inline copy stacks already contribute a 4px grid gap. */
 @media (max-width:760px) and (orientation:portrait) {
- :root { --caption-title:18px; --title-body:16px; }
- .portrait-sheet .portrait-copy:has(> h3) { row-gap:7px!important; }
+ :root { --caption-title:18px; --title-body:4px; }
+ .portrait-sheet .portrait-copy:has(> h3) { row-gap:4px!important; }
  .portrait-sheet .portrait-copy > .portrait-caption + h3 {
-   margin-top:calc(var(--caption-title) - 7px);
+   margin-top:calc(var(--caption-title) - 4px);
  }
  .portrait-sheet .portrait-copy > h3 + p:not(.portrait-caption) {
-   margin-top:calc(var(--title-body) - 7px);
+   margin-top:calc(var(--title-body) - 4px);
  }
  .portrait-sheet .portrait-figure > figcaption + .portrait-copy:has(> h3:first-child) {
    margin-top:var(--caption-title);
