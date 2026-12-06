@@ -1,6 +1,6 @@
 /* The white, outlined treatment used by the cartridge captions. */
 :is(
- button:not(.leaf,.still,.portrait-photo-button,.jt-trigger,#throw,.filmBtn,#spacePrompt button,:has(img,picture,video,canvas)),
+ button:not(.recap-photo,.leaf,.still,.portrait-photo-button,.jt-trigger,#throw,.filmBtn,#spacePrompt button,:has(img,picture,video,canvas)),
  input:is([type="button"],[type="submit"],[type="reset"]),
  [role="button"]:not(.leaf,img,video,canvas,:has(img,picture,video,canvas)),
  a:is(.cta,.directGame,.external):not(:has(img,picture,video,canvas)),
@@ -30,7 +30,7 @@
 }
 
 :is(
- button:not(.leaf,.still,.portrait-photo-button,.jt-trigger,#throw,.filmBtn,#spacePrompt button,:has(img,picture,video,canvas)),
+ button:not(.recap-photo,.leaf,.still,.portrait-photo-button,.jt-trigger,#throw,.filmBtn,#spacePrompt button,:has(img,picture,video,canvas)),
  input:is([type="button"],[type="submit"],[type="reset"]),
  [role="button"]:not(.leaf,img,video,canvas,:has(img,picture,video,canvas)),
  a:is(.cta,.directGame,.external):not(:has(img,picture,video,canvas)),
@@ -41,7 +41,7 @@
  background-color:#beff50!important;
 }
 
-:is(button:not(.leaf,.still,.portrait-photo-button,.jt-trigger,#throw,.filmBtn,#spacePrompt button,:has(img,picture,video,canvas)),a:is(.cta,.directGame,.external):not(:has(img,picture,video,canvas)),:is(.tools,.end,#projectTools) a:not(:has(img,picture,video,canvas))):focus-visible,
+:is(button:not(.recap-photo,.leaf,.still,.portrait-photo-button,.jt-trigger,#throw,.filmBtn,#spacePrompt button,:has(img,picture,video,canvas)),a:is(.cta,.directGame,.external):not(:has(img,picture,video,canvas)),:is(.tools,.end,#projectTools) a:not(:has(img,picture,video,canvas))):focus-visible,
 #paperTools label:has(input[type="radio"]:focus-visible),
 #throw:focus-visible b{
  outline:2px solid #111;
