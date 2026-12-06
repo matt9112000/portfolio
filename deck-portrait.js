@@ -545,7 +545,10 @@
 
    if(i===0){
     if(ink&&/^#(?:[0-4][0-9a-f]){3}$/i.test(ink))group.classList.add('portrait-cover-light');
-    const backdrop=picture(page===15?'assets/portrait-originals/chip-cover.webp':page===19?'assets/portrait-originals/cambodia-cover.webp':original(page,0)+(page===24?'?v=full-photo':''),'',true);
+    const id=page===15?'chip-cover':page===19?'cambodia-cover':page+'-0';
+    const fallback='assets/portrait-originals/'+id+'.webp';
+    const backdrop=picture(page===1?fallback:'assets/phone-cover-'+id+'.webp','',true);
+    if(page!==1)backdrop.addEventListener('error',()=>{backdrop.src=fallback},{once:true});
     group.classList.add('portrait-cover');
     group.prepend(backdrop);
     if(page===21){
@@ -766,16 +769,19 @@
   if(!heading)return;
   const hero=heading.parentElement.querySelector(':scope > .portrait-photo');
   const reduced=matchMedia('(prefers-reduced-motion: reduce)');
-  if(hero&&!reduced.matches)hero.style.visibility='hidden';
+  let entered=false;
   window.enterPortraitCover=()=>{
+   if(entered||!media.matches)return;
+   entered=true;
    if(hero){
     const reveal=()=>{
-     hero.style.removeProperty('visibility');
+
      if(!hero.isConnected||!media.matches||reduced.matches||!hero.naturalWidth)return;
      hero.animate([{translate:'0 38px',opacity:0},{translate:'0 0',opacity:1}],
       {duration:720,easing:'cubic-bezier(.2,.72,.25,1)'});
     };
-    if(hero.decode)hero.decode().then(reveal,reveal);else reveal();
+    if(hero.complete&&hero.naturalWidth)reveal();
+    else hero.addEventListener('load',reveal,{once:true});
    }
    if(!media.matches||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
    [...heading.children].forEach((line,i)=>{

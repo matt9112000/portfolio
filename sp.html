@@ -941,12 +941,12 @@ function scrollCue(doc){
  if(root.classList.contains('awaitOK')){const watch=new MutationObserver(()=>{if(!root.classList.contains('awaitOK')){watch.disconnect();start()}});watch.observe(root,{attributes:true,attributeFilter:['class']})}else start()
 }
 const phoneCovers=['assets/preview-space.webp', 'assets/preview-motivation.webp', 'assets/preview-dream-50.webp', 'assets/preview-chip-fortuner.webp', 'assets/preview-cambodia.webp', 'assets/preview-ji-tai.webp', 'assets/preview-rasengan.webp'];
-const portraitCovers=['assets/portrait-originals/1-0.webp', 'assets/portrait-originals/10-0.webp', 'assets/portrait-originals/24-0.webp?v=full-photo', 'assets/portrait-originals/chip-cover.webp', 'assets/portrait-originals/cambodia-cover.webp', 'assets/portrait-originals/21-0.webp', 'assets/portrait-originals/27-0.webp'];
+const portraitCovers=['assets/portrait-originals/1-0.webp', 'assets/phone-cover-10-0.webp', 'assets/phone-cover-24-0.webp', 'assets/phone-cover-chip-cover.webp', 'assets/phone-cover-cambodia-cover.webp', 'assets/phone-cover-21-0.webp', 'assets/phone-cover-27-0.webp'];
 const warmedCovers=new Set();
 function warmCover(i){
  if(!matchMedia('(max-width:760px) and (orientation:portrait)').matches||warmedCovers.has(i))return;
  warmedCovers.add(i);
- const img=new Image();img.fetchPriority='low';img.src=portraitCovers[i];
+ const img=new Image();img.fetchPriority='high';img.src=portraitCovers[i];
 }
 const photos=['clips/intro','assets/cover-10','motion/24','assets/cover-15','motion/19','motion/21','motion/27'];
 const notes=[
@@ -1093,7 +1093,7 @@ function loadProject(i){
    const footerLink=doc.querySelector('.end a[href*="projects.html"]');
    if(footerLink)footerLink.textContent=doc.documentElement.lang.startsWith('zh')?'↖ 返回預覽':'↖ Back to preview';
    if(state==='deck'){
-    syncAddress(current);nextCurtain?.();scrollCue(doc);
+    syncAddress(current);doc.defaultView.enterPortraitCover?.();nextCurtain?.();scrollCue(doc);
    }else{
     const hold=doc.createElement('style');hold.id='coverHold';
     hold.textContent='.portrait-cover .portrait-heading,.sheet:first-of-type .board svg,header#top .liveCopy,header#top .mobilePage{opacity:0!important}';
@@ -1106,7 +1106,7 @@ function loadProject(i){
    resolve();
   };
  });
- frame.src=paths[i]+'.html?v=hero-slide'+(chinese?'&lang=zh':'');body.append(frame);
+ frame.src=paths[i]+'.html?v=cover-safe'+(chinese?'&lang=zh':'');body.append(frame);
 }
 
 let nextCurtain=null;
@@ -1135,6 +1135,8 @@ function nextProject(e,frame){
  const clean=()=>{layer.remove();if(nextCurtain===reveal)nextCurtain=null;clearTimeout(timer)};
  const reveal=()=>sweep(true,clean),timer=setTimeout(clean,6000);
  nextCurtain=reveal;
+ url.searchParams.set('v','cover-safe');
+ warmCover(paths.indexOf(url.pathname.split('/').pop().replace(/\.html$/,'')));
  sweep(false,()=>{if(deck===frame&&state==='deck')frame.contentWindow.location.assign(url.href);else clean()})
 }
 async function back(e){
