@@ -26,7 +26,7 @@
   #guide .guideSteps { grid-template-columns: 1fr; gap: 18px; margin-bottom: 20px; }
   #guide .guideSteps article {
     display: grid;
-    grid-template-columns: minmax(78px, 28%) 1fr;
+    grid-template-columns: minmax(78px, 28%) minmax(0, 1fr);
     gap: 12px;
     align-items: center;
     text-align: start;
@@ -89,6 +89,7 @@
   }
   #play.play:has(#art:not([hidden])) .controls {
     inset: 58px 14px var(--release-bottom);
+    height:calc(100svh - 58px - var(--release-bottom)); align-self:stretch;
   }
   #play.play:has(#art:not([hidden])) .controls .tools {
     position: absolute;
@@ -144,8 +145,8 @@
  }
  #guide .guideInner h2 { font-size:25px; font-family:Galyon, sans-serif; font-weight:700; margin:10px 0; }
  #guide .guideSteps { gap:26px; margin:38px 0 26px; }
- #guide .guideSteps article { display:flex; flex-direction:column; align-items:flex-start; gap:9px; }
- #guide .guideSteps article img { align-self:center; max-height:130px; height:auto; width:auto; max-width:100%; }
+ #guide .guideSteps article { align-items:start; }
+ #guide .guideSteps article img { align-self:start; height:auto; width:100%; max-width:100%; }
  #guide .guideSteps article div { width:100%; }
  #guide .guideSteps article h3 { margin:0 0 6px; }
  #night .mobilePage .night-pair { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:6px; margin:7px 0 14px; }
@@ -160,4 +161,81 @@
 }
 @media (max-width:760px) and (orientation:portrait) {
  :is(#night,#reflection) .mobilePage > h3 + p { margin-top:var(--label-copy,24px); }
+}
+@media (max-width:760px) and (orientation:portrait) {
+ #play.play:has(#art:not([hidden])) .controls #prompt { max-width:none; font-size:clamp(12px,3.3vw,14px); line-height:1.35; }
+ #play.play:has(#art:not([hidden])) .controls .tools,
+ #play.play .controls #paperTools:not([hidden]) { flex-wrap:nowrap; align-items:center; gap:6px; }
+ #play.play .controls .tools #paperTools > label:not([hidden]),
+ #play.play .controls .tools > #done:not([hidden]) {
+  inline-size:auto; min-inline-size:0; min-block-size:32px; padding:4px 9px!important;
+  font-size:12px; line-height:1; gap:4px; white-space:nowrap;
+ }
+ #play.play .controls #paperTools input { width:11px; height:11px; }
+ #play.play[data-phase="result"] {
+  --paper-size:min(calc(100vw - 28px),calc(100svh - 2 * var(--paper-copy-end,200px)),calc(100svh - 2 * (var(--release-bottom) + 48px)));
+ }
+ #play.play[data-phase="result"] #arena:not(.locked) #art:not([hidden]) {
+  inset:50% auto auto 50%; transform:translate(-50%,-50%); height:auto; width:var(--paper-size);
+ }
+ #play.play[data-phase="result"]:has(#art:not([hidden])) .controls .tools {
+  top:calc(50svh + var(--paper-size) / 2 + 16px - 58px); bottom:auto;
+ }
+ #play.play .controls .tools #paperTools:not([hidden]) { width:fit-content; flex:0 0 auto; }
+ #play.play[data-phase="result"] .controls #prompt { margin:0; }
+ #play.play[data-phase="result"] .controls h2 { margin:3px 0 5px; }
+}
+@media (max-width:760px) and (orientation:portrait) and (max-height:680px) {
+ #play.play[data-phase="result"] .controls { display:block; }
+ #play.play[data-phase="result"] .controls :is(#phase,#title) { display:inline-block; margin:0 6px 4px 0; vertical-align:middle; }
+ #play.play[data-phase="result"] .controls #title { font-size:20px; }
+}
+.wall-gallery { display:none }
+@media (max-width:760px) and (orientation:portrait) {
+ #pass .story figure:first-child > img:has(+ .wall-gallery) { display:none; }
+ #pass .wall-gallery { display:block; position:relative; overflow:hidden; background:#000; width:var(--single-w); height:var(--single-h); --motion:620ms cubic-bezier(.22,.75,.24,1); transition:width var(--motion),height var(--motion); }
+ #pass .wall-gallery.expanded { width:var(--grid-w); height:var(--grid-h); }
+ #wall-tiles { position:absolute; width:var(--grid-w); height:var(--grid-h); top:50%;left:50%;transform:translate(-50%,-50%); }
+ #wall-tiles span { position:absolute; width:14.9635%; height:17.9431%; background-image:url(assets/motivation/wallpaper-variations.webp); background-size:668.2927% 557.3171%; transition:transform var(--motion),opacity var(--motion),left var(--motion),top var(--motion); }
+ #wall-tiles .featured { z-index:1; }
+ .wall-gallery:not(.expanded) #wall-tiles span { left:50%!important;top:50%!important;transform:translate(-50%,-50%) scale(var(--zoom)); }
+ .wall-gallery:not(.expanded) #wall-tiles span:not(.featured) { opacity:0; }
+ #pass .wall-gallery button { position:absolute; right:7px;top:7px;z-index:3;display:grid;place-items:center;width:38px;height:38px;min-width:0;padding:0!important;margin:0;background:#111d;color:white;border:1px solid #fffc;border-radius:50%!important; }
+ #pass .wall-gallery svg { position:static;width:18px;height:18px; }
+}
+@media (prefers-reduced-motion:reduce) { #pass .wall-gallery { --motion:0s linear; } }
+#pass .wall-gallery:not(.moving), #pass .wall-gallery:not(.moving) #wall-tiles span { transition:none; }
+/* Render the featured artwork at display size, never upscale a thumbnail layer. */
+#wall-tiles span.featured {
+ background:center / 100% 100% no-repeat url(assets/motivation/wallpaper-15.webp);
+ transform:translate(-50%,-50%);
+ left:41.42336%!important;top:49.89059%!important;
+ transition:width var(--motion),height var(--motion),left var(--motion),top var(--motion);
+}
+.wall-gallery:not(.expanded) #wall-tiles span.featured {
+ width:calc(var(--single-h) * .75); height:var(--single-h); transform:translate(-50%,-50%);
+}
+@media (max-width:760px) and (orientation:portrait) {
+ #pass .wall-gallery { overflow:visible; margin-top:46px; }
+ #pass .wall-viewport { position:absolute; inset:0; overflow:hidden; }
+ #pass .wall-gallery button { right:0; top:-46px; }
+}
+#night dialog.gameClip[open] video { max-width:none; }
+@media (max-width:760px) and (orientation:portrait) {
+ #night .mobileGame { width:fit-content; max-width:100%; margin-inline:auto; }
+ #night .mobileGame .gameSlot { inset:0; width:100%; height:100%; aspect-ratio:auto; transform:none; }
+ #night .mobileGame dialog.gameClip[open] {
+  position:absolute; inset:0; margin:0; padding:0; border:0; border-radius:0;
+  width:100%; height:100%; max-width:none; max-height:none; aspect-ratio:auto;
+  overflow:hidden; transform-origin:center; pointer-events:auto;
+ }
+ #night .mobileGame dialog.gameClip[open] video { width:100%;height:100%;object-fit:cover; }
+}
+@media (max-width:760px) and (orientation:portrait) {
+ html body #guide.panel { min-height:0; height:auto; padding-top:8px; align-items:start; }
+ html body #top .mobilePage .coverSubtitle { margin-bottom:0; }
+}
+@media (max-width:760px) and (orientation:portrait) {
+ #top .slideImage { overflow:hidden; }
+ #top .slideImage img { height:125.6%; object-position:50% 0; position:relative; top:-12%; }
 }

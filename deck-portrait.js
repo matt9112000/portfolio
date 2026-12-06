@@ -79,6 +79,7 @@
   for(const node of nodes) {
    if(titleNodes.includes(node)||node===tag)continue;
    const text=node.textContent.trim();
+   if(page===18&&/^(實體樣品、背卡插畫與包裝示意|Physical sample, illustrated backing card, and packaging mockup)$/i.test(text))continue;
    if(!text||/^https?:\/\//.test(text))continue;
    const number=/^0[1-9]\s*[/／]/.test(text);
    const kind=number?'caption':Number(node.getAttribute('font-weight'))>=700&&size(node)>=19?'h3':'p';
@@ -108,6 +109,7 @@
   const size=imageSizes[page]?.[index]||graphicSizes[id];
   if(page==="23")src+="?v=full-bleed";
   if(size) [image.width,image.height]=size;
+  if(eager)image.fetchPriority='high';
   image.alt=label;image.decoding='async';image.loading=eager?'eager':'lazy';image.src=src;
   return image;
  }
@@ -124,7 +126,9 @@
   button.append(photo);
   button.onclick=()=>{
    const dialog=make('dialog','portrait-lightbox');
-   const close=control(copy('Close','關閉'),()=>dialog.close());
+   const close=control('',()=>dialog.close());
+   close.classList.add('dismiss');
+   close.setAttribute('aria-label',copy('Close','關閉'));
    const enlarged=photo.cloneNode(true);
    enlarged.loading="eager";
    if(photo.dataset.original)enlarged.src=photo.dataset.original;
@@ -148,8 +152,36 @@
   let expanded=false,index=0;
   grid.id='film-group-'+row;
   grid.classList.add('still-strip');
-  let transition;
-  const toggle=control('',()=>{
+  const images=photos.map(item=>item.querySelector('img'));
+  const prepare=()=>Promise.all(images.map(async img=>{
+   img.loading='eager';
+   if(img.decode)await img.decode();
+   else if(!img.complete)await new Promise((resolve,reject)=>{
+    img.addEventListener('load',resolve,{once:true});
+    img.addEventListener('error',reject,{once:true});
+   });
+   if(!img.naturalWidth)throw new Error('Still unavailable');
+  }));
+  const nearby=new IntersectionObserver(entries=>{
+   if(!entries.some(entry=>entry.isIntersecting))return;
+   nearby.disconnect();
+   prepare().catch(()=>{});
+  },{rootMargin:'500px 0px'});
+  nearby.observe(grid);
+  let transition,pending=false;
+  const toggle=control('',async()=>{
+   if(pending)return;
+   if(!expanded){
+    pending=true;
+    toggle.setAttribute('aria-busy','true');
+    try{
+     for(const img of images)if(img.complete&&!img.naturalWidth)img.src=img.src;
+     await prepare();
+    }catch{return}
+    finally{pending=false;toggle.removeAttribute('aria-busy')}
+    if(!grid.isConnected||!grid.clientWidth)return;
+    photos.forEach(item=>item.classList.remove('await-photo'));
+   }
    if(transition){transition.finish();settle()}
    const width=grid.clientWidth;
    if(!expanded)index=Math.max(0,Math.min(photos.length-1,Math.round(grid.scrollLeft/(width||1))));
@@ -397,7 +429,12 @@
    const image=original(6,index?7:8);
    const element=make('video','portrait-process');
    element.src=video.getAttribute('src').replace('clips/','clips/process-');
-   element.poster=image;
+   const loadPoster=new IntersectionObserver(([entry],observer)=>{
+    if(!entry.isIntersecting)return;
+    observer.disconnect();
+    if(!element.currentTime)element.poster=image;
+   },{rootMargin:'600px 0px'});
+   loadPoster.observe(element);
    element.muted=true;element.playsInline=true;element.controls=true;element.preload='none';
    const item=make('figure','portrait-figure');
    item.append(element);
@@ -511,7 +548,22 @@
     const backdrop=picture(page===15?'assets/portrait-originals/chip-cover.webp':page===19?'assets/portrait-originals/cambodia-cover.webp':original(page,0)+(page===24?'?v=full-photo':''),'',true);
     group.classList.add('portrait-cover');
     group.prepend(backdrop);
-    appendCopy(heading,blocks.filter(b=>b.kind==='p'));
+    if(page===21){
+     const mark=make('img','jt-cover-lockup');
+     mark.alt='JI TAI Industrial Co., Ltd.';
+     mark.src='assets/portrait-originals/jitai-lockup.png';
+     group.append(mark);
+    }
+    appendCopy(heading,blocks.filter(b=>b.kind==='p'&&
+     !(page===21&&/^INDUSTRIAL CO\., LTD\.?$/i.test(b.text.trim()))));
+    if(page===15&&!chinese){
+     const intro=[...heading.querySelectorAll('p')].find(p=>p.textContent.startsWith('A character and merchandise for the Taiwan'));
+     if(intro){
+      const text=intro.textContent, split=text.indexOf('Taiwan');
+      intro.replaceChildren(text.slice(0,split),document.createElement('br'),text.slice(split));
+      intro.style.setProperty('text-align','left','important');
+     }
+    }
    }else if(page===3){
     renderMimii(gallery,title,blocks,heading);
    }else if(page===4||page===5){
@@ -521,11 +573,12 @@
    }else if(page===8){
     renderInventory(gallery,board,blocks);
    }else if(page===16){
-    const caption=n=>blocks.filter(b=>b.kind==='caption'&&b.text.startsWith(n));
+    const caption=(n,display=n)=>blocks.filter(b=>b.kind==='caption'&&b.text.startsWith(n))
+     .map(b=>({...b,text:display+b.text.slice(2)}));
     const copyBlocks=blocks.filter(b=>b.kind!=='caption');
     appendCopy(heading,copyBlocks.filter(b=>b.startY<220));
     const suit=figure(original(16,1),title,caption('01'));
-    const work=figure(original(16,2),title,caption('02'));
+    const work=figure(original(16,2),title,caption('02','03'));
     const pair=make('div','character-pair');
     const glyphs=make('figure','portrait-figure character-glyphs');
     const stack=make('div','glyph-stack');
@@ -535,14 +588,14 @@
     }
     glyphs.append(stack);
     const legend=make('figcaption','portrait-aligned-caption');
-    appendCopy(legend,caption('03'));glyphs.append(legend);
+    appendCopy(legend,caption('03','02'));glyphs.append(legend);
     pair.append(suit,glyphs);gallery.append(pair,work);
     const prose=make('div','character-prose');
     appendCopy(prose,copyBlocks.filter(b=>b.startY>650&&b.x>1200));
     appendCopy(prose,copyBlocks.filter(b=>b.startY>650&&b.x>600&&b.x<1200));
     gallery.append(prose);
    }else if(page===17){
-    appendCopy(heading,blocks.filter(b=>b.startY<220));
+    appendCopy(heading,blocks.filter(b=>b.startY<220).map(b=>({...b,kind:'h3'})));
     for(const [index,ids] of originalGroups[17].entries()){
      const group=pictureGroup(page,ids,title);
      for(const [rowIndex,row] of [...group.children].entries()){
@@ -701,7 +754,45 @@
    sheet.prepend(group);
    if(isLive)sheet.append(content);
   }
+  const chipIntro=document.querySelector('[data-artboard="15"] .portrait-heading .portrait-copy p:last-child');
+  const character=document.querySelector('[data-artboard="16"] > .portrait-heading');
+  if(chipIntro&&character){
+   const intro=make('div','portrait-copy project-opening');
+   chipIntro.style.removeProperty('color');
+   intro.append(chipIntro);character.before(intro);
+  }
   document.documentElement.classList.add('portrait-project');
+  const heading=document.querySelector('.portrait-cover .portrait-heading');
+  if(!heading)return;
+  const hero=heading.parentElement.querySelector(':scope > .portrait-photo');
+  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+  if(hero&&!reduced.matches)hero.style.visibility='hidden';
+  window.enterPortraitCover=()=>{
+   if(hero){
+    const reveal=()=>{
+     hero.style.removeProperty('visibility');
+     if(!hero.isConnected||!media.matches||reduced.matches||!hero.naturalWidth)return;
+     hero.animate([{translate:'0 38px',opacity:0},{translate:'0 0',opacity:1}],
+      {duration:720,easing:'cubic-bezier(.2,.72,.25,1)'});
+    };
+    if(hero.decode)hero.decode().then(reveal,reveal);else reveal();
+   }
+   if(!media.matches||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+   [...heading.children].forEach((line,i)=>{
+    line.animate([{opacity:0,transform:'translateY(13px)'},{opacity:1,transform:'translateY(0)'}],
+     {duration:540,delay:55+i*75,easing:'cubic-bezier(.22,.72,.28,1)',fill:'backwards'});
+   });
+  };
+  if(window===window.top||!window.frameElement?.matches('#deck')){
+   const start=()=>{
+    if(document.documentElement.classList.contains('awaitOK'))return;
+    watch.disconnect();
+    window.enterPortraitCover();
+   };
+   const watch=new MutationObserver(start);
+   watch.observe(document.documentElement,{attributes:true,attributeFilter:['class']});
+   start();
+  }
  }
  build();
  media.addEventListener('change',build);

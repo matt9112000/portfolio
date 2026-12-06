@@ -131,3 +131,70 @@
   border-left:6px solid currentColor!important; border-right:0!important;
  }
 }
+@media (max-width:760px) and (orientation:portrait) {
+ /* Short two-line paragraphs take precedence over full justification. */
+ html body :is(.portrait-sheet,.mobilePage,#guide,#pass .passInner) p.folio-balance:not(.portrait-cover:not(:lang(en)):is([data-artboard="24"],[data-artboard="15"],[data-artboard="21"]) p):not(.portrait-caption,.portrait-gallery-caption):not(figcaption p) {
+   text-align:left!important; text-align-last:left!important; text-justify:none; hyphens:manual;
+ }
+}
+/* Photo and film dialogs share one 24px close icon and a 44px touch area. */
+html body dialog:is(.portrait-lightbox,.viewer,.gameClip,#reelWindow) button:is(.dismiss,.exitGame,#closeReel) {
+ position:absolute!important; inset:10px 10px auto auto!important; z-index:10;
+ box-sizing:border-box; width:24px!important; height:24px!important; min-width:0!important; min-height:0!important;
+ margin:0!important; padding:0!important; border:1px solid #fffc!important; border-radius:50%!important;
+ background:#fff!important; color:#000!important; font-size:0!important; line-height:0!important;
+ cursor:pointer; pointer-events:auto; box-shadow:none; transform:none!important;
+}
+html body dialog:is(.portrait-lightbox,.viewer,.gameClip,#reelWindow) button:is(.dismiss,.exitGame,#closeReel)::before {
+ content:""; position:absolute; inset:5px; border:0; margin:0; width:auto;height:auto;
+ background:linear-gradient(45deg,transparent 45%,currentColor 46% 54%,transparent 55%),
+ linear-gradient(-45deg,transparent 45%,currentColor 46% 54%,transparent 55%);
+}
+html body dialog:is(.portrait-lightbox,.viewer,.gameClip,#reelWindow) button:is(.dismiss,.exitGame,#closeReel)::after {
+ content:""; position:absolute; inset:-10px;
+}
+
+@media (max-width:760px) and (orientation:portrait) {
+ html:lang(en) body :is(.portrait-cover,header#top .mobilePage) .folio-balance {
+  text-align:left!important; text-align-last:left!important; text-justify:none!important;
+ }
+}
+@media (max-width:760px) and (orientation:portrait) {
+ :is(.portrait-carousel,.inventory-slides,.still-strip) { scrollbar-width:none; }
+ :is(.portrait-carousel,.inventory-slides,.still-strip)::-webkit-scrollbar { display:none; height:0; }
+ .portrait-sheet .portrait-carousel-position { gap:4px; }
+ .portrait-sheet .portrait-carousel-position span {
+  width:8px; height:2px; border-radius:1px; opacity:.2;
+ }
+ .portrait-sheet .portrait-carousel-position span.active { opacity:.8; }
+}
+
+@media (max-width:760px) and (orientation:portrait) {
+ html body { padding-top:0!important; }
+ html body .end { background:var(--project-end)!important; padding-bottom:max(24px,env(safe-area-inset-bottom)); }
+ html body .end a { border:1px solid #000; }
+ html.portrait-project body .sheet:not(:has(~ .sheet)) { margin-bottom:0!important; }
+}
+@media (max-width:760px) and (orientation:portrait) {
+ html body :is(.portrait-cover > .portrait-heading,header#top .mobilePage) {
+  background:none!important;
+ }
+ .portrait-cover::before, header#top .slideImage::after {
+  content:""; position:absolute; inset:0; pointer-events:none;
+  background:linear-gradient(to bottom,transparent 42%,rgba(0,0,0,.16) 57%,rgba(0,0,0,.58) 77%,rgba(0,0,0,.82) 100%);
+ }
+ .portrait-cover::before { z-index:-1;
+ }
+}
+@media (max-width:760px) and (orientation:portrait) {
+ html.portrait-project body .portrait-sheet.portrait-cover:is([data-artboard="24"],[data-artboard="21"]) .portrait-heading :is(h1,p,small) {
+  color:white!important; text-shadow:0 1px 4px rgb(0 0 0 / 55%)!important;
+ }
+}
+
+@media (max-width:760px) and (orientation:portrait) {
+ .portrait-sheet > .portrait-copy.project-opening,#guide .guideInner > p.project-opening {
+  margin:0 0 30px; width:100%; max-width:none; text-align:justify; text-align-last:left;
+ }
+ #guide .guideInner > p.project-opening {font-size:13px;line-height:1.45;}
+}

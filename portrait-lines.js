@@ -6,6 +6,10 @@
  function schedule(){
   cancelAnimationFrame(frame);
   frame=requestAnimationFrame(()=>{
+   document.querySelectorAll('br[data-balanced]').forEach(br=>{
+    const parent=br.parentNode;br.remove();parent.normalize();
+   });
+   observer.takeRecords();
    document.querySelectorAll('.folio-balance').forEach(n=>n.classList.remove('folio-balance'));
    if(!media.matches)return;
    const range=document.createRange(), short=[];
@@ -22,15 +26,34 @@
      line.right=Math.max(line.right,r.right);
      if(lines.length>2)break;
     }
-    if(lines.length===2&&lines[1].right-lines[1].left<n.getBoundingClientRect().width*.5)short.push(n);
+    if(lines.length===2&&lines[1].right-lines[1].left<=n.getBoundingClientRect().width*.5)short.push(n);
    });
    short.forEach(n=>n.classList.add('folio-balance'));
+   for(const n of short){
+    if(!n.matches(':lang(en)')&&n.closest('.portrait-cover:is([data-artboard="24"],[data-artboard="15"],[data-artboard="21"])'))continue;
+    if(!n.matches('p:not(.portrait-caption,.portrait-gallery-caption)')||n.childNodes.length!==1||n.firstChild.nodeType!==3)continue;
+    range.selectNodeContents(n);
+    const rows=[...range.getClientRects()];
+    const half=n.getBoundingClientRect().width/2;
+    if(rows.length!==2||rows[1].width>half)continue;
+    const node=n.firstChild;
+    const breaks=[...node.data.matchAll(/\s+|(?<=[\p{Script=Han}])(?=[\p{Script=Han}])/gu)].reverse();
+    for(const match of breaks){
+     const index=match.index+match[0].length;
+     range.setStart(node,index);range.setEnd(node,node.length);
+     const width=[...range.getClientRects()].reduce((sum,r)=>sum+r.width,0);
+     if(width<=half||width>=2*half||!index)continue;
+     const br=document.createElement('br');br.dataset.balanced='';
+     node.splitText(index).before(br);break;
+    }
+   }
+   observer.takeRecords();
   });
  }
  let width=innerWidth;
  addEventListener('resize',()=>{if(width!==innerWidth){width=innerWidth;schedule()}});
  media.addEventListener('change',schedule);
- new MutationObserver(records=>{if(media.matches&&records.some(({target,addedNodes})=>target.parentElement?.closest(scope)||target.closest?.(scope)||[...addedNodes].some(n=>n.matches?.(scope)||n.querySelector?.(scope))))schedule()}).observe(document.body,{childList:true,subtree:true,characterData:true});
+ const observer=new MutationObserver(records=>{if(media.matches&&records.some(({target,addedNodes})=>target.parentElement?.closest(scope)||target.closest?.(scope)||[...addedNodes].some(n=>n.matches?.(scope)||n.querySelector?.(scope))))schedule()});observer.observe(document.body,{childList:true,subtree:true,characterData:true});
  document.fonts.ready.then(schedule);
  schedule();
 })();

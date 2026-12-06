@@ -1,4 +1,6 @@
-(()=>{
+(function prepareStills(){
+const portrait=matchMedia('(max-width:760px) and (orientation:portrait)');
+if(portrait.matches){portrait.addEventListener('change',prepareStills,{once:true});return}
 const b=document.querySelectorAll('.sheet .board')[1],img=b.querySelector('img'),c=img.src.endsWith('20.jpg');
 const xs=c?[30,162.5,295.5,428,561]:[30,196,362,528],ys=c?[92,183.5,275]:[111.5,228],w=c?128.5:162,h=c?76:93;
 // The contact sheets have a baked-in frame around each still. Sample inside it.

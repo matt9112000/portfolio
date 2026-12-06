@@ -486,9 +486,19 @@ function layout(){
 function tween(ms,fn){return new Promise(done=>{let start=performance.now();function run(t){let f=Math.min(1,(t-start)/ms);fn(f*f*(3-2*f));draw();if(f<1)requestAnimationFrame(run);else done()}requestAnimationFrame(run)})}
 function view(y,p,z,c,f,l,ms,handMotion){let a=[yaw,pitch,zoom,center,focus,lidAngle];return tween(ms,t=>{if(handMotion)handMotion(t);[yaw,pitch,zoom,center,focus,lidAngle]=[y,p,z,c,f,l].map((n,i)=>a[i]+(n-a[i])*t)})}
 act.disabled=true;act.textContent='Loading…';
+async function loadModelAsset(path){
+ if('DecompressionStream' in window){
+  try{
+   const response=await fetch(path+'.gz');
+   if(response.ok&&response.body)return await new Response(response.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
+  }catch{/* Older browsers and hosts can still use the original file. */}
+ }
+ return (await fetch(path)).arrayBuffer();
+}
 async function init(){
+ const [lighting,geometry]=await Promise.all([loadModelAsset('assets/softbox.f16'),loadModelAsset('assets/sp-smooth.bin')]);
  silver.metalness=.55;silver.roughness=.39;silver.envMapIntensity=.93;dark.metalness=.09;dark.roughness=.48;black.envMapIntensity=.17;
- const env=new T.DataTexture(new Uint16Array(await (await fetch('assets/softbox.f16')).arrayBuffer()),512,256,T.RGBAFormat,T.HalfFloatType);
+ const env=new T.DataTexture(new Uint16Array(lighting),512,256,T.RGBAFormat,T.HalfFloatType);
  env.mapping=T.EquirectangularReflectionMapping;env.needsUpdate=true;const pm=new T.PMREMGenerator(renderer);scene.environment=pm.fromEquirectangular(env).texture;env.dispose();
  // A dedicated reflection studio for the lacquer, leaving the console lighting intact.
  const studio=new Float32Array(512*256*4);
@@ -505,7 +515,7 @@ async function init(){
  room.mapping=T.EquirectangularReflectionMapping;room.needsUpdate=true;
  enamel.envMap=pm.fromEquirectangular(room).texture;room.dispose();pm.dispose();
 
-let buf=await (await fetch('assets/sp-smooth.bin')).arrayBuffer(),o=0;
+let buf=geometry,o=0;
 while(o<buf.byteLength){let [id,n,k]=new Uint32Array(buf,o,3);o+=12;let g=new T.BufferGeometry();for(let key of ['position','normal']){g.setAttribute(key,new T.BufferAttribute(new Float32Array(buf,o,n),3));o+=4*n}g.setIndex(new T.BufferAttribute(new Uint32Array(buf,o,k),1));o+=k*4;
 if(id>=70){parts[id]=g;continue}
 g.translate(-.28,-.83,3.4);let m=new T.Mesh(g,id===21?led:id===20?black:[0,3,13,26,31,45,47].includes(id)?dark:[6,24,28,29,34,35,36,38,39,40,41,54,64].includes(id)?light:silver);
@@ -713,7 +723,8 @@ function startSlides(i){
  function next(){
  const item=seq[pos],still=typeof item==='number',cam=i===4;
  const img=new Image();
- img.src=phoneGraphics.matches&&i<2?'assets/reel-'+item+'.webp':(still?(i===5?'motion/23':cam?'motion/20':'motion/28'):item.includes('/')?item:'details/'+item)+'.jpg';
+ const mobileReel=phoneGraphics.matches;img.fetchPriority='low';
+ img.src=mobileReel?(i<2?'assets/reel-'+item+'.webp':'assets/phone-reel-'+i+'-'+item+'.webp'):(still?(i===5?'motion/23':cam?'motion/20':'motion/28'):item.includes('/')?item:'details/'+item)+'.jpg';
  const loaded=img.decode().catch(()=>null);
  slideTimer=setTimeout(async()=>{
  await loaded;if(token!==run||state!=='ready'||i!==index)return;
@@ -724,8 +735,8 @@ function startSlides(i){
   const crop={'honda-041':[.50,.575,1.01],'honda-050':[.55,.52,1.09],'honda-134':[.52,.41,1.06],'honda-125':[.50,.42,1.06]}[item];
   if(crop){const [cx,cy,z]=crop;w=img.naturalWidth/z;h=w/1.5;x=Math.max(0,Math.min(img.naturalWidth-w,img.naturalWidth*cx-w/2));y=Math.max(0,Math.min(img.naturalHeight-h,img.naturalHeight*cy-h/2))}
  }
- else if(i===5&&still){let [l,t,r,b]=[[13,39,146,117],[152,39,217,79],[222,39,286,79],[222,94,286,149]][item];x=l*w/300;y=t*h/161;w*=(r-l)/300;h*=(b-t)/161}
- else if(still){let cols=cam?5:4;x=(cam?[30,162.5,295.5,428,561]:[30,196,362,528])[item%cols]*w/720;y=(cam?[92,183.5,275]:[111.5,228])[Math.floor(item/cols)]*h/386.25;w*=(cam?128.5:162)/720;h*=(cam?76:93)/386.25}
+ else if(!mobileReel&&i===5&&still){let [l,t,r,b]=[[13,39,146,117],[152,39,217,79],[222,39,286,79],[222,94,286,149]][item];x=l*w/300;y=t*h/161;w*=(r-l)/300;h*=(b-t)/161}
+ else if(!mobileReel&&still){let cols=cam?5:4;x=(cam?[30,162.5,295.5,428,561]:[30,196,362,528])[item%cols]*w/720;y=(cam?[92,183.5,275]:[111.5,228])[Math.floor(item/cols)]*h/386.25;w*=(cam?128.5:162)/720;h*=(cam?76:93)/386.25}
  const c=document.createElement('canvas');c.width=480;c.height=320;const ctx=c.getContext('2d'),k=Math.max(480/w,320/h);
  ctx.fillStyle='#13151a';ctx.fillRect(0,0,480,320);ctx.drawImage(img,x,y,w,h,(480-w*k)/2,(320-h*k)/2,w*k,h*k);
  display({image:c})
@@ -748,6 +759,7 @@ async function slideCard(card,inside,onReturn){
 }
 async function insert(i,fast=false){
  if(state!=='ready'||i===index)return;
+ if(phoneGraphics.matches){const nextBg=new Image();nextBg.fetchPriority='high';nextBg.src=phoneCovers[i]}
  const old=index,c=cards[i],rest=c.position.clone(),y=yaw,p=pitch,z=zoom;
  cancelAnimationFrame(liftFrame);liftFrame=0;
  dockRelease={items:new Map(lifts),weight:1};lifts.clear();
@@ -928,7 +940,14 @@ function scrollCue(doc){
  },10000)}
  if(root.classList.contains('awaitOK')){const watch=new MutationObserver(()=>{if(!root.classList.contains('awaitOK')){watch.disconnect();start()}});watch.observe(root,{attributes:true,attributeFilter:['class']})}else start()
 }
-const phoneCovers=["assets/preview-space.webp","assets/preview-motivation.webp"];
+const phoneCovers=['assets/preview-space.webp', 'assets/preview-motivation.webp', 'assets/preview-dream-50.webp', 'assets/preview-chip-fortuner.webp', 'assets/preview-cambodia.webp', 'assets/preview-ji-tai.webp', 'assets/preview-rasengan.webp'];
+const portraitCovers=['assets/portrait-originals/1-0.webp', 'assets/portrait-originals/10-0.webp', 'assets/portrait-originals/24-0.webp?v=full-photo', 'assets/portrait-originals/chip-cover.webp', 'assets/portrait-originals/cambodia-cover.webp', 'assets/portrait-originals/21-0.webp', 'assets/portrait-originals/27-0.webp'];
+const warmedCovers=new Set();
+function warmCover(i){
+ if(!matchMedia('(max-width:760px) and (orientation:portrait)').matches||warmedCovers.has(i))return;
+ warmedCovers.add(i);
+ const img=new Image();img.fetchPriority='low';img.src=portraitCovers[i];
+}
 const photos=['clips/intro','assets/cover-10','motion/24','assets/cover-15','motion/19','motion/21','motion/27'];
 const notes=[
  ["2025–26", "Brand & product design", "From a bag of clothes to the world of Insufficient Space", "品牌與產品設計", "從一袋二手衣，慢慢長出「空間不足」的世界"],
@@ -981,7 +1000,7 @@ function preview(i){
   // Fade in over the opaque outgoing scene so the meadow never shows through.
   const outgoing=[...body.querySelectorAll('.scenery.in')].filter(layer=>layer!==bg);
   bg.getBoundingClientRect();
-  bg.classList.add('in');
+  bg.classList.add('in');warmCover(i);
   setTimeout(()=>outgoing.forEach(layer=>layer.remove()),dur(520));
  },()=>bg.remove());
  requestAnimationFrame(()=>requestAnimationFrame(()=>{if(index===i&&!body.classList.contains('entering'))labels.classList.add('in')}));
@@ -990,6 +1009,9 @@ function coverMotion(doc){
  const cover=doc.querySelector('header#top,.sheet'),mask=doc.getElementById('coverHold');
  if(!cover||!mask)return;
  function enter(){
+  if(doc.querySelector('.portrait-cover')?.offsetWidth&&doc.defaultView.enterPortraitCover){
+   doc.defaultView.enterPortraitCover();mask.remove();return;
+  }
   const lines=[...cover.querySelectorAll('svg text,.mobilePage>small,.mobilePage>h2,.mobilePage>p')];
   if(!matchMedia('(prefers-reduced-motion:reduce)').matches){
    for(const line of lines){
@@ -1074,7 +1096,7 @@ function loadProject(i){
     syncAddress(current);nextCurtain?.();scrollCue(doc);
    }else{
     const hold=doc.createElement('style');hold.id='coverHold';
-    hold.textContent='.sheet:first-of-type .board svg,header#top .liveCopy,header#top .mobilePage{opacity:0!important}';
+    hold.textContent='.portrait-cover .portrait-heading,.sheet:first-of-type .board svg,header#top .liveCopy,header#top .mobilePage{opacity:0!important}';
     doc.head.append(hold);
     const style=doc.createElement('style');style.id='hideTools';
     style.textContent='.tools,#projectTools,#spacePrompt{visibility:hidden!important}';doc.head.append(style);
@@ -1084,7 +1106,7 @@ function loadProject(i){
    resolve();
   };
  });
- frame.src=paths[i]+'.html?v=title-gap4'+(chinese?'&lang=zh':'');body.append(frame);
+ frame.src=paths[i]+'.html?v=hero-slide'+(chinese?'&lang=zh':'');body.append(frame);
 }
 
 let nextCurtain=null;
