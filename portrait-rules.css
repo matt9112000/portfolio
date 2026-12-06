@@ -90,10 +90,10 @@
 @media (max-width:760px) and (orientation:portrait) {
  .portrait-sheet[data-artboard="4"] .portrait-pair > figure.portrait-figure > figcaption + .portrait-copy { margin-top:var(--label-copy)!important; }
 }
-/* Mobile editorial sequence: caption → heading 18px, heading → body 24px.
+/* Mobile editorial sequence: caption → heading 18px, heading → body 16px.
    Inline copy stacks already contribute a 7px grid gap. */
 @media (max-width:760px) and (orientation:portrait) {
- :root { --caption-title:18px; --title-body:24px; }
+ :root { --caption-title:18px; --title-body:16px; }
  .portrait-sheet .portrait-copy:has(> h3) { row-gap:7px!important; }
  .portrait-sheet .portrait-copy > .portrait-caption + h3 {
    margin-top:calc(var(--caption-title) - 7px);
