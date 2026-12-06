@@ -201,10 +201,16 @@ body{padding-top:55px}
 }
 
 #night .night-pair .night-zoom {display:block;position:static;width:100%;min-width:0;padding:0;margin:0;border:0;background:none;border-radius:0;cursor:zoom-in}
+#reflection button.recap-photo {
+ position:absolute;z-index:1;pointer-events:auto;cursor:zoom-in;display:block;
+ background:transparent!important;border:0!important;box-shadow:none!important;border-radius:0!important;
+ padding:0!important;margin:0;min-width:0;min-height:0;touch-action:manipulation;
+}
+#reflection button.recap-photo:focus-visible {outline:2px solid white;outline-offset:-3px}
 dialog.night-lightbox {position:fixed;inset:0;margin:auto;border:0;padding:0;background:transparent;width:fit-content;height:fit-content;max-width:96vw;max-height:90svh}
 dialog.night-lightbox::backdrop {background:#070707dd}
 dialog.night-lightbox img {display:block;width:96vw;height:auto;max-height:90svh;object-fit:contain}
-</style><link rel="stylesheet" href="motivation-portrait.css?v=unified-shade"><script defer src="wallpaper-gallery.js?v=toggle-up"></script><style>:root{--project-end:#000}</style><link rel="stylesheet" href="portrait-rules.css?v=unified-shade"><script defer src="portrait-lines.js?v=english-cover"></script><script defer src="portrait-motion.js?v=early-decode"></script><script>(()=>{const fit=()=>document.documentElement.style.setProperty('--deckScale',String(innerWidth/1280));fit();addEventListener('resize',fit)})();</script><div id="projectTools"  role="navigation" aria-label="Portfolio"><a href="projects.html">↖ Projects</a><button type="button" aria-label="Full screen" onclick="document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()">⛶</button></div><header id="top" class="folio">
+</style><link rel="stylesheet" href="motivation-portrait.css?v=tap-save"><script defer src="wallpaper-gallery.js?v=toggle-up"></script><style>:root{--project-end:#000}</style><link rel="stylesheet" href="portrait-rules.css?v=unified-shade"><script defer src="portrait-lines.js?v=english-cover"></script><script defer src="portrait-motion.js?v=early-decode"></script><script>(()=>{const fit=()=>document.documentElement.style.setProperty('--deckScale',String(innerWidth/1280));fit();addEventListener('resize',fit)})();</script><div id="projectTools"  role="navigation" aria-label="Portfolio"><a href="projects.html">↖ Projects</a><button type="button" aria-label="Full screen" onclick="document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()">⛶</button></div><header id="top" class="folio">
  <div class="slideImage"><picture style="display:contents"><source media="(max-width:760px) and (orientation:portrait)" srcset="assets/phone-cover-10-0.webp"><img class="widePage" onerror="this.parentElement.querySelector('source')?.remove()" fetchpriority="high"  decoding="async" width="1760" height="990" src="assets/motivation/cover.webp" alt="MOTIVATION, May 2024. An interactive installation about the decisions a player makes before releasing the ball."></picture><svg xmlns="http://www.w3.org/2000/svg" class="liveCopy" viewBox="0 0 1920 1080" fill="white"><text x="80.00" y="833.03" font-size="18.00" font-weight="700">INTERACTIVE INSTALLATION</text><text x="80.00" y="920.13" font-size="78.00" font-weight="700">MOTIVATION</text><text x="82.00" y="973.04" font-size="24.00" font-weight="400">The decisions a player makes before releasing the ball</text><text x="1190.00" y="889.03" font-size="18.00" font-weight="400" textLength="622.01" lengthAdjust="spacingAndGlyphs">The result only tells us whether the ball went in. What interests me more</text><text x="1190.00" y="911.89" font-size="18.00" font-weight="400" textLength="622.01" lengthAdjust="spacingAndGlyphs">is what players decide before the ball leaves their hands: when to</text><text x="1190.00" y="934.75" font-size="18.00" font-weight="400" textLength="622.01" lengthAdjust="spacingAndGlyphs">act, which path to imagine, and when to let go. I built MOTIVATION</text><text x="1190.00" y="957.61" font-size="18.00" font-weight="400" textLength="576.34" lengthAdjust="spacingAndGlyphs">around those decisions so that every attempt could leave a record.</text></svg></div>
  <div class="mobilePage"><small>INTERACTIVE INSTALLATION · MAY 2024</small><h2>MOTIVATION</h2><p>The result only tells us whether the ball went in. What interests me more is what players decide before the ball leaves their hands: when to act, which path to imagine, and when to let go.</p></div>
  </header><main><section id="guide" class="panel"><div class="guideInner">
@@ -214,7 +220,7 @@ dialog.night-lightbox img {display:block;width:96vw;height:auto;max-height:90svh
 <article><img loading="lazy" decoding="async" width="522" height="285" src="assets/motivation/guide-trace.webp" alt=""><div><h3>Draw the trajectory</h3><p>Draw a path across hidden color zones. The longer you stay in a zone, the more likely its color is to fill the pieces.</p></div></article>
 <article><img loading="lazy" decoding="async" width="429" height="285" src="assets/motivation/guide-shape.webp" alt=""><div><h3>Shape the backboard</h3><p>Use the slider to set the backboard outline. It becomes the central shape in the wallpaper.</p></div></article></div>
 <a class="cta" href="#play">Try it yourself <span>↓</span></a></div></section><section class="play" id="play"><button id="releaseFullscreen" type="button" aria-label="Toggle game fullscreen" aria-pressed="false" hidden>⛶</button><div class="controls"><small id="phase">01 / Release</small><h2 id="title">When do you let go?</h2><p class="intro" id="prompt" aria-live="polite">When it’s time to take the shot, how quickly do you decide?</p>
-<div class="tools"><div id="paperTools" hidden><label><input id="rim" name="hoop" type="radio" checked> Red hoop</label><label><input id="steel" name="hoop" type="radio"> Steel hoop</label></div>
+<div class="tools"><div id="paperTools" hidden><label><input id="rim" name="hoop" type="radio" checked> Red hoop</label><label><input id="steel" name="hoop" type="radio"> Steel hoop</label><button type="button" id="savePaper" aria-label="Download wallpaper"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg></button></div>
 <button class="cta" id="done" hidden>Done ↑</button></div>
 </div>
 <div class="stage"><div class="arena" id="arena"><canvas id="scene" tabindex="0" aria-label="Swipe up to shoot, then trace the ball’s path. Use Enter to shoot or complete the path, and the arrow keys to draw or move the board."></canvas><div id="edit" hidden><div><label for="sides">Vertices</label> <input id="sides" type="range" min="3" max="10" value="5"><output id="number">5</output></div><button class="cta" id="next" type="button">Create wallpaper</button></div><span class="meta" id="meter"></span><span class="meta" id="note">↑ Swipe up to shoot</span><canvas id="art" width="1080" height="1080" hidden aria-label="Your generated wallpaper"></canvas><div id="releasePhone" hidden><div class="phoneScreen"><div id="lock" hidden role="group" aria-label="Interactive lock screen">
@@ -419,19 +425,42 @@ night.querySelectorAll('.night-pair img').forEach((img,i)=>{
  button.setAttribute('aria-label',(zh?'放大':'Enlarge ')+label);
  button.setAttribute('aria-haspopup','dialog');
  img.before(button);button.append(img);
- button.onclick=()=>{
+ button.onclick=()=>openNightPhoto(button,label,img.currentSrc||img.src);
+});
+function openNightPhoto(button,label,src){
+ const zh=document.documentElement.lang.startsWith('zh');
   const dialog=document.createElement('dialog'),photo=new Image(),close=document.createElement('button');
   dialog.className='portrait-lightbox night-lightbox';
   dialog.setAttribute('aria-label',label);
-  photo.alt=label;photo.src=img.currentSrc||img.src;
+  photo.alt=label;photo.src=src;
   close.type='button';close.className='dismiss';
   close.setAttribute('aria-label',zh?'關閉':'Close');
   close.onclick=()=>dialog.close();
   dialog.onclick=e=>{if(e.target===dialog)dialog.close()};
   dialog.onclose=()=>{dialog.remove();button.focus({preventScroll:true})};
   dialog.append(photo,close);document.body.append(dialog);dialog.showModal();
- };
-});
+}
+const recapZh=document.documentElement.lang.startsWith('zh');
+function addPhotoTargets(host,w,h,areas){
+ areas.forEach(([x,y,width,height],i)=>{
+  const button=document.createElement('button');
+  button.type='button';button.className='recap-photo';
+  const label=(recapZh?'活動回顧照片 ':'Event photo ')+(i+1);
+  button.setAttribute('aria-label',(recapZh?'放大':'Enlarge ')+label);
+  button.setAttribute('aria-haspopup','dialog');
+  Object.assign(button.style,{left:x/w*100+'%',top:y/h*100+'%',width:width/w*100+'%',height:height/h*100+'%'});
+  button.onclick=()=>openNightPhoto(button,label,'details/14-'+i+'.jpg');
+  host.append(button);
+ });
+}
+addPhotoTargets(document.querySelector('#phoneScenes'),360,368,[
+ [3,58,186,279],[74,4,101,68],[153,32,110,93],[263,19,78,106],
+ [189,125,168,112],[40,283,121,80],[145,220,197,132]
+]);
+addPhotoTargets(document.querySelector('#reflection .slideImage'),500,281,[
+ [291,49,100,150],[329,20,55,36],[371,36,61,49],[432,27,42,61],
+ [391,85,91,61],[311,164,65,50],[366,136,108,72]
+]);
 night.querySelectorAll('.mobilePage > img').forEach((img,i)=>{
  const mobile=document.createElement('div');mobile.className='mobileGame';img.before(mobile);mobile.append(img);
  const slot=document.createElement('div');slot.className='gameSlot g'+(i+1);
@@ -504,12 +533,12 @@ function alignShot(){
  shotTimer=setTimeout(()=>{
   const rect=el('play').getBoundingClientRect();
   shotReady=Math.abs(rect.top)<=18 || (rect.top<=0 && rect.bottom>=rect.height-32);
-  ballTarget.style.pointerEvents=shotReady&&phase==='release'?'auto':'none';
+  ballTarget.style.pointerEvents=shotReady&&phase==='release'&&started!==null?'auto':'none';
  },160);
 }
 window.addEventListener('scroll',alignShot,{passive:true});
 window.addEventListener('resize',alignShot);
-ballTarget.onpointerdown=e=>{if(phase==='release'&&shotReady)scene.onpointerdown(e)};
+ballTarget.onpointerdown=e=>{if(phase==='release'&&shotReady&&started!==null)scene.onpointerdown(e)};
 alignShot();
 let W,H,scale,origin;
 let zoom=0, offset=[0,0], pointer=null, brush=[], seeds=[], overlayPos=[270,270], boardDrag=null;
@@ -661,6 +690,10 @@ function readTimes(){
   if(Array.isArray(list))historyTimes=list.filter(t=>Number.isFinite(t)&&t>0).slice(-100);
  }catch{}
 }
+function beginPlay(){
+ if(phase!=='release'||started!==null)return;
+ startClock();render();scene.focus({preventScroll:true});
+}
 function startClock(){
  if(phase!=='release'||started!==null)return;
  started=performance.now();
@@ -708,7 +741,7 @@ function render(){
   const onBall=shotPhone.matches&&phase==='release';
   scene.parentElement.style.touchAction=onBall?'pan-y':'';
   scene.style.touchAction=onBall?'pan-y':'none';
-  ballTarget.style.pointerEvents=onBall&&shotReady?'auto':'none';
+  ballTarget.style.pointerEvents=onBall&&shotReady&&started!==null?'auto':'none';
   if(onBall){
    const [x,y,k]=shot(0);
    ballTarget.style.left=x+'px';ballTarget.style.top=y+'px';
@@ -781,6 +814,12 @@ function showGesture(){
  const cue=el('gesture')||el('arena').appendChild(document.createElement('div'));
  cue.id='gesture';
  const first=phase==='release',second=phase==='trace';
+ const waiting=first&&started===null;
+ cue.style.pointerEvents=waiting?'auto':'none';
+ cue.style.cursor=waiting?'pointer':'';
+ cue.onclick=waiting?beginPlay:null;
+ cue.onkeydown=waiting?e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();beginPlay()}}:null;
+ if(!waiting){cue.removeAttribute('tabindex');cue.removeAttribute('role')}
  if(!first&&!second&&phase!=='shape'&&phase!=='result'){
   cue.setAttribute('aria-hidden','true');
   cue.style.opacity=0;
@@ -796,12 +835,14 @@ function showGesture(){
   const arrow=first?'M14 11V2m-4 4 4-4 4 4':second?'M5 10Q12 -2 24 6m-5 1 5-1-2-5':'M3 6H25M7 2 3 6l4 4M21 2l4 4-4 4';
   cue.innerHTML='<svg viewBox="0 0 28 30" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="'+arrow+'"/><g><path fill="#fff" d="M11 19v-7a2 2 0 0 1 4 0v4q3-2 4 1 4-1 4 3l-1 7H12l-6-7q-1-4 5-1Z"/></g></svg><span></span>';
  }
- cue.setAttribute('aria-hidden',String(!result));
+ cue.setAttribute('aria-hidden',String(!result&&!waiting));
+ if(waiting){cue.tabIndex=0;cue.setAttribute('role','button')}
+ cue.querySelector('svg').style.display=waiting?'none':'';
  const chinese=document.documentElement.lang.startsWith('zh');
  const remaining=limit-seeds.length;
  const english=first?'Swipe up on the ball':second?'Draw from the ball':result?'Tap anywhere to create':'Drag the board';
  const translated=first?'按住球往上滑':second?'從球開始畫線':result?'點畫布任一處建立':'拖移籃板';
- const label=result&&seeds.length>1
+ const label=waiting?(chinese?'點按開始':'Tap to Play'):result&&seeds.length>1
   ?chinese?`還能點 ${remaining} 下`:`${remaining} ${remaining===1?'tap':'taps'} left`
   :chinese?translated:english;
  const caption=cue.lastElementChild;
@@ -856,7 +897,7 @@ function reset(){
  cancelAnimationFrame(frame);phase='release';started=null;route=[];drawing=false;zoom=0;brush=[];pointer=null;boardDrag=null;offset=[0,0];el('paperTools').hidden=true;held=null;drag=angle=flight=growth=seconds=0;
  el('sides').value=5;makeShape();el('meter').textContent='';scene.hidden=false;
  for(const id of ['art','edit'])el(id).hidden=true;
- update('01 / Release','When do you let go?','When it’s time to take the shot, how quickly do you decide?','↑ Swipe up to shoot');resize();
+ update('01 / Release','When do you let go?','When it’s time to take the shot, how quickly do you decide?',document.documentElement.lang.startsWith('zh')?'點按開始':'Tap to Play');resize();
 }
 function animate(ms,step,done){
  const began=performance.now();
@@ -927,6 +968,7 @@ function finishTrace(){
  });
 }
 scene.onpointerdown=e=>{
+ if(phase==='release'&&started===null)return;
  if(phase==='release'&&shotPhone.matches&&e.target!==ballTarget)return;
  if(!e.isPrimary||!['release','trace','shape'].includes(phase))return;
  scene.setPointerCapture(e.pointerId);el('gesture').style.opacity=0;
@@ -946,11 +988,11 @@ scene.onpointerup=e=>{
  boardDrag=null;pointer=null;
  if(phase==='release'&&held!==null){
   if(origin-e.clientY>18)launch();
-  else{held=null;started=null;cancelAnimationFrame(frame);drag=0;el('meter').textContent='';render()}
+  else{held=null;cancelAnimationFrame(frame);drag=0;el('meter').textContent='';render()}
  }
 };
 scene.onpointerleave=()=>{pointer=null};
-scene.onpointercancel=()=>{if(phase==='trace'){drawing=false;route=[];render()}pointer=null;boardDrag=null;if(phase==='release'){held=null;started=null;cancelAnimationFrame(frame);drag=0;render()}};
+scene.onpointercancel=()=>{if(phase==='trace'){drawing=false;route=[];render()}pointer=null;boardDrag=null;if(phase==='release'){held=null;cancelAnimationFrame(frame);drag=0;render()}};
 el('sides').oninput=()=>{makeShape();render()};
 function paintWallpaper(ctx,top,bottom){
  ctx.fillStyle='#e6e6e6';ctx.fillRect(0,top,540,bottom-top);
@@ -968,6 +1010,15 @@ function paintWallpaper(ctx,top,bottom){
  if(el('rim').checked&&rim.naturalWidth)ctx.drawImage(rim,x-120,y-29,240,120);
  if(el('steel').checked)drawSteel(ctx,x,y,96);
 }
+const downloadButton=el('savePaper');
+downloadButton.setAttribute('aria-label',document.documentElement.lang.startsWith('zh')?'下載桌布':'Download wallpaper');
+downloadButton.onclick=()=>{
+ if(phase!=='result')return;
+ const link=document.createElement('a');
+ link.download='MOTIVATION-'+(el('steel').checked?'steel':'red')+'.png';
+ link.href=art.toDataURL('image/png');
+ document.body.append(link);link.click();link.remove();
+};
 function drawResult(){
  const ctx=art.getContext('2d');
  ctx.setTransform(2,0,0,2,0,0);
@@ -1010,7 +1061,7 @@ el('next').onclick=wallpaper;
 scene.onkeydown=event=>{
  const step={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[event.key];
  if(phase==='release'&&event.key==='Enter'){
-  event.preventDefault();startClock();launch();
+  event.preventDefault();if(!event.repeat){if(started===null)beginPlay();else launch()}
  }else if(phase==='trace'&&step){
   event.preventDefault();
   if(!drawing)startRoute();

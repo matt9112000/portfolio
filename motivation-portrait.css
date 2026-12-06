@@ -239,3 +239,13 @@
  #top .slideImage { overflow:hidden; }
  #top .slideImage img { height:125.6%; object-position:50% 0; position:relative; top:-12%; }
 }
+#play.play #paperTools #savePaper {
+ display:inline-flex;align-items:center;justify-content:center;flex:none;
+ width:32px;height:32px;min-width:32px;min-height:32px;padding:0!important;margin:0;
+ background:white;color:black;border:0;border-radius:50%;cursor:pointer;
+}
+#play.play #gesture[role="button"] { min-height:36px;padding:6px 14px;touch-action:manipulation; }
+@media(max-width:760px) and (orientation:portrait){
+ #play.play[data-phase="result"] .controls .tools {justify-content:center;}
+ #play.play .controls .tools #paperTools {margin:0;}
+}
