@@ -164,6 +164,11 @@ body:not(.preview,.portrait,.entering) #film-grain{opacity:.065!important}
 body header,body footer,body #profile,body #credit,body .cart span,body .notes{color:white;text-shadow:0 1px 4px #102743cc,0 2px 14px #06264399}
 body:after{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;background:linear-gradient(#00287442,transparent 24%,transparent 75%,#142a0644);transition:background-color .45s}
 body.preview:after,body.portrait:after{background-color:#061e393d}
+@media (orientation:portrait) and (max-width:750px){
+ body .notes article:last-child,body .notes article:last-child:has(.preview-credits){
+  top:auto;bottom:max(15%,calc(3% + 74px + env(safe-area-inset-bottom,0px)));
+ }
+}
 </style><canvas id="meadow" aria-hidden="true"></canvas><canvas id="view"></canvas><div id="hint" style="display:none"></div><div id="stage"><div id="row" hidden></div></div><div id="screen"></div><style>body.live #hint,body.preview #credit,body.preview footer{display:none}#credit{bottom:3%;font:italic 15px Georgia;border:1px solid currentColor;border-radius:50%;width:22px;height:22px;display:grid;place-items:center}</style><a id="credit" href="sp-credits.html" aria-label="Model credits" title="Model credits" target="_blank">i</a>
 <footer><button id="power">POWER / OFF</button></footer><button id="action" hidden></button>
 <script src="assets/sp-three.js"></script><script src="meadow.js?v=extra-truss-bay"></script><script src="sp-litingtron.js?v=crisp-plaid"></script><script src="sp-sculpt-player.js?v=single-bio-photo"></script><script>
@@ -1106,7 +1111,7 @@ function loadProject(i){
    resolve();
   };
  });
- frame.src=paths[i]+'.html?v=recap-tap'+(chinese?'&lang=zh':'');body.append(frame);
+ frame.src=paths[i]+'.html?v=play-area'+(chinese?'&lang=zh':'');body.append(frame);
 }
 
 let nextCurtain=null;

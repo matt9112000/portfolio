@@ -694,6 +694,24 @@ function beginPlay(){
  if(phase!=='release'||started!==null)return;
  startClock();render();scene.focus({preventScroll:true});
 }
+let playTap=null;
+const playArea=el('play');
+playArea.addEventListener('pointerdown',e=>{
+ playTap=null;
+ if(!e.isPrimary||e.button!==0||phase!=='release'||started!==null||
+    (!e.target.closest('#gesture')&&e.target.closest('button,a,input,select,textarea,[role="button"]'))||
+    (shotPhone.matches&&!shotReady))return;
+ playTap={id:e.pointerId,x:e.clientX,y:e.clientY};
+},true);
+playArea.addEventListener('pointermove',e=>{
+ if(playTap&&Math.hypot(e.clientX-playTap.x,e.clientY-playTap.y)>10)playTap=null;
+},true);
+playArea.addEventListener('pointercancel',()=>{playTap=null},true);
+playArea.addEventListener('pointerup',e=>{
+ const tap=playTap;playTap=null;
+ if(tap&&tap.id===e.pointerId&&Math.hypot(e.clientX-tap.x,e.clientY-tap.y)<=10&&
+    (!shotPhone.matches||shotReady))beginPlay();
+});
 function startClock(){
  if(phase!=='release'||started!==null)return;
  started=performance.now();
@@ -817,7 +835,7 @@ function showGesture(){
  const waiting=first&&started===null;
  cue.style.pointerEvents=waiting?'auto':'none';
  cue.style.cursor=waiting?'pointer':'';
- cue.onclick=waiting?beginPlay:null;
+
  cue.onkeydown=waiting?e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();beginPlay()}}:null;
  if(!waiting){cue.removeAttribute('tabindex');cue.removeAttribute('role')}
  if(!first&&!second&&phase!=='shape'&&phase!=='result'){
