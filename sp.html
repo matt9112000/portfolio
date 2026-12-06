@@ -166,7 +166,10 @@ body:after{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;backg
 body.preview:after,body.portrait:after{background-color:#061e393d}
 @media (orientation:portrait) and (max-width:750px){
  body .notes article:last-child,body .notes article:last-child:has(.preview-credits){
-  top:auto;bottom:max(15%,calc(3% + 74px + env(safe-area-inset-bottom,0px)));
+  top:auto;bottom:26%;
+ }
+ body .notes article:last-child .preview-credits{
+  position:absolute;top:calc(100% + 15vh);width:100%;margin:0
  }
 }
 </style><canvas id="meadow" aria-hidden="true"></canvas><canvas id="view"></canvas><div id="hint" style="display:none"></div><div id="stage"><div id="row" hidden></div></div><div id="screen"></div><style>body.live #hint,body.preview #credit,body.preview footer{display:none}#credit{bottom:3%;font:italic 15px Georgia;border:1px solid currentColor;border-radius:50%;width:22px;height:22px;display:grid;place-items:center}</style><a id="credit" href="sp-credits.html" aria-label="Model credits" title="Model credits" target="_blank">i</a>
