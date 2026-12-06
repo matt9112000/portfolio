@@ -1,0 +1,9 @@
+a.folio-mail{display:flex;align-items:center;justify-content:center;width:fit-content;max-width:100%;padding:6px 13px;border:1px solid #111;border-radius:999px;background:#beff50;color:#111;font:500 14px/1.2 Arial,sans-serif;letter-spacing:0;text-transform:none;text-decoration:none;text-shadow:none;white-space:nowrap;transition:background .18s}
+a.folio-mail:hover,a.folio-mail:focus-visible{background:white}
+a.folio-mail:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+main section .folio-mail{margin-top:22px}
+#profile .folio-mail{margin-top:10px;font-size:13px}
+@media(max-width:760px){
+ .home footer{display:grid;grid-template-columns:1fr auto;row-gap:16px}
+ .home footer .folio-mail{grid-column:1/-1;grid-row:1}
+}
