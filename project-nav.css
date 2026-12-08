@@ -90,3 +90,13 @@ html body :is(#top.folio,#top,.portrait-cover) :is(.portrait-heading,.mobilePage
 html:lang(zh) body :is(#top.folio,#top,.portrait-cover) :is(.portrait-heading,.mobilePage,.intro)>aside:first-of-type{padding-bottom:4px!important}
 }
 @media(min-width:761px){html body :is(#top.folio,#top,.portrait-cover) :is(.portrait-heading,.mobilePage)>:is(span,small,.hondaTag),html body header#top>.product-tag{margin-bottom:24px!important}}
+
+/* Keep the page gutters white when the document enters fullscreen. */
+@media (min-width: 761px) {
+  html:root:is(:fullscreen, :-webkit-full-screen),
+  html:root:is(:fullscreen, :-webkit-full-screen) body,
+  html:root:is(:fullscreen, :-webkit-full-screen) body .sheet,
+  html:root:is(:fullscreen, :-webkit-full-screen)::backdrop {
+    background: #fff !important;
+  }
+}
