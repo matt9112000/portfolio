@@ -13,3 +13,9 @@ html.portrait-project body .sheet .portrait-cover .portrait-heading:has(>span)>p
 html body a.site-signature{background:transparent!important;border:none!important;box-shadow:none!important;color:var(--signature-ink,#111)!important;text-shadow:none!important}
 
 html body :is(nav.site-pill,nav.folio-bar,nav.tools,#projectTools,nav:has(#back)) a{text-transform:uppercase!important}
+@media(max-width:760px){html body nav:is(.site-pill,.folio-bar){width:min(48vw,164px)!important;gap:6px!important;padding-inline:10px!important;justify-content:space-between!important;white-space:nowrap}}
+html body main.home>header[hidden],html body nav.tools,html body #projectTools,html body nav:has(>#back){display:none!important}
+@media(max-width:760px){
+html body nav:is(.site-pill,.folio-bar)>button{display:none!important}
+html body nav:is(.site-pill,.folio-bar){width:max-content!important;right:2.5vw!important;left:auto!important;gap:14px!important;padding-inline:12px!important}
+}

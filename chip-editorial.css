@@ -134,10 +134,11 @@ html body .sheet .jt-visit .photo-dots button{appearance:none;min-height:0!impor
 html body .sheet .jt-visit .photo-dots button::before{display:block;position:static;box-sizing:border-box;width:6px!important;height:6px!important;aspect-ratio:1;transform:none!important;border:0;border-radius:50%;box-shadow:none!important;background:#000!important;opacity:.28}
 html body .sheet .jt-visit .photo-dots button[aria-current=true]::before{opacity:1}
 html body .sheet .jt-visit .photo-dots button::after{display:none!important}
-.origin-pair>figure:first-child>button{margin-bottom:32px!important}
+.origin-pair>figure:first-child>button{display:block!important;margin-bottom:0!important}
 html.portrait-project body .sheet .portrait-sheet .jt-visit>.photo-dots>button[aria-current]{background:none!important;border:0!important;box-shadow:none!important;border-radius:0!important;padding:0!important;min-width:0!important}
 html.portrait-project body .sheet .portrait-sheet .exhibit-row>.jt-visit{margin-bottom:0!important}
 html.portrait-project body .sheet .portrait-sheet .exhibit-row>.portrait-gallery-caption{display:block!important;text-align:left!important;margin:5px 0 0!important;padding:0!important;width:40%!important;font:700 12px/16px Galyon,Arial,sans-serif!important;position:relative;inset:auto}
 html.portrait-project body .sheet .portrait-sheet[data-artboard="20"] .kh-rows>figure>.kh-stills{margin-bottom:0!important}
 html.portrait-project body .sheet .portrait-sheet[data-artboard="20"] .kh-rows>figure>figcaption{display:block!important;margin:5px 0 0!important;padding:0!important;width:42%!important;text-align:left!important}
 html.portrait-project body .sheet .portrait-sheet[data-artboard="20"] .kh-rows>figure>figcaption *{margin:0!important;padding:0!important;text-align:left!important;font:700 12px/16px Galyon,Arial,sans-serif!important}
+html.portrait-project body .sheet .portrait-sheet .origin-pair>figure:first-child>figcaption{display:block!important;margin:5px 0 0!important;padding:0!important;text-align:left!important}

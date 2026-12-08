@@ -55,7 +55,8 @@ document.querySelectorAll('.portrait-caption,.portrait-gallery-caption,figcaptio
  wardrobe.prepend(box);
  wardrobe.parentElement.classList.add('origin-pair');
  }
- for(const box of document.querySelectorAll('.jt-visit:not(.mimii-three)')){
+ for(const box of document.querySelectorAll('.jt-visit')){
+ const phoneOnly=box.matches('.mimii-three'),phone=matchMedia('(max-width:760px)');
  const slides=Array.from(box.children),nav=document.createElement('div');
  nav.className='photo-dots';
  let index=0,start=null,drag=false,visible=false;
@@ -64,7 +65,10 @@ document.querySelectorAll('.portrait-caption,.portrait-gallery-caption,figcaptio
  b.setAttribute('aria-label',document.documentElement.lang.startsWith('zh')?'第 '+(i+1)+' 張':'Photo '+(i+1));
  b.onclick=()=>show(i);nav.append(b);return b});
  box.append(nav);
+ if(phoneOnly)phone.addEventListener('change',()=>show(index));
  function show(n){
+ if(phoneOnly&&!phone.matches){nav.hidden=true;slides.forEach(s=>s.hidden=false);return}
+ nav.hidden=false;
  index=(n+slides.length)%slides.length;
  slides.forEach((s,i)=>{s.hidden=i!==index;dots[i].setAttribute('aria-current',String(i===index))});
 
@@ -73,12 +77,12 @@ document.querySelectorAll('.portrait-caption,.portrait-gallery-caption,figcaptio
  box.addEventListener('pointerdown',e=>{drag=false;start=e.target.closest('.photo-dots')?null:[e.clientX,e.clientY]});
  box.addEventListener('pointercancel',()=>start=null);
  box.addEventListener('pointerup',e=>{
- if(!start)return;
+ if(!start||nav.hidden)return;
  const dx=e.clientX-start[0],dy=e.clientY-start[1];start=null;
  if(Math.abs(dx)>36&&Math.abs(dx)>Math.abs(dy)){drag=true;show(index+(dx<0?1:-1))}
  });
  box.addEventListener('click',e=>{if(drag){drag=false;e.preventDefault();e.stopPropagation()}},true);
- box.addEventListener('keydown',e=>{if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();show(index+(e.key==='ArrowRight'?1:-1));dots[index].focus({preventScroll:true})}});
+ box.addEventListener('keydown',e=>{if(!nav.hidden&&['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();show(index+(e.key==='ArrowRight'?1:-1));dots[index].focus({preventScroll:true})}});
  new IntersectionObserver(([entry])=>visible=entry.isIntersecting).observe(box);
  if(!matchMedia('(prefers-reduced-motion: reduce)').matches)setInterval(()=>{
  if(visible&&!document.hidden&&!start&&!box.matches(':hover,:focus-within')&&!document.querySelector('dialog[open],#spacePrompt:not([hidden]):not([inert])'))show(index+1)
@@ -155,3 +159,31 @@ document.querySelectorAll('.mimii-three img[src*="mimii-winner"],.mimii-three im
  origin.textContent=document.documentElement.lang.startsWith('zh')?'「空間不足」取自我玩遊戲時常看到的提示。背包一滿，想撿起新道具，就得先整理物品欄。有一天，面對塞滿二手衣的袋子，我發現自己也在做同樣的選擇。從背包到衣櫃，能裝下的東西總是有限。要為新東西騰出空間，我們會留下什麼？':'Insufficient Space takes its name from a familiar message in video games. When my inventory was full, I had to make room before I could pick up another item. Faced with a bag overflowing with secondhand clothes, I recognized the same dilemma. A backpack or a closet can only hold so much. When we need to make room, what do we keep?';
  lead.append(origin);
 })();
+
+for(const box of document.querySelectorAll('.jt-visit:not(.mimii-seven):not(.mimii-three)')){
+ const caption=box.nextElementSibling, dots=box.querySelector('.photo-dots');
+ if(!dots||!caption?.matches('figcaption,.portrait-gallery-caption'))continue;
+ box.classList.add('captioned-slider');
+ caption.classList.add('slider-label');
+ const layout=()=>{
+  const width=box.clientWidth;
+  if(!width)return;
+  const range=document.createRange();range.selectNodeContents(caption);
+  const fits=caption.offsetHeight<=23 && range.getBoundingClientRect().width+10<(width-dots.offsetWidth)/2;
+  box.style.setProperty('--dot-gap',fits?'0px':(caption.offsetHeight+6)+'px');
+  caption.style.setProperty('--after-label',fits?'9px':'30px');
+ };
+ const ro=new ResizeObserver(layout);ro.observe(box);ro.observe(caption);ro.observe(dots);
+ document.fonts.ready.then(layout);
+}
+
+{
+ const gallery=document.querySelector('[data-artboard="28"] .kh-rows');
+ const opening=document.querySelector('[data-artboard="27"] .portrait-heading>p');
+ const story=gallery?.querySelector(':scope>.portrait-copy');
+ const memory=gallery?.querySelector('figure:last-of-type>.portrait-copy');
+ if(opening&&story&&memory){
+  opening.append(document.createElement('br'),...Array.from(story.querySelectorAll('p')).flatMap((p,i)=>[...(i?[document.createElement('br')]:[]),...p.childNodes]));
+  story.replaceWith(memory);
+ }
+}

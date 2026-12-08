@@ -188,7 +188,7 @@ html body dialog:is(.portrait-lightbox,.viewer,.gameClip,#reelWindow) button:is(
 }
 @media (max-width:760px) and (orientation:portrait) {
  html.portrait-project body .portrait-sheet.portrait-cover:is([data-artboard="24"],[data-artboard="21"]) .portrait-heading :is(h1,p,small) {
-  color:white!important; text-shadow:0 1px 4px rgb(0 0 0 / 55%)!important;
+  color:#111!important; text-shadow:none!important;
  }
 }
 

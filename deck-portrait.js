@@ -254,9 +254,8 @@
    if((cambodia||page===28)){grid.className="jt-visit kh-stills";gallery.classList.add("kh-rows")}
    const caption=captions.find(block=>block.text.startsWith('0'+(row+1)));
    const detail=make('figcaption','');
-   const lines=[...(caption?[caption]:[]),...(!cambodia&&row===1?blocks.filter(block=>block.kind!=='caption'&&block.startY>=400):[])];
-   appendCopy(detail,lines);
-   if(lines.length)group.append(detail);
+   if(caption){appendCopy(detail,[caption]);group.append(detail)}
+   if(!cambodia&&row===1)appendCopy(group,blocks.filter(block=>block.kind!=='caption'&&block.startY>=400));
    gallery.append(group);
   }
  }

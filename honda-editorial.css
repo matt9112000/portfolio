@@ -22,3 +22,11 @@ html.portrait-project .fileBoard>.archiveBase,html.portrait-project .fileBoard>s
 html.portrait-project .fileBoard:not(.spread) .reader .bookCaption{left:1%;width:98%;text-align:left;color:#161616;font:700 12px/1.3 Galyon,"PingFang TC",sans-serif}
 html.portrait-project .fileBoard:not(.spread) .reader .bookCaption:has(div:last-child:empty){left:25.5%;width:49%}
 html.portrait-project .portrait-archive-poster .portrait-caption{font:700 12px/1.3 Galyon,"PingFang TC",sans-serif!important;text-align:left!important;margin:5px 0 0!important}
+@media(max-width:760px){
+html.portrait-project body .sheet .portrait-film{display:grid!important;grid-template-columns:minmax(0,1fr) auto!important;align-items:center!important;align-content:start;gap:5px 3px!important}
+.portrait-film>:is(.portrait-photo-button,.portrait-copy){grid-column:1/-1!important}
+html.portrait-project body .sheet .portrait-film>.portrait-caption{grid-area:2/1!important;margin:0!important;padding:0!important;font-size:11px!important;line-height:1.25!important;text-align:left!important}
+html.portrait-project body .sheet .portrait-film>.portrait-actions{grid-area:2/2!important;justify-self:end;justify-content:flex-end;margin:0!important;padding:0!important;width:auto!important}
+html.portrait-project body .sheet .portrait-film>.portrait-actions button.portrait-action{font-size:10px!important;padding:0 5px!important;height:24px!important;gap:3px!important}
+@media(max-width:365px){html.portrait-project body .sheet .portrait-film>.portrait-actions button.portrait-action:before{display:none}}
+}

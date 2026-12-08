@@ -13,6 +13,14 @@ full.onclick=()=>document.fullscreenElement?document.exitFullscreen():document.d
 bar.append(projects(),link(zh?'EN':'中文',url.href),full);
 const up=link(zh?'↑ 回頂端':'↑ TOP','#top');up.onclick=e=>{e.preventDefault();window.scrollTo({top:0,behavior:'smooth'})};
 end.append(projects(),up,link((zh?'下一個專案 · ':'NEXT · ')+title+' →',next.pathname.split('/').pop()+lang));
+if(next.pathname.endsWith('/dream-50.html')){
+ const item=end.lastElementChild,phone=matchMedia('(max-width:760px)'),original=item.textContent;
+ function wrapHonda(){
+  item.textContent=original;
+  if(phone.matches)item.replaceChildren(zh?'下一個專案':'NEXT',document.createElement('br'),title+' →');
+ }
+ wrapHonda();phone.addEventListener('change',wrapHonda);
+}
 topbar.classList.add('folio-old');foot.classList.add('folio-old');topbar.before(bar);foot.after(end);
 })();
 window.addEventListener('DOMContentLoaded',()=>{
