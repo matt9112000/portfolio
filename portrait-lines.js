@@ -70,7 +70,7 @@
     if(!button.hasAttribute('aria-label'))button.setAttribute('aria-label',button.dataset.filmLabel);
    }
    button.classList.toggle('folio-watch',mobile.matches);
-   const title=mobile.matches?(document.documentElement.lang.startsWith('zh')?'播放短片':'Watch film'):button.dataset.filmLabel;
+   const title=button.dataset.filmLabel;
    if(button.textContent!==title)button.textContent=title;
   });
  }
