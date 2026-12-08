@@ -18,7 +18,7 @@
    img.loading='eager';
    const show=()=>{
     target.classList.remove('await-photo');
-    if(reduceMotion.matches||!media.matches||!target.isConnected||!target.animate)return;
+    if(document.documentElement.classList.contains('editorial-entry')||reduceMotion.matches||!media.matches||!target.isConnected||!target.animate)return;
     const mosaic=target.closest('[data-artboard="3"] .portrait-justified');
     if(mosaic){
      const i=[...mosaic.querySelectorAll('.portrait-photo-button')].indexOf(target);

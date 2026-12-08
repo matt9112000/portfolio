@@ -1,15 +1,26 @@
 (()=>{
-if(matchMedia('(prefers-reduced-motion: reduce)').matches||!window.IntersectionObserver)return;
-const io=new IntersectionObserver(entries=>entries.forEach(({target,isIntersecting})=>{
- if(!isIntersecting)return;
+ document.documentElement.classList.add('editorial-entry');
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches||!window.IntersectionObserver)return;
+ document.addEventListener('DOMContentLoaded',()=>{
+ const io=new IntersectionObserver(entries=>{
+ for(const {target,isIntersecting} of entries){
+ if(!isIntersecting)continue;
  io.unobserve(target);
- const img=target.querySelector('img');
- const reveal=()=>{if(target.getBoundingClientRect().bottom>0)target.animate([{translate:'0 22px',opacity:.08},{translate:'0 0',opacity:1}],{duration:570,easing:'cubic-bezier(.22,1,.36,1)'})};
- if(img&&!img.complete)img.addEventListener('load',reveal,{once:true});else reveal();
-}));
-document.querySelectorAll('figure:has(button[data-src]),.sheet,.folio').forEach(el=>{
- if(el.matches('figure')||matchMedia('(min-width:761px) and (orientation:landscape)').matches)io.observe(el);
-});
+ if(target.getBoundingClientRect().bottom<=0)continue;
+ const anim=target.animate([{translate:'0 22px',opacity:.08},{translate:'0 0',opacity:1}],{duration:570,delay:target.matches('p')?65:0,easing:'cubic-bezier(.22,1,.36,1)',fill:'backwards'});
+ anim.id='chapter-slide';
+ }
+ });
+ const roots=document.querySelectorAll('.portrait-sheet:not(.portrait-cover),main section:not(#play)');
+ for(const root of roots){
+ if(root.closest('#play,header,.portrait-cover'))continue;
+ for(const el of root.querySelectorAll('small,h2,h3,p,figure,img,video')){
+ if(el.closest('dialog,.slideImage,.board,#play,.portrait-cover,figcaption,nav,.portrait-caption,.portrait-gallery-caption')||el.matches('img,video,p')&&el.closest('figure'))continue;
+ if(el.getClientRects().length&&el.getBoundingClientRect().top>=innerHeight)io.observe(el);
+ else if(el.getClientRects().length&&scrollY===0)io.observe(el);
+ }
+ }
+ },{once:true});
 })();
 (()=>{
  function compact(){

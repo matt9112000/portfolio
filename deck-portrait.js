@@ -772,7 +772,9 @@
   const hero=heading.parentElement.querySelector(':scope > .portrait-photo');
   const reduced=matchMedia('(prefers-reduced-motion: reduce)');
   let entered=false;
+  const skipSpaceIntro=document.documentElement.classList.contains('editorial-entry');
   window.enterPortraitCover=()=>{
+   if(skipSpaceIntro)return;
    if(entered||!media.matches)return;
    entered=true;
    if(hero){
