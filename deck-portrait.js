@@ -499,6 +499,13 @@
    description.append(panel);
    indicators.append(make('span',index===0?'active':''));
   }
+
+  if(chinese){
+   const body=description.querySelector('.portrait-copy');
+   const title=body.querySelector('h3,.portrait-caption');
+   body.replaceChildren(make('p','','我以最早啟發這個品牌的遊戲物品欄為基礎，設計並製作了網站。首頁以一顆旋轉的 disco 球體標示各個設計專案的位置。商店則將每件作品編號排列，也能看到作品照片、物件背後的故事和使用方式。'));
+   body.append(title||make('p','portrait-caption','旋轉首頁'));
+  }
   description.tabIndex=0;
   description.addEventListener('scroll',()=>{
    const selected=currentSlide();
@@ -524,7 +531,8 @@
   }
   cover.append(description,indicators,explore);
   actions.prepend(back);
-  stage.append(frame,cover);
+  const version=make('span','inventory-version',copy('2026 Vibe Coding update','2026 Vibe Coding 更新版'));
+  stage.append(frame,cover,version);
   gallery.append(stage,actions);
   actions.hidden=true;frame.tabIndex=-1;select(0);
  }
