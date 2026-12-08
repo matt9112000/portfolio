@@ -28,4 +28,20 @@ window.addEventListener('DOMContentLoaded',()=>{
  while(node&&node.nodeName==='BR')node=node.previousSibling;
  node.after(year);
  }else scope.append(year);
+
+ const phone=matchMedia('(max-width:760px)');
+ const original=[...scope.childNodes];
+ function arrangeInfo(){
+  scope.replaceChildren(...original);
+  if(!phone.matches)return;
+  let unit;
+  for(const node of original){
+   if(node===year||node.nodeName==='BR')continue;
+   if(node.nodeName==='B'||!unit){
+    unit=document.createElement('span');unit.className='info-unit';scope.insertBefore(unit,node);
+   }
+   unit.append(node);
+  }
+ }
+ arrangeInfo();phone.addEventListener('change',arrangeInfo);
 });
