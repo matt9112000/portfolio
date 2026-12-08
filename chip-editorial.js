@@ -13,11 +13,7 @@ if(zh){
  intro.replaceChildren(...parts.map(text=>{const line=document.createElement('span');line.textContent=text.replace('。中心隸屬','。\n中心隸屬');line.style.whiteSpace='pre-line';return line}));
 }
 aside.innerHTML=zh?'<b>設計範疇</b><br>角色設定、周邊商品企劃<br><br><b>Clients</b><br>台灣半導體研究中心<br><br><b>我的分工</b><br>共同發展角色定位與故事、周邊商品發想':'<b>Scope</b><br>Character development and merchandise concepts<br><br><b>Clients</b><br>Taiwan Semiconductor Research Institute<br><br><b>Credits</b><br>Co-developed the character and story. Contributed merchandise concepts.';
-if(innerWidth<=760){
- const copy=head.querySelector('.portrait-copy')||head;
- copy.querySelectorAll('p').forEach(p=>p.remove());
- copy.append(intro);q('.project-opening')?.remove();return;
-}
+
 head.replaceChildren(title,tag,intro,aside);
 q('.project-opening')?.remove();
 ['CHARACTER DESIGN','MERCHANDISE','PACKAGING'].forEach((name,i)=>{

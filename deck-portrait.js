@@ -251,7 +251,7 @@
    }
    if(columns%2)grid.lastElementChild.classList.add('still-wide');
    group.append(grid);
-   if((cambodia||page===28)&&innerWidth>760){grid.className="jt-visit kh-stills";gallery.classList.add("kh-rows")}else if(cambodia)stillViewer(group,grid,row+1);
+   if((cambodia||page===28)){grid.className="jt-visit kh-stills";gallery.classList.add("kh-rows")}
    const caption=captions.find(block=>block.text.startsWith('0'+(row+1)));
    const detail=make('figcaption','');
    const lines=[...(caption?[caption]:[]),...(!cambodia&&row===1?blocks.filter(block=>block.kind!=='caption'&&block.startY>=400):[])];
@@ -349,10 +349,10 @@
   appendCopy(portrait,campaign);
   gallery.append(portrait);
   const mosaic=pictureGroup(3,[4,2,5,6,7,9,8],title);
-  if(innerWidth>760){
+  {
    mosaic.replaceChildren(...mosaic.querySelectorAll('button'));
    mosaic.className='jt-visit kh-stills mimii-seven';
-  }else justifiedRows(mosaic,[3,2,2]);
+  }
   const campaignGroup=make("figure","portrait-figure");
   campaignGroup.append(mosaic);
   const campaignCaption=portrait.querySelector("figcaption");
@@ -365,12 +365,12 @@
   track.setAttribute('role','region');
   track.setAttribute('aria-label',copy('MIMII campaign slides','MIMII 活動輪播'));
   const slides=[
-   [innerWidth>760?'assets/mimii-add-yours.png':'assets/portrait-originals/mimii-filter.webp',copy('Find the Perfect Scene for Her','為她找到最合適的場景'),[...captions.filter(b=>b.text.startsWith('02')),...filter]],
+   ['assets/mimii-add-yours.png',copy('Find the Perfect Scene for Her','為她找到最合適的場景'),[...captions.filter(b=>b.text.startsWith('02')),...filter]],
    ['assets/portrait-originals/mimii-winner.webp',copy('The Winner Image','獲選作品'),[...captions.filter(b=>b.text.startsWith('03')),...winner]],
    ['assets/portrait-originals/mimii-jury.webp',copy('MIMII jury comment','MIMII 評審評語'),[]]
   ];
   for(const [src,label,lines] of slides)track.append(figure(src,label,lines));
-  if(innerWidth>760){
+  {
    track.className='jt-visit kh-stills mimii-three';
    gallery.append(track);return;
   }
@@ -561,8 +561,8 @@
    if(i===0){
     if(ink&&/^#(?:[0-4][0-9a-f]){3}$/i.test(ink))group.classList.add('portrait-cover-light');
     const id=page===15?'chip-cover':page===19?'cambodia-cover':page+'-0';
-    const fallback=page===27&&innerWidth>760?'assets/rasengan-full.webp':page===21&&innerWidth>760?'assets/jt-cover-full.webp':'assets/portrait-originals/'+id+'.webp';
-    const backdrop=picture(page===1||innerWidth>760?fallback:'assets/phone-cover-'+id+'.webp','',true);
+    const fallback=page===27?'assets/rasengan-full.webp':page===21?'assets/jt-cover-full.webp':'assets/portrait-originals/'+id+'.webp';
+    const backdrop=picture(fallback,'',true);
     if(page!==1)backdrop.addEventListener('error',()=>{backdrop.src=fallback},{once:true});
     group.classList.add('portrait-cover');
     group.prepend(backdrop);
@@ -649,7 +649,7 @@
    }else if(page===20||page===28){
     addStillGallery(page,gallery,blocks);
    }else if(page===22){
-    if(innerWidth>760){const visit=make("div","jt-visit");["Factory floor","Cutting equipment","Gasket samples","Circular opening","Square opening","Round and square profiles"].forEach((en,i)=>{const label=copy(en,["工廠現場","加工設備","墊片樣本","圓形開孔","方形開孔","圓形與方形輪廓"][i]);visit.append(zoomable(picture("assets/jt-visit-"+i+".webp",label,true),label))});const guide=copy('JI TAI logo alignment','冀泰標誌組合規範');visit.append(visit.firstElementChild);visit.prepend(zoomable(picture('assets/jt-lockup-guides.svg?v=104',guide,true),guide));group.append(visit)}
+    {const visit=make("div","jt-visit");["Factory floor","Cutting equipment","Gasket samples","Circular opening","Square opening","Round and square profiles"].forEach((en,i)=>{const label=copy(en,["工廠現場","加工設備","墊片樣本","圓形開孔","方形開孔","圓形與方形輪廓"][i]);visit.append(zoomable(picture("assets/jt-visit-"+i+".webp",label,true),label))});const guide=copy('JI TAI logo alignment','冀泰標誌組合規範');visit.append(visit.firstElementChild);visit.prepend(zoomable(picture('assets/jt-lockup-guides.svg?v=104',guide,true),guide));group.append(visit)}
     appendCopy(heading,blocks.filter(b=>b.startY<220));
     const explanation=make('div','jt-portrait-notes');
     for(const [low,high] of [[640,820],[820,1010]]){

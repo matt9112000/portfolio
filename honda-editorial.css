@@ -1,4 +1,4 @@
-@media(min-width:761px){
+@media all{
 html.portrait-project body .sheet [data-artboard="24"] .portrait-heading{display:grid!important;grid-template-columns:2.8fr 1fr;column-gap:10%;row-gap:0;padding:0!important;margin:0 0 40px!important;align-items:start}
 .portrait-cover .portrait-heading>.portrait-copy{display:none}
 .portrait-cover .portrait-heading h1{grid-area:1/1/2/-1;margin:0 0 10px!important;letter-spacing:-.03em}

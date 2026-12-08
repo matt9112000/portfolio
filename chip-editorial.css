@@ -1,4 +1,4 @@
-@media(min-width:761px){
+@media all{
 html.portrait-project body .sheet .portrait-cover .portrait-heading{display:grid!important;grid-template-columns:2.8fr 1fr;gap:0 10%;margin-bottom:40px;padding:0!important}
 .portrait-cover h1{grid-column:1/-1;letter-spacing:-.03em}
 .portrait-cover .portrait-heading>span{grid-column:1/-1;justify-self:start;border:1px solid;border-radius:24px;padding:4px 11px;font:600 12px/1.4 Arial;margin-bottom:24px}
@@ -12,7 +12,7 @@ html.portrait-project .sheet .portrait-sheet :is(.portrait-caption,figcaption,.p
 .portrait-sheet .character-prose{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 .portrait-sheet .portrait-gallery{gap:24px 16px}
 }
-@media(min-width:761px){
+@media all{
 html.portrait-project body .sheet .portrait-cover .portrait-heading{margin-bottom:22px!important;grid-template-columns:2.8fr 1fr}
 .portrait-cover .portrait-heading>:is(h1,span,p){grid-column:1!important}
 .portrait-cover .portrait-heading aside{grid-column:2;grid-row:1/4;align-self:start;line-height:1.6}
@@ -23,8 +23,8 @@ html.portrait-project body .sheet .portrait-sheet :is(.glyph-stack img,img[src*=
 html.portrait-project body .sheet .portrait-sheet[data-artboard="17"]>.portrait-gallery{grid-template-columns:minmax(0,1fr)!important}
 html.portrait-project body .sheet .portrait-sheet[data-artboard="18"] img:is([src*="18-0."],[src*="18-1."]){width:100%!important;aspect-ratio:1!important;height:auto!important;max-height:none!important;object-fit:cover!important}
 }
-@media(min-width:761px){html.portrait-project body .sheet .portrait-sheet .character-prose>.portrait-copy{margin:0!important;display:grid!important;grid-row:span 2;grid-template-rows:subgrid;align-items:start}.portrait-sheet .character-prose{row-gap:5px}}
-@media(min-width:761px){
+@media all{html.portrait-project body .sheet .portrait-sheet .character-prose>.portrait-copy{margin:0!important;display:grid!important;grid-row:span 2;grid-template-rows:subgrid;align-items:start}.portrait-sheet .character-prose{row-gap:5px}}
+@media all{
 html.portrait-project body .sheet .portrait-cover .portrait-heading{align-items:start}
 .portrait-cover .portrait-heading>h1{grid-area:1/1/2/-1!important;margin:0 0 10px!important}
 .portrait-cover .portrait-heading>span{grid-area:2/1!important;margin-bottom:24px!important}
@@ -32,7 +32,7 @@ html.portrait-project body .sheet .portrait-cover .portrait-heading{align-items:
 .portrait-cover .portrait-heading aside{grid-area:2/2/4/3!important;align-self:start}
 }
 .portrait-sheet .jt-visit{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:20px 0 32px;grid-column:1/-1}.portrait-sheet .jt-visit button{width:100%;padding:0;border:0}.portrait-sheet .jt-visit img.portrait-photo{display:block;width:100%!important;height:auto!important;aspect-ratio:3/2!important;object-fit:cover!important}
-@media(min-width:761px){html.portrait-project body .sheet .portrait-cover[data-artboard="21"]>img.portrait-photo{object-fit:cover!important;object-position:center!important;clip-path:inset(0);outline:1px solid black;outline-offset:-1px}}
+@media all{html.portrait-project body .sheet .portrait-cover[data-artboard="21"]>img.portrait-photo{object-fit:cover!important;object-position:center!important;clip-path:inset(0);outline:1px solid black;outline-offset:-1px}}
 .portrait-sheet .jt-visit{display:block;position:relative}
 .jt-visit>[hidden]{display:none!important}
 .portrait-sheet .jt-visit>button{display:block}
@@ -73,12 +73,12 @@ html.portrait-project body .sheet .jt-visit.mimii-three{display:grid!important;g
 html.portrait-project body .sheet .jt-visit.mimii-three figure .portrait-photo-button{display:grid!important;place-items:center;width:100%!important;height:clamp(240px,34vw,410px)!important}
 html.portrait-project body .sheet .jt-visit.mimii-three figure button img.portrait-photo{width:100%!important;height:100%!important;max-height:clamp(240px,34vw,410px)!important;object-fit:contain!important}
 .mimii-three>figure:nth-child(2) .portrait-photo-button{translate:-12px 0!important}
-@media(min-width:761px){
+@media all{
 html.portrait-project body .portrait-inventory .portrait-web-stage{position:relative}
 html.portrait-project body .portrait-inventory .portrait-web-stage::after{content:"";position:absolute;inset:0;border:1px solid #000;pointer-events:none;z-index:10}
 html.portrait-project body .portrait-inventory .portrait-web-stage :is(.inventory-art img.portrait-photo,.portrait-web){border:0!important;outline:none!important;box-shadow:none!important}
 }
-@media(min-width:761px){
+@media all{
 html.portrait-project body .sheet .portrait-inventory .portrait-web-copy :is(.portrait-copy,p,h3,.inventory-art,.portrait-action){text-align:center!important;margin-inline:auto!important;align-self:center;justify-self:center}
 html.portrait-project body .sheet .portrait-web-stage .portrait-web-copy :is(.portrait-copy,p,h3,.inventory-art,.portrait-action,img){text-align:center!important;margin-inline:auto!important;justify-self:center}
 }
@@ -96,7 +96,7 @@ html.portrait-project body .sheet .mimii-opening{display:block!important}
 .mimii-pair>figure{margin:0;min-width:0}
 html.portrait-project body .sheet .mimii-pair>button,html.portrait-project body .sheet .mimii-pair .jt-visit.mimii-seven>button:not([hidden]){width:100%!important;height:var(--photo-height)!important;max-height:none!important;display:grid!important;place-items:center}
 html.portrait-project body .sheet .mimii-pair>button img.portrait-photo,html.portrait-project body .sheet .mimii-pair .jt-visit.mimii-seven>button img.portrait-photo{width:auto!important;height:auto!important;max-width:100%!important;max-height:var(--photo-height)!important;object-fit:contain!important}
-@media(min-width:761px){.portrait-web-stage .inventory-art img[src*="sketch-detail"]{translate:17.5% 0}}
+@media all{.portrait-web-stage .inventory-art img[src*="sketch-detail"]{translate:17.5% 0}}
 html.portrait-project body .sheet .space-collage{position:relative;isolation:isolate;overflow:hidden;width:100%;aspect-ratio:1.78;background:#f3f2ee;outline:1px solid #111;outline-offset:-1px;grid-column:1/-1}
 html.portrait-project body .sheet .space-collage>:is(img,.paper-print){position:absolute;display:block;object-fit:cover;max-height:none;max-width:none;outline:none;border:none}
 .space-collage>:is(img,.paper-print):nth-child(1){left:0;top:0;width:39%;height:100%}

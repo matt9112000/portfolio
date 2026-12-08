@@ -1,7 +1,7 @@
 (()=>{
 const q=s=>document.querySelector(s),zh=document.documentElement.lang.startsWith('zh');
 const head=q('[data-artboard="24"] .portrait-heading');
-if(!head||innerWidth<=760)return;
+if(!head)return;
 const [tag,intro]=head.querySelectorAll('p');
 const scope=document.createElement('aside');
 scope.innerHTML=zh?'<b>設計範疇</b><br>影像企劃、攝影、編輯設計<br><br><b>Clients</b><br>INSERT GARAGE':'<b>Scope</b><br>Film, photography and editorial design<br><br><b>Clients</b><br>INSERT GARAGE';
@@ -21,7 +21,7 @@ if(notes)q('[data-artboard="26"] .portrait-heading').append(notes);
 document.querySelectorAll('.portrait-sheet .portrait-caption').forEach(c=>c.textContent=c.textContent.replace(/^0\d\s*\/\s*/,''));
 })();
 (()=>{
-if(innerWidth<=760)return;
+
 const zh=document.documentElement.lang.startsWith('zh');
 const texts=zh?[
 '在與 Dream 50 同年代的電視上播放仿廣告剪輯，再切到台灣亮相的實車，呼應車名中「夢想成真」的意象。',

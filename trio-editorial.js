@@ -1,5 +1,5 @@
 (()=>{
-if(innerWidth<=760)return;
+
 const head=document.querySelector('.portrait-cover .portrait-heading');
 if(!head)return;
 const zh=document.documentElement.lang.startsWith('zh'),pick=(a,b)=>zh?a:b;
@@ -37,7 +37,7 @@ document.querySelectorAll('.portrait-caption,.portrait-gallery-caption,figcaptio
  gallery.querySelector('.portrait-justified')?.remove();
  if(!gallery.children.length)gallery.remove();
  }
- if(innerWidth>760)document.querySelectorAll('[data-artboard="9"] .portrait-gallery>.portrait-justified').forEach(group=>{
+ document.querySelectorAll('[data-artboard="9"] .portrait-gallery>.portrait-justified').forEach(group=>{
  const box=document.createElement('div');
  box.className='jt-visit kh-stills';
  box.append(...group.querySelectorAll('button'));
@@ -46,7 +46,7 @@ document.querySelectorAll('.portrait-caption,.portrait-gallery-caption,figcaptio
  group.replaceChildren(box,...(caption?[caption]:[]));
  });
  const wardrobe=document.querySelector('[data-artboard="2"] .portrait-wardrobe-grid');
- if(wardrobe&&innerWidth>760){
+ if(wardrobe){
  const box=document.createElement('div');
  box.className='jt-visit kh-stills origin-slider';
  box.append(...wardrobe.querySelectorAll('button'));
@@ -111,7 +111,7 @@ document.querySelectorAll('.mimii-three img[src*="mimii-winner"],.mimii-three im
  img.loading='eager';
  if(img.complete&&img.naturalWidth)render();else img.addEventListener('load',render,{once:true});
 });
-if(innerWidth>760){
+{
  const hero=document.querySelector('.mimii-hero');
  if(hero){
  const text=document.createElement('div');
@@ -121,7 +121,7 @@ if(innerWidth>760){
  hero.replaceChildren(text,hero.querySelector('button'));
  }
 }
-if(innerWidth>760){
+{
  const opening=document.querySelector('.mimii-opening');
  if(opening){
  const campaign=document.querySelector('.mimii-seven').parentElement;
@@ -140,7 +140,7 @@ if(innerWidth>760){
  }
  }
 }
-if(innerWidth>760){
+{
  const originalCover=document.querySelector('.portrait-cover[data-artboard="1"]>img.portrait-photo');
  if(originalCover){
  originalCover.replaceWith(spaceCover());
