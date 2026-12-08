@@ -19,3 +19,4 @@ html body main.home>header[hidden],html body nav.tools,html body #projectTools,h
 html body nav:is(.site-pill,.folio-bar)>button{display:none!important}
 html body nav:is(.site-pill,.folio-bar){width:max-content!important;right:2.5vw!important;left:auto!important;gap:14px!important;padding-inline:12px!important}
 }
+html body :is(figcaption,.portrait-caption,.portrait-gallery-caption,.portrait-aligned-caption,.courtYears button,.portrait-lightbox-caption),html body :is(figcaption,.portrait-gallery-caption,.portrait-aligned-caption) *{text-transform:uppercase!important}
