@@ -7,7 +7,7 @@ const [scope,label,value]={
 1:[pick("品牌識別、選品、互動與快閃展覽","Brand identity, curation, interaction and pop-up exhibitions")],
 19:[pick('紀錄片攝影與剪輯','Documentary cinematography and editing'),pick('我的分工','Credits'),pick('共同攝影、共同剪輯','Co-cinematography and co-editing')],
 21:[pick('標誌、中文標準字與品牌應用','Symbol, Chinese lettering and brand applications'),'Clients',pick('冀泰工業','JI TAI Industrial Co., Ltd.')],
-27:[pick('物件製作、燈光實驗與影片','Object making, lighting tests and film')]
+27:[pick('手持裝置與影片','Handheld Device and Film')]
 }[head.closest('[data-artboard]').dataset.artboard];
 const el=(name,text)=>{const n=document.createElement(name);n.textContent=text;return n};
 const aside=el('aside','');

@@ -42,3 +42,41 @@ document.querySelectorAll('.portrait-film').forEach((f,i)=>{const p=f.querySelec
   actions.before(caption);
  });
 })();
+
+(() => {
+  let closeActive;
+  const originals = document.querySelectorAll('.filmBtn[data-film]');
+  document.querySelectorAll('.portrait-film').forEach((frame, i) => {
+    const photo = frame.querySelector('.portrait-photo-button');
+    const watch = frame.querySelector('.portrait-actions button');
+    const film = originals[i]?.dataset.film;
+    if (!photo || !watch || !film) return;
+    frame.style.position = 'relative';
+    const label = watch.getAttribute('aria-label');
+    const title = watch.textContent;
+    watch.onclick = () => {
+      const current = frame.querySelector('video');
+      closeActive?.();
+      if (current) return;
+      const player = document.createElement('video');
+      player.controls = player.playsInline = true;
+      player.src = 'films/' + film + '.mp4';
+      player.style.cssText = 'position:absolute;grid-area:1/1/2/-1;inset:0;width:100%;height:100%;object-fit:contain;background:black;z-index:3';
+      player.setAttribute('aria-label', label);
+      photo.style.visibility = 'hidden';
+      frame.append(player);
+      watch.textContent = document.documentElement.lang.startsWith('zh') ? '關閉短片' : 'Close Film';
+      watch.setAttribute('aria-label', watch.textContent);
+      closeActive = () => {
+        player.pause();
+        player.remove();
+        photo.style.visibility = '';
+        watch.textContent = title;
+        watch.setAttribute('aria-label', label);
+        closeActive = null;
+      };
+      player.onended = closeActive;
+      player.play().catch(() => { /* Native controls remain available. */ });
+    };
+  });
+})();

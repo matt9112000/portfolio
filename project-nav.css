@@ -77,3 +77,16 @@ html.portrait-project body .sheet .jt-visit.mimii-three.mimii-three>figure[hidde
 html.portrait-project body .sheet .jt-visit.mimii-three>.photo-dots:not([hidden]){grid-area:2/1!important;transform:none!important;translate:none!important;inset:auto!important;margin:0!important;padding:0!important}
 html:root.deck:has(#spacePrompt),html:root.deck:has(#spacePrompt) body,html:root.deck:has(#spacePrompt) main{background:#fff!important}
 }
+@media(min-width:761px){
+html body :is(#top.folio,#top,.portrait-cover) :is(.portrait-heading,.mobilePage,.intro)>aside:first-of-type{
+ align-self:end!important;margin-block:0!important;line-height:1.45!important}
+html body :is(#top.folio,#top,.portrait-cover) :is(.portrait-heading,.mobilePage)>aside:first-of-type{grid-area:1/2/5/3!important}
+html body :is(#top.folio,#top,.portrait-cover) :is(.portrait-heading,.mobilePage)>:is(h1,h2,small,span){grid-column:1!important}
+html body :is(#top.folio,#top,.portrait-cover) :is(.portrait-heading,.mobilePage,.intro)>p:not(.hondaTag,.coverSubtitle){align-self:end!important;margin-bottom:0!important}
+}
+@media(min-width:761px){
+html body header#top .intro{position:relative;column-gap:10%}html body header#top .intro>aside:first-of-type{position:absolute;bottom:0;right:0;width:23.68421%;box-sizing:border-box}
+html body :is(#top.folio,#top,.portrait-cover) :is(.portrait-heading,.mobilePage,.intro)>aside:first-of-type{padding-bottom:1px!important}
+html:lang(zh) body :is(#top.folio,#top,.portrait-cover) :is(.portrait-heading,.mobilePage,.intro)>aside:first-of-type{padding-bottom:4px!important}
+}
+@media(min-width:761px){html body :is(#top.folio,#top,.portrait-cover) :is(.portrait-heading,.mobilePage)>:is(span,small,.hondaTag),html body header#top>.product-tag{margin-bottom:24px!important}}

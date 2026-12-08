@@ -37,6 +37,20 @@ window.addEventListener('DOMContentLoaded',()=>{
  node.after(year);
  }else scope.append(year);
 
+ const materials={
+  ccc:['本體｜鋁合金\n吊飾｜3D 列印尼龍\n包裝｜EVA 泡棉','Body · Aluminum alloy\nCharm · 3D-printed nylon\nPackaging · EVA foam'],
+  rasengan:['成品｜冷光線、馬達、電池、半透明塑膠球\n僅供測試｜LED 燈、磁浮模具','Final piece · Electroluminescent wire, motor, battery, translucent plastic sphere\nPrototype only · LED lights, magnetic levitation mold']
+ }[key];
+ if(materials){
+  const zh=document.documentElement.lang.startsWith('zh');
+  const label=document.createElement('b');
+  label.textContent=zh?'材質':'Materials';
+  label.style.display='block';
+  const value=document.createElement('span');
+  value.style.cssText='display:block;white-space:pre-line';
+  value.textContent=materials[zh?0:1];
+  year.after(label,value);
+ }
  const phone=matchMedia('(max-width:760px)');
  const original=[...scope.childNodes];
  function arrangeInfo(){
