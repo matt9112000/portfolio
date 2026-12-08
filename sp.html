@@ -1,4 +1,20 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><link rel="manifest" href="portfolio.webmanifest"><link rel="apple-touch-icon" href="assets/app-icon-192.png"><meta name="theme-color" content="#e9e8e3"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="folio-mail.css"><title>LI-TING CHUANG — Cartridge Library</title><link rel="stylesheet" href="english-ui.css"><script defer src="ui-latin.js"></script><script defer src="film-grain.js"></script>
+<!doctype html><html lang="en"><meta charset="utf-8">
+<title>Selected Work · LI-TING CHUANG</title>
+<script>
+{
+ const url=new URL(location.href);
+ const project=url.searchParams.get('project');
+ const pages=['insufficient-space','ccc','motivation','dream-50','chip-fortuner','cambodia','ji-tai','rasengan'];
+ const target=new URL((pages.includes(project)?project:'projects')+'.html',url);
+ url.searchParams.delete('project');
+ target.search=url.search;
+ target.hash=url.hash;
+ location.replace(target.href);
+}
+</script>
+<noscript><meta http-equiv="refresh" content="0;url=projects.html"></noscript>
+<template id="paused-intro">
+<link rel="manifest" href="portfolio.webmanifest"><link rel="apple-touch-icon" href="assets/app-icon-192.png"><meta name="theme-color" content="#e9e8e3"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="folio-mail.css"><title>LI-TING CHUANG — Cartridge Library</title><link rel="stylesheet" href="english-ui.css"><script defer src="ui-latin.js"></script><script defer src="film-grain.js"></script>
 <script>history.scrollRestoration='manual';document.documentElement.classList.add('preparing')</script>
 <style>
 html.preparing{background:#e9e8e3}html.preparing body{opacity:0!important}
@@ -166,15 +182,15 @@ body:after{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;backg
 body.preview:after,body.portrait:after{background-color:#061e393d}
 @media (orientation:portrait) and (max-width:750px){
  body .notes article:last-child,body .notes article:last-child:has(.preview-credits){
-  top:auto;bottom:26%;height:58px;
+  top:62%;bottom:auto;height:8%;
  }
  body .notes article:last-child section{height:100%;display:grid;grid-template-rows:20px 1fr;justify-items:center;align-items:start;animation:none}
  body .notes article:last-child small{align-self:center}
- body .notes article:last-child p{line-height:17px;margin:4px auto 0}
+ body .notes article:last-child p{line-height:clamp(14px,2.5dvh,17px);margin:0 auto;align-self:end}
  body .notes article:last-child .preview-credits ul{line-height:1.15
  }
  body .notes article:last-child .preview-credits{
-  position:absolute;top:calc(100% + 15vh);top:calc(100% + 15dvh);width:100%;margin:0
+  position:absolute;top:337.5%;width:100%;margin:0
  }
 }
 </style><canvas id="meadow" aria-hidden="true"></canvas><canvas id="view"></canvas><div id="hint" style="display:none"></div><div id="stage"><div id="row" hidden></div></div><div id="screen"></div><style>body.live #hint,body.preview #credit,body.preview footer{display:none}#credit{bottom:3%;font:italic 15px Georgia;border:1px solid currentColor;border-radius:50%;width:22px;height:22px;display:grid;place-items:center}</style><a id="credit" href="sp-credits.html" aria-label="Model credits" title="Model credits" target="_blank">i</a>
@@ -1233,4 +1249,5 @@ async function play(){
  deck.contentDocument?.getElementById('hideTools')?.remove();deck.inert=false;deck.tabIndex=0;deck.className='';deck.style.transition='';state='deck';syncAddress(index);deck.focus();const doc=deck.contentDocument;coverMotion(doc);scrollCue(doc);
  const prompt=doc.getElementById('spacePrompt');if(prompt){const box=prompt.querySelector('div');prompt.animate([{opacity:0},{opacity:1}],{duration:dur(125)});box?.animate([{transform:'scale(.8)'},{transform:'scale(1.045)',offset:.64},{transform:'scale(1)'}],{duration:dur(230)});prompt.querySelector('button')?.focus({preventScroll:true})}
 }
-$('power').onclick=power;act.onclick=play;</script></html>
+$('power').onclick=power;act.onclick=play;</script>
+</template></html>

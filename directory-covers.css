@@ -1,0 +1,38 @@
+.home .space-collage{position:relative;isolation:isolate;overflow:hidden;width:100%;aspect-ratio:1.78;background:#f3f2ee;outline:1px solid #111;outline-offset:-1px;grid-column:1/-1}
+.home .space-collage>:is(img,.paper-print){position:absolute;display:block;object-fit:cover;max-height:none;max-width:none;outline:none;border:none}
+.space-collage>:is(img,.paper-print):nth-child(1){left:0;top:0;width:39%;height:100%}
+.space-collage>:is(img,.paper-print):nth-child(2){right:0;bottom:0;width:55%;height:60%}
+.space-collage>:is(img,.paper-print):nth-child(3){left:33%;top:6%;width:32%;height:auto;transform:rotate(-7deg);box-shadow:0 5px 14px #0002}
+.space-collage>:is(img,.paper-print):nth-child(4){right:0;top:2%;width:30%;height:auto;transform:rotate(7deg)}
+.space-collage>:is(img,.paper-print):nth-child(5){width:16%;height:auto;left:57%;top:-3%;transform:rotate(9deg)}
+.space-collage>:is(img,.paper-print):nth-child(6){width:21%;height:43%;left:29%;bottom:-4%;transform:rotate(5deg)}
+.space-collage>:is(img,.paper-print):nth-child(7){width:15%;height:auto;right:-1%;bottom:-2%;transform:rotate(-8deg)}
+.space-collage>:is(img,.paper-print):nth-child(8){left:1%;bottom:-6%;width:18%;height:auto;transform:rotate(-6deg)}
+.space-collage>:is(img,.paper-print):nth-child(9){left:51%;bottom:-5%;width:16%;height:auto;transform:rotate(-5deg)}
+.space-collage>:is(img,.paper-print):nth-child(10){width:28%;height:auto;left:35%;top:-2.2%;z-index:5;transform:rotate(5deg)}
+.space-collage>:is(img,.paper-print):nth-child(11){width:38%;height:43%;right:0;top:0;z-index:-1}
+.space-collage .paper-print{background:#faf8f1}
+.home .space-collage .paper-print img{display:block;width:100%;height:100%;object-fit:cover;max-height:none;outline:none}
+.space-collage>.paper-print{background:transparent;box-shadow:none!important;filter:drop-shadow(1px 2px 2px #25180738)}
+.space-collage>.paper-print:is(:nth-child(3),:nth-child(6),:nth-child(10)),.space-collage>img{filter:drop-shadow(2px 4px 3px #23170847)}
+.space-collage>.paper-print:is(:first-child,:nth-child(11)){filter:none}
+.space-collage .paper-face{display:block;position:relative;width:100%;height:100%;background:#faf8f1}
+.space-collage>.paper-print:is(:nth-child(2),:nth-child(3),:nth-child(7),:nth-child(10)) img{filter:sepia(.15) saturate(.83) contrast(.93)}
+.paper-print:nth-child(2){--fold:86deg;--crease:42%}
+.paper-print:nth-child(3){--fold:107deg;--crease:39%}
+.paper-print:nth-child(7){--fold:48deg;--crease:71%}
+.paper-print:nth-child(10){--fold:94deg;--crease:62%}
+.paper-print:is(:nth-child(2),:nth-child(3),:nth-child(7),:nth-child(10)) .paper-face::after{content:"";position:absolute;inset:0;background:linear-gradient(var(--fold),transparent calc(var(--crease) - 6%),#27190524 calc(var(--crease) - 1px),#fff9ea57 var(--crease),#fff9ea12 calc(var(--crease) + 2px),transparent calc(var(--crease) + 7%));pointer-events:none}
+.space-collage .clear-tape{position:absolute;z-index:6;aspect-ratio:4.6;pointer-events:none;background:repeating-linear-gradient(3deg,#fff2 0,transparent 1px 4px),linear-gradient(174deg,#fffffa63,#faf4dc45 46%,#fff7 49%,#ede8cf42 55%,#fff5);border-block:1px solid #fff5;box-shadow:0 1px 2px #211b1126;clip-path:polygon(0 0,100% 0,99% 18%,100% 27%,99% 44%,100% 52%,99% 72%,100% 100%,0 100%,1% 79%,0 68%,1% 44%,0 31%,1% 15%)}
+.home .folio-cover{position:relative;width:100%;overflow:hidden;outline:1px solid black;outline-offset:-1px}
+.home .folio-cover>img:first-child{display:block;width:100%;height:100%;object-fit:cover}
+.home .folio-cover img.directory-jt{position:absolute;display:block;left:54.8%;top:22.7%;width:13.65%;height:auto}
+.home .row>.catalog-art{display:none;grid-column:1/-1}
+@media(max-width:760px){.home .row>.catalog-art{display:block}.home .row .space-collage img{display:block}}
+.home .preview .board{overflow:hidden}
+.home .catalog-art{aspect-ratio:1920/1030!important}
+.home .preview .board>.catalog-art{position:absolute;inset:0;width:100%;height:100%}
+.home .preview .board .paper-print img{position:static}
+.home .preview .board .space-collage>img{inset:auto 0 auto auto;top:2%;width:30%;height:auto}
+.home .preview .board img.directory-jt{inset:22.7% auto auto 54.8%;width:13.65%;height:auto}
+.home .preview .board>svg{z-index:10}

@@ -1,0 +1,24 @@
+@media(min-width:761px){
+html.portrait-project body .sheet [data-artboard="24"] .portrait-heading{display:grid!important;grid-template-columns:2.8fr 1fr;column-gap:10%;row-gap:0;padding:0!important;margin:0 0 40px!important;align-items:start}
+.portrait-cover .portrait-heading>.portrait-copy{display:none}
+.portrait-cover .portrait-heading h1{grid-area:1/1/2/-1;margin:0 0 10px!important;letter-spacing:-.03em}
+html.portrait-project .sheet .portrait-cover .portrait-heading .hondaTag{grid-area:2/1;justify-self:start;border:1px solid;border-radius:20px;padding:4px 11px;font:600 12px/1.4 Arial!important;margin-bottom:24px!important}
+.portrait-heading aside{grid-area:3/2;font:13px/1.6 Galyon,Arial;color:#161616}
+html.portrait-project .sheet .portrait-heading .hondaIntro{grid-area:3/1;max-width:none!important}
+html.portrait-project .sheet .portrait-sheet p:not(.portrait-caption,.hondaTag){font:15px/1.9 Galyon,"PingFang TC",sans-serif!important;text-align:justify}
+html.portrait-project .sheet .portrait-heading small{font:12px/1.9 Galyon,Arial!important;letter-spacing:.08em}
+html.portrait-project .sheet .portrait-film{width:100%;max-width:none;margin:0}
+html.portrait-project .sheet .portrait-film button.portrait-photo-button{width:100%;max-width:none;margin:0;aspect-ratio:4/5;overflow:hidden}
+html.portrait-project .sheet .portrait-film button img.portrait-photo{height:100%;width:100%;object-fit:cover;max-height:none}
+.portrait-film .portrait-actions{justify-content:start;margin:12px 0}
+.portrait-sheet .portrait-photo{outline:1px solid black;outline-offset:-1px}
+html.portrait-project .sheet .portrait-archive-poster{margin:28px auto;width:min(100%,460px);max-width:none}
+html.portrait-project .sheet .portrait-archive-poster button{width:100%;max-width:none}
+.portrait-sheet .await-photo{opacity:1!important;visibility:visible!important}
+.portrait-follow:empty{display:none!important}
+}
+html.portrait-project body .sheet .fileBoard,html.portrait-project .fileBoard .reader{background:white!important}
+html.portrait-project .fileBoard>.archiveBase,html.portrait-project .fileBoard>svg{visibility:hidden!important}
+html.portrait-project .fileBoard:not(.spread) .reader .bookCaption{left:1%;width:98%;text-align:left;color:#161616;font:700 12px/1.3 Galyon,"PingFang TC",sans-serif}
+html.portrait-project .fileBoard:not(.spread) .reader .bookCaption:has(div:last-child:empty){left:25.5%;width:49%}
+html.portrait-project .portrait-archive-poster .portrait-caption{font:700 12px/1.3 Galyon,"PingFang TC",sans-serif!important;text-align:left!important;margin:5px 0 0!important}

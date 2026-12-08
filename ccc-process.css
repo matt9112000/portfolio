@@ -1,0 +1,34 @@
+@font-face{font-family:G;src:url(assets/Galyon-Book.otf);font-display:swap}@font-face{font-family:G;src:url(assets/Galyon-Bold.otf);font-weight:700;font-display:swap}
+*{box-sizing:border-box;min-width:0}body{width:min(1040px,89%);margin:auto;color:#161616;background:white;font:15px/1.9 G,"PingFang TC",sans-serif}a{color:inherit;text-decoration:none}nav,footer{display:flex;justify-content:space-between;padding:22px 0;font:bold 13px G,Arial}nav{position:sticky;top:0;background:#fffffff5;z-index:2}footer{margin:80px 0 24px;border-top:1px solid}section,header{scroll-margin-top:65px}header{padding:42px 0 0}h1{font-size:clamp(26px,3vw,36px);line-height:1.12;margin:0 0 24px;letter-spacing:-.03em}.intro{display:grid;grid-template-columns:2.8fr 1fr;gap:10%;margin-bottom:40px}aside{font-size:13px}p{margin:0;max-width:650px}h2{font-size:clamp(20px,2.3vw,28px);line-height:1.22;margin:8px 0 14px}section{margin-top:94px}small{font-size:12px;letter-spacing:.08em}section>p{margin-bottom:28px}.grid{display:grid;grid-template-columns:repeat(var(--n),1fr);gap:14px;margin-top:16px}figure{margin:0}img,video{display:block;width:100%;height:auto}figcaption{font-size:13px;line-height:1.45;margin-top:9px}button{cursor:pointer;background:white;padding:0;color:inherit;border:none;font:inherit}figure button{display:block;width:100%;cursor:zoom-in}header img{aspect-ratio:1.82;object-fit:cover;object-position:50% 48%}.grid img{aspect-ratio:1;object-fit:contain}.print img{aspect-ratio:9/14;object-fit:cover}.land img{aspect-ratio:1.6;object-fit:cover}.wear img{aspect-ratio:2/3;object-fit:cover}.trip img{aspect-ratio:1.5;object-fit:cover}.trip figure:first-child{grid-row:span 2}.trip figure:first-child img{aspect-ratio:2/3}.trip{grid-template-columns:1fr 2fr}.trip figure:not(:first-child) img{aspect-ratio:2.75;object-position:center 55%}.grid video{aspect-ratio:3/4;object-fit:cover}.grid[hidden]{display:none}.more{margin-top:14px;font-size:13px;border-bottom:1px solid}dialog{padding:0;background:none;border:0;max-width:96vw;max-height:95svh}dialog::backdrop{background:#000e}dialog img{width:auto;max-width:96vw;max-height:95svh}dialog button{position:absolute;top:10px;right:10px;border-radius:50%;width:24px;height:24px;font:20px/24px Arial}
+@media(max-width:700px){body{font-size:14px}.intro{grid-template-columns:1fr;gap:18px}header{padding-top:24px}header img{aspect-ratio:4/5}section{margin-top:60px}.grid{gap:14px 7px}.print,.extra{grid-template-columns:1fr 1fr}.land{grid-template-columns:1fr}figcaption{font-size:11px}.trip{gap:5px}}
+section>figure{margin-top:20px}section>figure img{aspect-ratio:1.5;object-fit:contain}section>figure button{background:#fff}.grid img{background:white}#origin .grid img{object-fit:cover}#packaging .print img{aspect-ratio:4/5}#wear .extra img{aspect-ratio:2/3}
+section>figure img{aspect-ratio:1.5;object-fit:contain}
+html{overflow-anchor:none}section figure button{overflow:hidden}section figure img{max-width:100%}
+header img{aspect-ratio:1.82;object-position:center 48%}
+#wear .natural{align-items:start}#wear .natural figure button img{width:100%;height:auto;aspect-ratio:auto;object-fit:contain;max-height:none}
+#wear .grid.natural{display:block;columns:2;column-gap:clamp(12px,3vw,36px)}#wear .natural figure{break-inside:avoid;margin:0 0 clamp(14px,3vw,36px)}#wear .natural figure:first-child{padding-top:6vw}
+header figure button img,#origin>figure button img{aspect-ratio:auto;height:auto;object-fit:contain}
+#object button[data-src$="model-front.jpg"] img{transform:rotate(24deg) scale(1.32);transform-origin:50% 53%}
+figure figcaption{font-size:12px;line-height:1.3;font-weight:700;text-align:left;margin-top:5px}
+.intro p,section>p{text-align:justify;text-align-last:left}
+.intro p.short,section>p.short{text-align:left;text-wrap:balance}
+#prototypes>figure img,#fabrication>figure img{aspect-ratio:auto;height:auto;width:100%}#origin>figure{width:min(100%,680px);margin-inline:auto}section>figure figcaption{margin:5px 0 0;text-align:left}
+main section figure:has(figcaption){align-self:start;min-width:0}main section figure:has(figcaption)>button{display:block;width:100%;padding:0;border:0}main section figure:has(figcaption)>button>img{display:block;width:100%;height:auto;aspect-ratio:auto!important;max-height:none;object-fit:contain}main section figure>figcaption{display:block;width:100%;padding:0;margin:5px 0 0;text-align:left;text-indent:0}
+#object .grid:has([data-src$="model-front.jpg"]) figure{align-self:end}#object figure:has([data-src$="model-front.jpg"]){width:calc(100% * 819 / 1024 * 1500 / 1298);justify-self:center}
+#object .grid ~ .grid figure>button{aspect-ratio:1;display:block;width:100%;background:white}#object .grid ~ .grid figure>button>img{width:100%;height:100%;object-fit:contain;object-position:left bottom;transform:none}
+main section:not(#wear) .grid{gap:14px;margin-top:14px}
+main section:not(#wear) .grid figure:has(figcaption){width:100%!important;margin:0}
+main section:not(#wear) .grid figure>button{aspect-ratio:1;overflow:hidden}
+main section:not(#wear) .grid.print figure>button{aspect-ratio:9/14}
+main section:not(#wear) .grid.land figure>button,#origin .grid figure>button{aspect-ratio:3/2}
+#object .grid:first-of-type figure>button{aspect-ratio:1298/1500}
+main section:not(#wear) .grid figure>button>img{width:100%;height:100%;object-fit:cover!important;object-position:center!important}
+@media(max-width:760px){main section:not(#wear) .grid{gap:8px;margin-top:8px}}
+#packaging .grid.print figure>button{aspect-ratio:1.12}#packaging .print button[data-src$="4825.jpg"] img{object-position:center 46%!important}#packaging .print button[data-src$="5239.jpg"] img{object-position:center 56%!important}
+#packaging .grid.print figure>button{display:block;position:relative;aspect-ratio:1.18!important;height:auto!important;overflow:hidden}#packaging .grid.print figure>button>img{position:absolute;inset:0;width:100%!important;height:100%!important;object-fit:cover!important;object-position:50% 47%!important}#packaging .grid.print figure>button[data-src$="5239.jpg"]>img{object-position:50% 56%!important}
+#packaging>figure img{aspect-ratio:auto!important;height:auto}
+#packaging .print button[data-src$="6-5.webp"]>img{object-fit:contain!important;background:#fff}
+#origin>figure{width:100%;max-width:none;margin-inline:0}#origin>figure button img{aspect-ratio:5/3!important;object-fit:cover;object-position:center}
+main figure button[data-src]:not([data-src$="model-front.jpg"])>img{outline:1px solid #000;outline-offset:-1px}
+.product-tag{display:inline-block;border:1px solid #000;border-radius:999px;padding:4px 11px;font:600 12px/1.4 sans-serif;margin-bottom:12px;color:#000;background:white}
+header h1:has(+.product-tag){margin-bottom:10px}header .product-tag{margin-bottom:24px}

@@ -1,8 +1,8 @@
 {
   "id": "./",
-  "name": "LI-TING CHUANG — Cartridge Library",
+  "name": "LI-TING CHUANG — Selected Work",
   "short_name": "LI-TING CHUANG",
-  "start_url": "./sp.html",
+  "start_url": "./projects.html",
   "scope": "./",
   "display": "standalone",
   "background_color": "#e9e8e3",

@@ -1,4 +1,47 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><link rel="manifest" href="portfolio.webmanifest"><link rel="apple-touch-icon" href="assets/app-icon-192.png"><meta name="theme-color" content="#e9e8e3"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="folio-mail.css"><title>LI-TING, CHUANG · Portfolio</title><link rel="stylesheet" href="english-ui.css"><script defer src="ui-latin.js"></script><script defer src="film-grain.js"></script><link rel="stylesheet" href="style.css"><style>
-main{min-height:100svh;display:flex;flex-direction:column;padding:4svh 5vw}header,.bottom{display:flex;align-items:center;justify-content:space-between;font-size:clamp(12px,1vw,18px)}.lang{border:1px solid #777;border-radius:30px;padding:8px 16px}.lang:hover,.lang:focus-visible{border-color:#fff239;color:#fff239}
-section{margin:auto 0;padding:8vh 0}h1{font-size:10.25vw;letter-spacing:-.052em;line-height:1;margin:0 0 4vh}p{max-width:44ch;font-size:clamp(18px,1.7vw,36px);line-height:1.45;color:#ddd;margin:0}html:lang(zh-Hant) p{max-width:24em;line-height:1.8}.bottom{border-top:1px solid #525252;padding-top:22px}.enter{color:#fff239;font-size:clamp(20px,2vw,42px);font-weight:700}.enter:hover{text-decoration:underline}@media(max-width:650px){h1{font-size:15vw}main{padding:4svh 6vw}.bottom{flex-wrap:wrap;gap:15px}}@media(prefers-reduced-motion:no-preference){section{animation:show .6s ease-out}@keyframes show{from{transform:translateY(12px);opacity:0}}}
-</style><body><main><header><strong>Portfolio &nbsp; / &nbsp; 2021–2026</strong><a class="lang" href="?lang=zh">繁體中文</a></header><section><h1>LI-TING, CHUANG</h1><p>I’m a designer from New Taipei City, Taiwan. I studied in the Department of Communications Design at Shih Chien University. I enjoy exploring different ways to design, from making objects to creating films and interactive experiences.</p><a class="folio-mail" href="mailto:matt.9112000@gmail.com">matt.9112000@gmail.com ↗</a></section><div class="bottom"><span>New Taipei City, Taiwan</span><a class="enter" href="sp.html">Selected work ↗</a></div></main><script src="zh.js"></script></body></html>
+<!doctype html><html lang="en"><link rel="stylesheet" href="identity-header.css?v=8"><script defer src="identity-header.js?v=7"></script><script defer src="directory-pixels.js?v=6"></script><meta charset="utf-8">
+<script>
+{
+ const url=new URL(location.href);
+ const project=url.searchParams.get('project');
+ const pages=['insufficient-space','ccc','motivation','dream-50','chip-fortuner','cambodia','ji-tai','rasengan'];
+ const target=new URL((pages.includes(project)?project:'projects')+'.html',url);
+ url.searchParams.delete('project');
+ target.search=url.search;
+ target.hash=url.hash;
+ if(pages.includes(project)) location.replace(target.href);
+}
+</script>
+
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>About — LI-TING, CHUANG</title><link rel="stylesheet" href="directory-covers.css"><link rel="stylesheet" href="folio-mail.css"><style>
+*{box-sizing:border-box}body{margin:0;background:white;color:#111;font:15px/1.4 Arial,"PingFang TC",sans-serif}a{color:inherit;text-decoration:none}.home{width:92%;max-width:1600px;margin:auto}header,footer,.info{display:flex;align-items:center;justify-content:space-between}header{height:90px;margin-bottom:30px}header strong{font-size:19px;letter-spacing:-.04em}header span{margin-left:22px;color:#555}header a{margin-left:auto;font-size:13px}.works{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:44px 24px}.art{position:relative;overflow:hidden;aspect-ratio:1920/1030}.art>.catalog-art{transition:transform .45s}.art:after{content:"↗";position:absolute;right:14px;top:14px;background:white;border-radius:50%;width:38px;height:38px;display:grid;place-items:center;opacity:0;font-size:23px;transition:opacity .25s}.work:is(:hover,:focus-visible) .art:after{opacity:1}.work:is(:hover,:focus-visible) .catalog-art{transform:scale(1.035)}.info{margin-top:12px;font-size:clamp(17px,1.55vw,25px);letter-spacing:-.035em}time{font:14px Arial;letter-spacing:0}small{font-size:14px;color:#555}footer{margin:54px 0 28px;padding-top:24px;font-size:13px}@media(max-width:760px){.works{grid-template-columns:1fr;gap:30px}header{height:70px;margin-bottom:18px}header strong{font-size:15px}header span{font-size:12px;margin-left:10px}footer{flex-wrap:wrap;gap:14px}}@media(prefers-reduced-motion:reduce){.work:hover .art>.catalog-art{transform:none}}
+
+.home{display:flex;flex-direction:column;min-height:100svh}
+section{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:24px;margin:auto 0}
+section img{width:100%;max-height:65vh;object-fit:contain;display:block}
+article{max-width:36em;padding:0 6%}
+p{font-size:clamp(18px,1.65vw,26px);line-height:1.55;margin:0 0 1.4em}
+
+.zh,html:lang(zh) .en{display:none}html:lang(zh) .zh{display:block}
+@media(max-width:760px){section{grid-template-columns:1fr}article{padding:0}section img{max-height:48vh}}
+
+
+.portrait-stage{position:relative;isolation:isolate;width:min(82%,66vh);justify-self:center;margin: min(15vw,24vh) auto min(7vw,10vh)}
+.portrait-stage img{display:block;position:relative;z-index:2;width:100%;height:auto;max-height:none}
+.peek{position:absolute;z-index:1;aspect-ratio:1;transform-origin:50% 0;transform:translateX(-50%) rotate(var(--angle));clip-path:inset(-50% 0 99.9%);pointer-events:none}
+.peek canvas{display:block;width:100%!important;height:auto;pointer-events:auto;cursor:grab;touch-action:pan-y;transform:translateY(var(--rise));animation:emerge var(--duration) ease-in-out var(--delay) both}
+@keyframes emerge{from{transform:translateY(0)}to{transform:translateY(var(--rise))}}
+@media(max-width:760px){.portrait-stage{margin:27vw auto 12vw;width:80%}}
+@media(prefers-reduced-motion:reduce){.peek canvas{animation:none}}
+
+.home>header{position:fixed;top:0;left:50%;transform:translateX(-50%);width:min(92%,1600px);z-index:100;background:#fff;margin:0}
+.home{padding-top:120px}
+@media(max-width:760px){.home{padding-top:88px}}
+</style><body><main class="home"><header><strong>LI-TING, CHUANG</strong><span>About</span><a href="?lang=zh">繁中</a></header>
+<section><div class="portrait-stage"><canvas id="portrait-model" tabindex="0" aria-label="Li-Ting 3D · ↔" style="display:none;width:clamp(120px,16vw,210px);height:auto;cursor:grab;touch-action:pan-y;margin-bottom:16px"></canvas><img src="assets/profile-photo-2.jpg" alt="LI-TING, CHUANG"></div><article><p class="en">I’m a designer from New Taipei City, Taiwan. I studied in the Department of Communications Design at Shih Chien University. I enjoy exploring different ways to design, from making objects to creating films and interactive experiences.</p><p class="zh">我是來自台灣新北的設計師，大學就讀實踐大學媒體傳達設計學系。我喜歡嘗試不同的設計方式，從製作物件、拍攝影像，到設計讓人親自參與的互動體驗。</p></article></section><footer><a class="folio-mail" href="mailto:matt.9112000@gmail.com">matt.9112000@gmail.com ↗</a><span>Taiwan</span></footer></main><script>
+if(new URLSearchParams(location.search).get('lang')==='zh'){
+ document.documentElement.lang='zh-Hant';
+ document.querySelector('header span').textContent='自我介紹';
+ const lang=document.querySelector('header a');lang.href='?lang=en';lang.textContent='EN';
+ 
+}
+</script><script src="assets/sp-three.js"></script><script src="sp-litingtron.js"></script><script src="about-figure.js?v=5"></script></body></html>

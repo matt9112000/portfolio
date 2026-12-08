@@ -1,0 +1,31 @@
+(()=>{
+const topbar=document.querySelector('nav.tools,#projectTools,nav:has(#back)'),foot=document.querySelector('.end,footer:has(#next)');
+if(!topbar||!foot)return;
+const zh=new URLSearchParams(location.search).get('lang')==='zh',lang=zh?'?lang=zh':'?lang=en';
+const next=foot.querySelector('a:last-of-type'),title=next.textContent.replace(/^(Next|下一個專案|下一個專案作品)\s*·\s*/i,'').replace(/[→↗]/g,'').trim();
+const url=new URL(location.href);url.searchParams.set('lang',zh?'en':'zh');
+const link=(text,href)=>{const a=document.createElement('a');a.textContent=text;a.href=href;return a};
+const bar=document.createElement('nav'),end=document.createElement('footer');
+bar.className='folio-bar';end.className='folio-end';
+const projects=()=>link(zh?'作品目錄':'Projects','projects.html'+lang);
+const full=document.createElement('button');full.type='button';full.textContent='⛶';full.setAttribute('aria-label',zh?'全螢幕':'Full screen');
+full.onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();
+bar.append(projects(),link(zh?'EN':'中文',url.href),full);
+const up=link(zh?'↑ 回頂端':'↑ TOP','#top');up.onclick=e=>{e.preventDefault();window.scrollTo({top:0,behavior:'smooth'})};
+end.append(projects(),up,link((zh?'下一個專案 · ':'NEXT · ')+title+' →',next.pathname.split('/').pop()+lang));
+topbar.classList.add('folio-old');foot.classList.add('folio-old');topbar.before(bar);foot.after(end);
+})();
+window.addEventListener('DOMContentLoaded',()=>{
+ const years={'insufficient-space':'2025–26',ccc:'2025–26',motivation:'2024','dream-50':'2025','chip-fortuner':'2025–26',cambodia:'2023','ji-tai':'2024',rasengan:'2021'};
+ const key=location.pathname.split('/').pop().replace('.html','');
+ const scope=document.querySelector('.portrait-cover aside,header aside,.projectScope');
+ if(!scope||!years[key])return;
+ if(key==='motivation')scope.innerHTML=scope.innerHTML.replace(/(<br>){2}2024\s*$/,'');
+ const year=document.createElement('span');
+ year.className='folio-year';year.textContent=years[key];const second=scope.querySelectorAll('b')[1];
+ if(second){
+ let node=second.previousSibling;
+ while(node&&node.nodeName==='BR')node=node.previousSibling;
+ node.after(year);
+ }else scope.append(year);
+});

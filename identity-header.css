@@ -1,0 +1,15 @@
+html body .home>header[hidden]{display:none!important}
+html body a.site-signature,html body nav.site-pill{position:fixed;top:14px;z-index:100;display:flex;align-items:center;height:36px;box-sizing:border-box;background:white;color:#111;text-decoration:none;text-shadow:none}
+html body a.site-signature{left:4%;font:700 19px/1 Arial,sans-serif;letter-spacing:-.04em}
+html body nav.site-pill{right:18px;border:1px solid #111;border-radius:24px;width:190px;justify-content:space-between;padding:0 12px}
+.site-pill a,.site-pill button{font:600 12px/1.4 Arial,"PingFang TC",sans-serif;color:#111;background:none;border:0;padding:0;cursor:pointer}
+.site-pill button{font:20px/1 Arial}
+body:has(dialog[open]) .site-signature{visibility:hidden}
+@media(max-width:760px){html body a.site-signature{font-size:clamp(11px,3.3vw,15px);left:3%}html body nav.site-pill{right:3%;width:min(54vw,190px);padding:0 8px}.site-pill a{font-size:11px}}
+@media(min-width:761px){
+html.portrait-project body .sheet .portrait-cover .portrait-heading:has(>span)>aside{grid-area:3/2/4/3!important;align-self:start!important;margin-top:0!important}
+html.portrait-project body .sheet .portrait-cover .portrait-heading:has(>span)>p{margin-top:0!important;align-self:start!important}
+}
+html body a.site-signature{background:transparent!important;border:none!important;box-shadow:none!important;color:var(--signature-ink,#111)!important;text-shadow:none!important}
+
+html body :is(nav.site-pill,nav.folio-bar,nav.tools,#projectTools,nav:has(#back)) a{text-transform:uppercase!important}

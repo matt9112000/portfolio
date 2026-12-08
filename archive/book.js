@@ -64,7 +64,7 @@ function draw(){
  });
  sound.hidden=spread||step!==0||!!turn;
  const zh=document.documentElement.lang==='zh-Hant'||new URLSearchParams(location.search).get('lang')==='zh';
- seriesTitle.textContent=step===0?(zh?'02 / FILE 001 封面':'02 / FILE 001 COVER'):(zh?'03 / Dream 50 攝影系列':'03 / Dream 50 Photo Series');
+ seriesTitle.textContent=step===0?(zh?'FILE 001 封面':'FILE 001 COVER'):(zh?'Dream 50 攝影系列':'Dream 50 Photo Series');
  pageRange.textContent=step===0?'':(2*step)+' — '+(2*step+1);
  status.textContent=step===0?'FILE 001  /  COVER':(2*step)+' — '+(2*step+1);
  toggle.textContent=spread?'Collapse ↙':'Expand ↗';toggle.setAttribute('aria-expanded',spread);

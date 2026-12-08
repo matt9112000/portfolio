@@ -13,7 +13,7 @@
  content:"";
  position:absolute;
  inset:0;
- background:#faf3e0;
+ background:#fff;
 }
 .jt-wordmark-scene {
  position:absolute;
@@ -93,3 +93,4 @@
   100% {opacity:0}
  }
 }
+.jt-original-characters{background:#fff}.jt-original-characters img{filter:grayscale(1) brightness(1.08)}
