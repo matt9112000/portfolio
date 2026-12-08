@@ -48,6 +48,7 @@
   if(reduceMotion.matches)return;
   const img=item.matches('img')?item:item.querySelector('img');
   if(!img)return;
+  if(document.documentElement.classList.contains('editorial-entry')){warmImages.observe(img);return}
   item.classList.add('await-photo');
   warmImages.observe(img);
   reveal.observe(item);
