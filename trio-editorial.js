@@ -94,6 +94,12 @@ if(jtVisit){
  const label=document.createElement('small');
  label.textContent='LOGO TYPE';
  label.style.cssText='display:block;grid-column:1/-1;margin:12px 0 8px;font:12px/1.9 Galyon,Arial;letter-spacing:.08em;color:#111';
+ const tag=document.createElement('span');
+ tag.textContent='AI-assisted animation';
+ tag.style.cssText='display:inline-block;margin-left:10px;padding:2px 8px;border:1px solid currentColor;border-radius:99px;font:500 11px/1.3 Arial,sans-serif;letter-spacing:0;text-transform:none;vertical-align:middle';
+ tag.style.cssText+=';grid-area:1 / 1;justify-self:start;margin:0 0 8px';
+ const notes=document.querySelector('.jt-portrait-notes');
+ if(notes){tag.style.gridArea='auto / 1 / auto / -1';tag.style.width='fit-content';notes.before(tag);}
  jtVisit.after(label);
 }
 document.querySelectorAll('.mimii-three img[src*="mimii-winner"],.mimii-three img[src*="mimii-jury"]').forEach(img=>{
@@ -135,12 +141,8 @@ document.querySelectorAll('.mimii-three img[src*="mimii-winner"],.mimii-three im
  pair.append(opening.querySelector('button'),campaign);
  const caption=campaign.querySelector('figcaption'); if(caption){
  pair.append(caption);
- const align=()=>{
- const a=pair.querySelector('button img'),b=campaign.querySelector('button:not([hidden]) img');
- if(a&&b&&b.offsetWidth)pair.style.setProperty('--join',((a.getBoundingClientRect().right+b.getBoundingClientRect().left)/2-pair.getBoundingClientRect().left)+'px');
- };
- const ro=new ResizeObserver(align);
- pair.querySelectorAll('img').forEach(img=>ro.observe(img));ro.observe(pair);
+ // Center on the fixed gutter between the 42fr and 58fr columns.
+ pair.style.setProperty('--join','calc(42% + 1.28px)');
  }
  }
 }

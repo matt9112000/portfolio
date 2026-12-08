@@ -34,17 +34,11 @@ document.querySelectorAll('.portrait-film').forEach((f,i)=>{const p=f.querySelec
 })();
 
 (()=>{
- const phone=matchMedia('(max-width:760px)');
+
  document.querySelectorAll('.portrait-film').forEach(film=>{
   const caption=film.querySelector('.portrait-copy .portrait-caption');
   const actions=film.querySelector('.portrait-actions');
   if(!caption||!actions)return;
-  const copy=caption.parentElement;
-  function positionCaption(){
-   if(phone.matches)actions.before(caption);
-   else copy.prepend(caption);
-  }
-  positionCaption();
-  phone.addEventListener('change',positionCaption);
+  actions.before(caption);
  });
 })();

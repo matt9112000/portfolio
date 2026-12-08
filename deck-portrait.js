@@ -530,7 +530,7 @@
   }
   cover.append(description,indicators,explore);
   actions.prepend(back);
-  const version=make('span','inventory-version',copy('2026 Vibe Coding update','2026 Vibe Coding 更新版'));
+  const version=make('span','inventory-version','AI-assisted');
   stage.append(frame,cover,version);
   gallery.append(stage,actions);
   actions.hidden=true;frame.tabIndex=-1;select(0);
